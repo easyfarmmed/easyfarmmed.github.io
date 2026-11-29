@@ -275,7 +275,7 @@ function bindSearch(){var inp=$('kq'),out=$('kres'),tm=null;if(!inp)return;
       :'<div class="kri mut">Нічого не знайдено. Спробуй іншу форму слова: «атропін», «адреналін», «лоратадин».</div>';
     if($('kgo'))$('kgo').onclick=function(){logEv('search',{q:nrm(v).slice(0,20),n:F.length});start(shuffle(F).slice(0,50),'Пошук: '+v,'krokmix',true,false)}},250)}}
 function krokHome(){
-  var KL=KB(),A=allIds(KL),W=A.filter(wrong),n=A.filter(known).length,FV=favIds(),x=exRun();
+  var KL=KB(),A=allIds(KL),W=A.filter(wrong),n=A.filter(known).length,FV=favIds(),x=exRun(),YA=A.filter(function(id){return BY[id].y}),YR=years(),RP=YA.filter(function(id){return BY[id].y.length>1});
   if(S.ex&&!x){delete S.ex;save()}
   app.innerHTML=bar()+'<a class="back" href="#/">← На головну</a><h1>База <em>КРОК</em></h1><p class="lead">'+plural(A.length,'тест','тести','тестів')+' КРОК 1 з фармакології — дослівно, як на іспитах минулих років · '+n+' правильно</p>'+
    resumeCard()+(x?exBar(x):'')+predCard(kbPred())+
@@ -284,6 +284,8 @@ function krokHome(){
    '<div class="mlist">'+
     '<button class="mrow" id="bmx">'+ic('🎲')+'<span class="tm">Мікс бази: '+SER+' тестів<small>швидке тренування з усіх тем</small></span><span class="chev">›</span></button>'+
     '<button class="mrow" id="btop">'+ic('🏆')+'<span class="tm">Топ-відповіді КРОКу<small>препарати, які найчастіше є правильною відповіддю</small></span><span class="chev">›</span></button>'+
+    (YR.length?'<button class="mrow" id="byr">'+ic('📅')+'<span class="tm">Буклети за роками<small>КРОК '+YR[YR.length-1]+'–'+YR[0]+' · '+plural(YA.length,'тест','тести','тестів')+' з роком</small></span><span class="chev">›</span></button>':'')+
+    (RP.length?'<button class="mrow" id="brp">'+ic('🔁')+'<span class="tm">Повторювались на КРОКу<small>'+plural(RP.length,'питання','питання','питань')+', що траплялись 2+ роки — найімовірніші</small></span><span class="chev">›</span></button>':'')+
     '<button class="mrow" id="bfv"'+(FV.length?'':' disabled')+'>'+ic('⭐')+'<span class="tm">Обране<small>'+(FV.length?plural(FV.length,'питання','питання','питань'):'тисни ☆ на питанні, щоб зберегти складне')+'</small></span><span class="chev">›</span></button>'+
     '<button class="mrow" id="bw"'+(W.length?'':' disabled')+'>'+ic('🎯')+'<span class="tm">Помилки з бази<small>'+(W.length?plural(W.length,'питання','питання','питань'):'поки немає')+'</small></span><span class="chev">›</span></button>'+
     '<button class="mrow" id="bx150">'+ic('📝')+'<span class="tm">Великий пробний КРОК<small>150 питань · 150 хв</small></span><span class="chev">›</span></button>'+
@@ -293,11 +295,20 @@ function krokHome(){
    '<div class="foot">Тести КРОК — дослівно; пояснень до них поки немає. Навчальний матеріал, не клінічна рекомендація.</div>';
   $('bx50').onclick=function(){examStart(50)};$('bx150').onclick=function(){examStart(150)};if($('bxr'))$('bxr').onclick=examQ;
   $('bmx').onclick=function(){start(shuffle(A).slice(0,SER),'Мікс бази КРОК','krokmix',true,false)};
-  $('btop').onclick=function(){go('#/krok/top')};
+  $('btop').onclick=function(){go('#/krok/top')};if($('byr'))$('byr').onclick=function(){go('#/krok/years')};
+  if($('brp'))$('brp').onclick=function(){start(series(RP,20),'Повторювались на КРОКу','krokmix',true,false)};
   $('bfv').onclick=function(){start(FV,'Обране','krokmix',true,false)};
   $('bw').onclick=function(){start(W,'Помилки з бази КРОК','krokmix',true,false)};
   $('bfz2').onclick=function(){S.fast=!S.fast;save();this.querySelector('.sw').classList.toggle('on',!!S.fast)};
   bindSearch()}
+// 29.11: буклети за роками (поле y — роки КРОКу; тест, що був кілька років, є в кожному з них)
+function years(){var o={};allIds(KB()).forEach(function(id){(BY[id].y||[]).forEach(function(y){o[y]=1})});return Object.keys(o).map(Number).sort(function(a,b){return b-a})}
+function krokYears(){var Y=years();logEv('years');
+  app.innerHTML=bar()+'<a class="back" href="#/krok">← База КРОК</a><h1>Буклети <em>за роками</em></h1><p class="lead">Тести КРОК 1 з фармакології за роками іспиту. Питання, що траплялись кілька років, позначені 🔁 — їх найчастіше повторюють.</p><div class="mlist">'+
+   Y.map(function(y){var a=allIds(KB()).filter(function(id){return (BY[id].y||[]).indexOf(y)>=0}),kn=a.filter(known).length,rp=a.filter(function(id){return BY[id].y.length>1}).length;
+     return '<button class="mrow" data-y="'+y+'">'+ic('📅')+'<span class="tm">КРОК '+y+'<small>'+plural(a.length,'тест','тести','тестів')+(rp?' · 🔁 '+rp:'')+' · '+kn+' правильно</small><span class="pb"><i style="width:'+(a.length?100*kn/a.length:0)+'%"></i></span></span><span class="chev">›</span></button>'}).join('')+
+   '</div><div class="foot">Роки — за джерелом тестів. Навчальний матеріал, не клінічна рекомендація.</div>';
+  app.querySelectorAll('[data-y]').forEach(function(b){b.onclick=function(){var y=+b.dataset.y,a=allIds(KB()).filter(function(id){return (BY[id].y||[]).indexOf(y)>=0});start(a,'КРОК '+y,'krokmix',true,false)}})}
 function krokTop(){var T=window.KTOP||[];logEv('top');
   app.innerHTML=bar()+'<a class="back" href="#/krok">← База КРОК</a><h1>Топ-відповіді <em>КРОКу</em></h1><p class="lead">Препарати, які найчастіше є правильною відповіддю в базі КРОК. Знаєш їх — закриваєш десятки питань.</p>'+
    '<button class="btn" id="btall">🏆 Тренувати топ-10 (20 тестів)</button><div class="mlist">'+
@@ -346,7 +357,7 @@ function next(){
   var kind=R.warm?'РОЗМИНКА':id.slice(0,3)=='dc-'?'КАРТКА ПРЕПАРАТУ':'ТЕСТ';
   app.innerHTML=bar()+'<div class="bar"><i style="width:'+(100*R.done/R.n)+'%"></i></div><div class="meta"><span>'+R.done+' з '+R.n+' зараховано</span><span>залишилось: '+R.q.length+'</span></div>'+
    '<div class="qtools"><button class="fav'+(fv?' on':'')+'" id="bfav">'+(fv?'★ В обраному':'☆ В обране')+'</button><button class="fz'+(S.fast?' on':'')+'" id="bfz" title="Після правильної відповіді — одразу далі">⚡ Швидко</button></div>'+
-   '<div class="q"><small>'+(R.mixed?esc(t.topic).toUpperCase()+' · ':'')+kind+(t.m?' · КІЛЬКА ПРАВИЛЬНИХ':'')+(R.first[id]===false?' · ЩЕ РАЗ':'')+'</small>'+esc(t.q)+'</div>'+
+   '<div class="q"><small>'+(t.y?'КРОК '+t.y.join(', ')+(t.y.length>1?' · 🔁 '+t.y.length+' РОКИ':'')+' · ':'')+(R.mixed?esc(t.topic).toUpperCase()+' · ':'')+kind+(t.m?' · КІЛЬКА ПРАВИЛЬНИХ':'')+(R.first[id]===false?' · ЩЕ РАЗ':'')+'</small>'+esc(t.q)+'</div>'+
    ord.map(function(k,j){return '<button class="opt'+(t.m?' mul':'')+'" data-k="'+k+'"><i>'+(t.m?'':L[j])+'</i><span>'+esc(t.o[k])+'</span></button>'}).join('')+
    (t.m?'<button class="btn" id="chk" disabled>Перевірити</button>':'')+'<div id="fb"></div>'+
    '<button class="endb" id="bend">'+(Object.keys(R.first).length?'⏹ Завершити тест і побачити результат':'✕ Вийти')+'</button>';
@@ -458,7 +469,7 @@ function gate(){if(!GSHOW)logEv('gate',{used:used()});GSHOW=1;window.scrollTo(0,
   if($('g1'))$('g1').onclick=function(){logEv('gate_tg');openTg(BOTAPP+(S.lastSrc||'web'))};
   $('g2').onclick=function(){logEv('gate_sub');openTg('https://t.me/easyfarmmed')};
   if($('g3'))$('g3').onclick=function(){logEv('gate_check');S.subOk=0;subCheck(after)}}
-function route(){document.onkeydown=null;R=null;OBN=0;DSHOW=0;clearInterval(XT);window.scrollTo(0,0);GSHOW=0;if(/^#\/krok\/top/.test(location.hash))krokTop();else if(/^#\/krok/.test(location.hash))krokHome();else{var m=location.hash.match(/^#\/t\/([\w-]+)/);if(m)topic(m[1]);else home()}bindResume()}
+function route(){document.onkeydown=null;R=null;OBN=0;DSHOW=0;clearInterval(XT);window.scrollTo(0,0);GSHOW=0;if(/^#\/krok\/top/.test(location.hash))krokTop();else if(/^#\/krok\/years/.test(location.hash))krokYears();else if(/^#\/krok/.test(location.hash))krokHome();else{var m=location.hash.match(/^#\/t\/([\w-]+)/);if(m)topic(m[1]);else home()}bindResume()}
 window.addEventListener('hashchange',route);if(!S.d0){S.d0=today();save()}route();subCheck(after);
 // схожі питання: за спільними словами (≥5 літер) у питанні й варіантах
 function wset(t){var o={};(t.q+' '+t.o.join(' ')).toLowerCase().split(/[^a-zа-яіїєґ0-9-]+/).forEach(function(w){if(w.length>=5)o[w.slice(0,7)]=1});return o}
