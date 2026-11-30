@@ -250,7 +250,7 @@ function examQ(){var x=exRun();clearInterval(XT);if(!x)return go('#/krok');if(Da
   var bs=app.querySelectorAll('.opt'),busy=0;bs.forEach(function(b){b.onclick=function(){if(busy)return;busy=1;x.a[id]=+b.dataset.k;x.i=i+1;save();
     if(!x.l){b.classList.add('sel');return setTimeout(examQ,150)}
     var g=+b.dataset.k===t.k;bs.forEach(function(o){var kk=+o.dataset.k;o.disabled=true;if(kk===t.k)o.classList.add('ok');else if(o===b)o.classList.add('bad');else o.classList.add('dim')});
-    $('exf').innerHTML='<div class="exfb '+(g?'ok':'no')+'">'+(g?'✓ Правильно':'✗ Неправильно. Правильна відповідь: <b>'+esc(t.o[t.k])+'</b>')+'</div>';
+    $('exf').innerHTML=krok(g,t,+b.dataset.k);try{if(TGW&&TGW.HapticFeedback)TGW.HapticFeedback.notificationOccurred(g?'success':'error')}catch(e){}
     $('exr').innerHTML='<button class="btn" id="exn">Далі →</button><button class="btn sm alt" id="exe">⏹ Завершити</button>';
     $('exn').onclick=examQ;$('exe').onclick=function(){if(confirm('Завершити пробний КРОК? Питання без відповіді зарахуються як помилки.'))examEnd(false)};
     document.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();examQ()}};$('exn').scrollIntoView({block:'nearest',behavior:'smooth'})}});
