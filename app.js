@@ -234,17 +234,26 @@ function mixAll(n){var Z=SUBJ.filter(function(z){return allIds(KBs(z.k)).length}
   var c=Z.map(function(z){var e=n*(XW[z.k]||8)/W;return {k:z.k,n:Math.floor(e),r:e-Math.floor(e)}}),left=n-c.reduce(function(a,b){return a+b.n},0);
   c.slice().sort(function(a,b){return b.r-a.r}).slice(0,left).forEach(function(x){x.n++});
   var q=[];c.forEach(function(x){q=q.concat(fresh(allIds(KBs(x.k))).slice(0,x.n))});return shuffle(q)}
-function examStart(n,s){s=s||'farm';if(locked())return gate();var q=s=='all'?mixAll(n):shuffle(allIds(KBs(s))).slice(0,n);S.ex={q:q,a:{},i:0,n:q.length,s:s,t0:Date.now(),dl:Date.now()+q.length*60000};save();logEv('exam_start',{n:q.length,s:s});examQ()}
+function examStart(n,s){s=s||'farm';if(locked())return gate();var q=s=='all'?mixAll(n):shuffle(allIds(KBs(s))).slice(0,n);S.ex={q:q,a:{},i:0,n:q.length,s:s,t0:Date.now(),dl:Date.now()+q.length*60000,l:S.exl?1:0};save();logEv('exam_start',{n:q.length,s:s,learn:S.exl?1:0});examQ()}
+// 30.11: два режими пробного КРОКу — «Іспит» (відповіді в кінці) і «З відповідями» (правильна одразу після відповіді); вибір пам'ятається (S.exl)
+function exMode(){return '<div class="chips exm"><button class="chp'+(S.exl?'':' on')+'" data-l="0">🎓 Іспит — відповіді в кінці</button><button class="chp'+(S.exl?' on':'')+'" data-l="1">📖 З відповідями — одразу</button></div>'}
+function bindExMode(){app.querySelectorAll('.exm .chp').forEach(function(b){b.onclick=function(){S.exl=+b.dataset.l;save();app.querySelectorAll('.exm .chp').forEach(function(x){x.classList.toggle('on',x===b)})}})}
 function examQ(){var x=exRun();clearInterval(XT);if(!x)return go('#/krok');if(Date.now()>=x.dl)return examEnd(true);
   var LF=x.q.filter(function(id){return !(id in x.a)});if(!LF.length)return examEnd(false);
   var i=x.i%x.n,k=0;while(k<x.n&&(x.q[i] in x.a)){i=(i+1)%x.n;k++}x.i=i;
   var id=x.q[i],t=BY[id],ord=shuffle(t.o.map(function(_,j){return j})),done=x.n-LF.length;window.scrollTo(0,0);document.onkeydown=null;
   app.innerHTML=bar()+'<div class="exh"><span class="ext" id="tmr">⏱ '+mmss(x.dl-Date.now())+'</span><span>'+done+' з '+x.n+' відповідей</span></div><div class="bar"><i style="width:'+(100*done/x.n)+'%"></i></div>'+
-   '<div class="q"><small>ПРОБНИЙ КРОК · '+esc(sTitle(x.s||'farm')).toUpperCase()+' · ПИТАННЯ '+(i+1)+' З '+x.n+'</small>'+esc(t.q)+'</div>'+
+   '<div class="q"><small>ПРОБНИЙ КРОК'+(x.l?' · З ВІДПОВІДЯМИ':'')+' · '+esc(sTitle(x.s||'farm')).toUpperCase()+' · ПИТАННЯ '+(i+1)+' З '+x.n+'</small>'+esc(t.q)+'</div>'+
    ord.map(function(kk,j){return '<button class="opt" data-k="'+kk+'"><i>'+L[j]+'</i><span>'+esc(t.o[kk])+'</span></button>'}).join('')+
-   '<div class="row"><button class="btn sm alt" id="exs">Пропустити →</button><button class="btn sm alt" id="exe">⏹ Завершити</button></div>'+
-   '<p class="cov" style="margin-top:10px">Як на іспиті — без підказок: відповіді й розбір у кінці. Пропущені питання повернуться.</p>';
-  var bs=app.querySelectorAll('.opt'),busy=0;bs.forEach(function(b){b.onclick=function(){if(busy)return;busy=1;b.classList.add('sel');x.a[id]=+b.dataset.k;x.i=i+1;save();setTimeout(examQ,150)}});
+   '<div id="exf"></div><div class="row" id="exr"><button class="btn sm alt" id="exs">Пропустити →</button><button class="btn sm alt" id="exe">⏹ Завершити</button></div>'+
+   '<p class="cov" style="margin-top:10px">'+(x.l?'Режим «з відповідями»: після кожної відповіді видно правильну. Результат і розбір — у кінці.':'Як на іспиті — без підказок: відповіді й розбір у кінці.')+' Пропущені питання повернуться.</p>';
+  var bs=app.querySelectorAll('.opt'),busy=0;bs.forEach(function(b){b.onclick=function(){if(busy)return;busy=1;x.a[id]=+b.dataset.k;x.i=i+1;save();
+    if(!x.l){b.classList.add('sel');return setTimeout(examQ,150)}
+    var g=+b.dataset.k===t.k;bs.forEach(function(o){var kk=+o.dataset.k;o.disabled=true;if(kk===t.k)o.classList.add('ok');else if(o===b)o.classList.add('bad');else o.classList.add('dim')});
+    $('exf').innerHTML='<div class="exfb '+(g?'ok':'no')+'">'+(g?'✓ Правильно':'✗ Неправильно. Правильна відповідь: <b>'+esc(t.o[t.k])+'</b>')+'</div>';
+    $('exr').innerHTML='<button class="btn" id="exn">Далі →</button><button class="btn sm alt" id="exe">⏹ Завершити</button>';
+    $('exn').onclick=examQ;$('exe').onclick=function(){if(confirm('Завершити пробний КРОК? Питання без відповіді зарахуються як помилки.'))examEnd(false)};
+    document.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();examQ()}};$('exn').scrollIntoView({block:'nearest',behavior:'smooth'})}});
   document.onkeydown=function(e){var n=parseInt(e.key,10);if(n>=1&&n<=bs.length)bs[n-1].click()};
   $('exs').onclick=function(){x.i=i+1;save();examQ()};
   $('exe').onclick=function(){if(confirm('Завершити пробний КРОК? Питання без відповіді зарахуються як помилки.'))examEnd(false)};
@@ -289,10 +298,10 @@ function bindSearch(sj){var inp=$('kq'),out=$('kres'),tm=null;if(!inp)return;
 // вибір предмета
 function krokChooser(){var x=exRun();
   app.innerHTML=bar()+'<a class="back" href="#/">← На головну</a><h1>База <em>КРОК</em></h1><p class="lead">Тести КРОК 1 з буклетів 2007–2026 — дослівно, 9 предметів. Обери предмет: у кожного свої теми, пробний КРОК, прогноз і буклети за роками. У буклетах 2021–2026 офіційного ключа немає — там відповідь визначили ми (позначка «наш розбір»); помітив помилку — напиши в Telegram @easyfarmmed.</p>'+
-   (x?exBar(x):'')+(SUBJ.length>1?'<div class="cx"><b>🎓 Комплексний КРОК — усі предмети</b><i>Як справжній іспит: питання з усіх '+SUBJ.length+' предметів упереміш, щоразу новий набір (спершу ті, яких ти ще не бачив). Без підказок, розбір у кінці.'+(kbPred('all')?' Прогноз: '+kbPred('all').p+' %'+(kbPred('all').p>=PASS?' ✅':''):'')+'</i><button class="btn" id="bxa50">50 питань · 50 хв</button><button class="btn alt" id="bxa150">Повний КРОК: 150 питань</button></div><div class="sec">Окремий предмет</div>':'')+'<div class="mlist">'+SUBJ.map(function(z){var A=allIds(KBs(z.k)),kn=A.filter(known).length,pr=kbPred(z.k);
+   (x?exBar(x):'')+(SUBJ.length>1?'<div class="cx"><b>🎓 Комплексний КРОК — усі предмети</b><i>Як справжній іспит: питання з усіх '+SUBJ.length+' предметів упереміш, щоразу новий набір (спершу ті, яких ти ще не бачив). Обери режим: іспит (відповіді в кінці) або з відповідями одразу.'+(kbPred('all')?' Прогноз: '+kbPred('all').p+' %'+(kbPred('all').p>=PASS?' ✅':''):'')+'</i>'+exMode()+'<button class="btn" id="bxa50">50 питань · 50 хв</button><button class="btn alt" id="bxa150">Повний КРОК: 150 питань</button></div><div class="sec">Окремий предмет</div>':'')+'<div class="mlist">'+SUBJ.map(function(z){var A=allIds(KBs(z.k)),kn=A.filter(known).length,pr=kbPred(z.k);
      return '<button class="mrow" data-s="'+z.k+'">'+ic(({farm:'💊',pf:'🫀',pm:'🔬',bh:'🧬',fz:'⚡',an:'🦴',hs:'🧫',mb:'🦠',bl:'🧪'})[z.k]||'📚')+'<span class="tm">'+esc(z.t)+'<small>'+plural(A.length,'тест','тести','тестів')+' · '+kn+' правильно'+(pr?' · прогноз '+pr.p+' %'+(pr.p>=PASS?' ✅':''):'')+'</small><span class="pb"><i style="width:'+(A.length?100*kn/A.length:0)+'%"></i></span></span><span class="chev">›</span></button>'}).join('')+
    '</div><div class="foot">Пояснення є лише в тестах робочих зошитів; тести КРОК — дослівно, без пояснень. Навчальний матеріал, не клінічна рекомендація.</div>';
-  if($('bxr'))$('bxr').onclick=examQ;if($('bxa50')){$('bxa50').onclick=function(){examStart(50,'all')};$('bxa150').onclick=function(){examStart(150,'all')}}
+  if($('bxr'))$('bxr').onclick=examQ;bindExMode();if($('bxa50')){$('bxa50').onclick=function(){examStart(50,'all')};$('bxa150').onclick=function(){examStart(150,'all')}}
   app.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){go('#/krok/'+b.dataset.s)}})}
 function krokHome(s){s=s||'farm';var stl=sTitle(s),far=s=='farm';
   var KL=KBs(s),A=allIds(KL),W=A.filter(wrong),n=A.filter(known).length,FV=favIds().filter(function(id){return TS_OF(id)==s}),x=exRun(),YA=A.filter(function(id){return BY[id].y}),YR=years(s),RP=YA.filter(function(id){return BY[id].y.length>1});
@@ -300,7 +309,7 @@ function krokHome(s){s=s||'farm';var stl=sTitle(s),far=s=='farm';
   function O(){start.opt={subj:s}}
   app.innerHTML=bar()+'<a class="back" href="#/krok">'+(SUBJ.length>1?'← Усі предмети':'← На головну')+'</a><h1>База КРОК: <em>'+esc(stl)+'</em></h1><p class="lead">'+plural(A.length,'тест','тести','тестів')+' КРОК 1 — дослівно, як на іспитах минулих років · '+n+' правильно</p>'+
    resumeCard()+(x?exBar(x):'')+predCard(kbPred(s))+
-   '<button class="btn" id="bx50">🎓 Пробний КРОК: 50 питань · 50 хв</button>'+
+   exMode()+'<button class="btn" id="bx50">🎓 Пробний КРОК: 50 питань · 50 хв</button>'+
    '<div class="srch"><input id="kq" type="search" placeholder="🔍 Пошук: '+(far?'препарат':'слово')+' або фраза" autocomplete="off" enterkeyhint="search"><div id="kres"></div></div>'+
    '<div class="mlist">'+
     '<button class="mrow" id="bmx">'+ic('🎲')+'<span class="tm">Мікс бази: '+SER+' тестів<small>швидке тренування з усіх тем</small></span><span class="chev">›</span></button>'+
@@ -314,7 +323,7 @@ function krokHome(s){s=s||'farm';var stl=sTitle(s),far=s=='farm';
    '</div>'+
    '<div class="sec">Теми</div>'+KL.map(function(t){return trow(t,plural(ids(t).length,'тест','тести','тестів'))}).join('')+
    '<div class="foot">Тести КРОК — дослівно; пояснень до них поки немає. Навчальний матеріал, не клінічна рекомендація.</div>';
-  $('bx50').onclick=function(){examStart(50,s)};$('bx150').onclick=function(){examStart(150,s)};if($('bxr'))$('bxr').onclick=examQ;
+  bindExMode();$('bx50').onclick=function(){examStart(50,s)};$('bx150').onclick=function(){examStart(150,s)};if($('bxr'))$('bxr').onclick=examQ;
   $('bmx').onclick=function(){O();start(shuffle(A).slice(0,SER),'Мікс бази · '+stl,'krokmix',true,false)};
   if($('btop'))$('btop').onclick=function(){go('#/krok/farm/top')};if($('byr'))$('byr').onclick=function(){go('#/krok/'+s+'/years')};
   if($('brp'))$('brp').onclick=function(){O();start(series(RP,20),'Повторювались на КРОКу · '+stl,'krokmix',true,false)};
