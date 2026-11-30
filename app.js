@@ -281,9 +281,9 @@ function bindSearch(sj){var inp=$('kq'),out=$('kres'),tm=null;if(!inp)return;
     if($('kgo'))$('kgo').onclick=function(){logEv('search',{q:nrm(v).slice(0,20),n:F.length,s:sj});start.opt={subj:sj};start(shuffle(F).slice(0,50),'Пошук: '+v,'krokmix',true,false)}},250)}}
 // вибір предмета
 function krokChooser(){var x=exRun();
-  app.innerHTML=bar()+'<a class="back" href="#/">← На головну</a><h1>База <em>КРОК</em></h1><p class="lead">Тести КРОК 1 з буклетів 2007–2023 — дослівно. Обери предмет: у кожного свої теми, пробний КРОК, прогноз і буклети за роками.</p>'+
+  app.innerHTML=bar()+'<a class="back" href="#/">← На головну</a><h1>База <em>КРОК</em></h1><p class="lead">Тести КРОК 1 з буклетів 2007–2026 — дослівно, 9 предметів. Обери предмет: у кожного свої теми, пробний КРОК, прогноз і буклети за роками. У буклетах 2021–2026 офіційного ключа немає — там відповідь визначили ми (позначка «наш розбір»); помітив помилку — напиши в Telegram @easyfarmmed.</p>'+
    (x?exBar(x):'')+'<div class="mlist">'+SUBJ.map(function(z){var A=allIds(KBs(z.k)),kn=A.filter(known).length,pr=kbPred(z.k);
-     return '<button class="mrow" data-s="'+z.k+'">'+ic(z.k=='farm'?'💊':z.k=='pf'?'🫀':z.k=='pm'?'🔬':'🧬')+'<span class="tm">'+esc(z.t)+'<small>'+plural(A.length,'тест','тести','тестів')+' · '+kn+' правильно'+(pr?' · прогноз '+pr.p+' %'+(pr.p>=PASS?' ✅':''):'')+'</small><span class="pb"><i style="width:'+(A.length?100*kn/A.length:0)+'%"></i></span></span><span class="chev">›</span></button>'}).join('')+
+     return '<button class="mrow" data-s="'+z.k+'">'+ic(({farm:'💊',pf:'🫀',pm:'🔬',bh:'🧬',fz:'⚡',an:'🦴',hs:'🧫',mb:'🦠',bl:'🧪'})[z.k]||'📚')+'<span class="tm">'+esc(z.t)+'<small>'+plural(A.length,'тест','тести','тестів')+' · '+kn+' правильно'+(pr?' · прогноз '+pr.p+' %'+(pr.p>=PASS?' ✅':''):'')+'</small><span class="pb"><i style="width:'+(A.length?100*kn/A.length:0)+'%"></i></span></span><span class="chev">›</span></button>'}).join('')+
    '</div><div class="foot">Пояснення є лише в тестах робочих зошитів; тести КРОК — дослівно, без пояснень. Навчальний матеріал, не клінічна рекомендація.</div>';
   if($('bxr'))$('bxr').onclick=examQ;
   app.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){go('#/krok/'+b.dataset.s)}})}
@@ -371,7 +371,7 @@ function next(){
   var kind=R.warm?'РОЗМИНКА':id.slice(0,3)=='dc-'?'КАРТКА ПРЕПАРАТУ':'ТЕСТ';
   app.innerHTML=bar()+'<div class="bar"><i style="width:'+(100*R.done/R.n)+'%"></i></div><div class="meta"><span>'+R.done+' з '+R.n+' зараховано</span><span>залишилось: '+R.q.length+'</span></div>'+
    '<div class="qtools"><button class="fav'+(fv?' on':'')+'" id="bfav">'+(fv?'★ В обраному':'☆ В обране')+'</button><button class="fz'+(S.fast?' on':'')+'" id="bfz" title="Після правильної відповіді — одразу далі">⚡ Швидко</button></div>'+
-   '<div class="q"><small>'+(t.y?'КРОК '+t.y.join(', ')+(t.y.length>1?' · 🔁 '+t.y.length+' РОКИ':'')+' · ':'')+(R.mixed?esc(t.topic).toUpperCase()+' · ':'')+kind+(t.m?' · КІЛЬКА ПРАВИЛЬНИХ':'')+(R.first[id]===false?' · ЩЕ РАЗ':'')+'</small>'+esc(t.q)+'</div>'+
+   '<div class="q"><small>'+(t.y?'КРОК '+t.y.join(', ')+(t.y.length>1?' · 🔁 '+t.y.length+' РОКИ':'')+' · ':'')+(t.a?'ВІДПОВІДЬ — НАШ РОЗБІР · ':'')+(R.mixed?esc(t.topic).toUpperCase()+' · ':'')+kind+(t.m?' · КІЛЬКА ПРАВИЛЬНИХ':'')+(R.first[id]===false?' · ЩЕ РАЗ':'')+'</small>'+esc(t.q)+'</div>'+
    ord.map(function(k,j){return '<button class="opt'+(t.m?' mul':'')+'" data-k="'+k+'"><i>'+(t.m?'':L[j])+'</i><span>'+esc(t.o[k])+'</span></button>'}).join('')+
    (t.m?'<button class="btn" id="chk" disabled>Перевірити</button>':'')+'<div id="fb"></div>'+
    '<button class="endb" id="bend">'+(Object.keys(R.first).length?'⏹ Завершити тест і побачити результат':'✕ Вийти')+'</button>';
