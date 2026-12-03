@@ -236,11 +236,11 @@ function exBar(x){var lf=x.dl-Date.now(),a=Object.keys(x.a).length;
   return '<div class="resume"><span class="ri">🎓</span><span class="rt"><b>Пробний КРОК триває · '+esc(sTitle(x.s||'farm'))+'</b><i>'+a+' з '+x.n+' відповідей · '+(lf>0?'залишилось '+mmss(lf):'час вийшов')+'</i></span><button class="btn sm" id="bxr">'+(lf>0?'Продовжити':'Результат')+'</button></div>'}
 // 30.11: комплексний КРОК (s='all') — питання з УСІХ предметів, частки орієнтовно; спершу ті, яких людина ще не бачила
 var XW={pf:13,pm:13,farm:13,bh:12,fz:11,mb:11,an:10,hs:9,bl:8};
-function fresh(a){a=shuffle(a);return a.filter(function(id){var x=S.st[id];return !x||!(x.c+x.w)}).concat(a.filter(function(id){var x=S.st[id];return x&&(x.c+x.w)}))}
+function freshFirst(a){a=shuffle(a);return a.filter(function(id){var x=S.st[id];return !x||!(x.c+x.w)}).concat(a.filter(function(id){var x=S.st[id];return x&&(x.c+x.w)}))}
 function mixAll(n){var Z=SUBJ.filter(function(z){return allIds(KBs(z.k)).length}),W=0;Z.forEach(function(z){W+=XW[z.k]||8});
   var c=Z.map(function(z){var e=n*(XW[z.k]||8)/W;return {k:z.k,n:Math.floor(e),r:e-Math.floor(e)}}),left=n-c.reduce(function(a,b){return a+b.n},0);
   c.slice().sort(function(a,b){return b.r-a.r}).slice(0,left).forEach(function(x){x.n++});
-  var q=[];c.forEach(function(x){q=q.concat(fresh(allIds(KBs(x.k))).slice(0,x.n))});return shuffle(q)}
+  var q=[];c.forEach(function(x){q=q.concat(freshFirst(allIds(KBs(x.k))).slice(0,x.n))});return shuffle(q)}
 function examStart(n,s){s=s||'farm';if(locked())return gate();var q=s=='all'?mixAll(n):shuffle(allIds(KBs(s))).slice(0,n);S.ex={q:q,a:{},i:0,n:q.length,s:s,t0:Date.now(),dl:Date.now()+q.length*60000,l:S.exl?1:0};save();logEv('exam_start',{n:q.length,s:s,learn:S.exl?1:0});examQ()}
 // 30.11: два режими пробного КРОКу — «Іспит» (відповіді в кінці) і «З відповідями» (правильна одразу після відповіді); вибір пам'ятається (S.exl)
 function exMode(){return '<button class="exsw'+(S.exl?' on':'')+'" type="button"><span class="ei">'+(S.exl?'📖':'🎓')+'</span><span class="tm"><b>Показувати відповідь одразу</b><small>'+exTxt()+'</small></span><span class="sw'+(S.exl?' on':'')+'"><i></i></span></button>'}
