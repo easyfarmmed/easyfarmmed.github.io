@@ -1,4 +1,5 @@
 
+.kpost{display:block;margin-top:10px;font-weight:600;color:var(--teal);text-decoration:none}.kpost:active{opacity:.7}
 .rep .rp{display:flex;gap:12px;align-items:center;margin:-2px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}.rep .rp .fire{font-size:30px}.rep .rp b{display:block}.rep .btn{margin-top:12px}
 .sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:24px 2px 8px}
 .today{background:var(--card);border-radius:20px;padding:16px;margin:8px 0 12px}

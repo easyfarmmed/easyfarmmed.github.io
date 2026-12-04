@@ -54,7 +54,11 @@ function rozbir(t,ord,pk){if(!t.w)return '';
     return '<div class="rzi '+(ok?'ok':'no')+(k==pk?' me':'')+'"><i>'+L[j]+'</i><span><b>'+(ok?'✓ ':'✗ ')+esc(t.o[k])+'</b>'+esc(ok?(t.x||'Правильна відповідь.'):(t.w[k]||''))+'</span></div>'}).join('')+'</details>'}
 function krok(ok,t,pk){var m=(ok?PRAISE:SCOLD)[Math.floor(Math.random()*4)],why=!ok&&t.w&&t.w[pk]?'<span class="kw">Чому не «'+esc(t.o[pk])+'»: '+esc(t.w[pk])+'</span>':'';
   return '<div class="krok '+(ok?'good':'bad')+'"><div class="kowl">'+svg(owlFace(ok),'-170 -210 340 400')+(ok?'<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✦</i>':'')+'</div>'+
-    '<div class="kbub"><small>Пані КРОК</small><b>'+m+'</b>'+why+(ok?'':'<span class="kr">Правильна відповідь: '+esc(t.o[t.k])+'</span>')+(t.x?'<p>'+esc(t.x)+'</p>':'')+'</div></div>'}
+    '<div class="kbub"><small>Пані КРОК</small><b>'+m+'</b>'+why+(ok?'':'<span class="kr">Правильна відповідь: '+esc(t.o[t.k])+'</span>')+(t.x?'<p>'+esc(t.x)+'</p>':'')+postLink(t)+'</div></div>'}
+// 04.12: «🎬 … — у каналі» — пост каналу до теми питання (window.POSTS з tools/data/posts.json; спершу пост, чиї слова k є в питанні чи відповіді)
+function postLink(t){var P=(window.POSTS||{})[t.slug];if(!P||!P.length)return '';var s=nrm(t.q+' '+t.o[t.k]),p=null;
+  P.forEach(function(x){if(!p&&x.k&&x.k.some(function(w){return s.indexOf(nrm(w))>=0}))p=x});p=p||P.filter(function(x){return !x.k})[0];if(!p)return '';
+  return '<a class="kpost" href="'+esc(p.u)+'" data-k="'+esc(t.slug)+'" target="_blank" rel="noopener">🎬 '+esc(p.t)+' — у каналі ›</a>'}
 function st(id){return S.st[id]||(S.st[id]={c:0,w:0,s:0})}
 // 22.11: повторення з інтервалами — правильно: 1 → 3 → 7 → 21 день; помилка: завтра. Серія днів і мета 10 відповідей на день.
 var IV=[1,1,3,7,21],GOAL=10;
@@ -70,7 +74,7 @@ function repCard(){var any=Object.keys(S.st).some(function(k){var x=S.st[k];retu
    (D.length?'<b>🔁 Повторення на сьогодні: '+plural(D.length,'питання','питання','питань')+'</b><i>помилки й те, що пора освіжити, — щоб не забулось до КРОКу</i><button class="btn" id="brep">Повторити ('+Math.min(D.length,20)+')</button>'
     :'<b>✓ На сьогодні все повторено</b><i>нові питання на повторення з\'являться завтра</i>')+'</div>'}
 function bindRep(){if($('brep'))$('brep').onclick=function(){var D=dueIds().slice(0,SER);logEv('rep_start',{n:D.length});start(D,'Повторення на сьогодні','rep',true,false)};
-  if($('bprep'))$('bprep').onclick=function(){startPrep(weekT())}}
+  if($('bprep'))$('bprep').onclick=function(){startPrep(weekT())};if($('bfin0'))$('bfin0').onclick=startFinal}
 var EQ=[];function logEv(ev,p){if(!ON)return;EQ.push({uid:S.uid,ev:ev,p:p||null,src:S.lastSrc||S.src||null,tg:!!TGW});if(EQ.length>200)EQ=EQ.slice(-200);flushEv()}
 function flushEv(){if(!ON||!EQ.length||flushEv.busy)return;flushEv.busy=1;var b=EQ.splice(0,30);
   api('/rest/v1/events',b,true).then(function(r){flushEv.busy=0;if(!r.ok&&r.status>=500)EQ=b.concat(EQ);else if(EQ.length)flushEv()}).catch(function(){flushEv.busy=0;EQ=b.concat(EQ)})}
@@ -85,6 +89,10 @@ function series(a,n){n=n==null?SER:n;if(!n)return [];var un=a.filter(fresh),wr=a
   return shuffle(un).concat(shuffle(wr),shuffle(nl),shuffle(ln)).slice(0,n)}
 function left(a){return a.filter(function(i){return !learned(i)}).length}
 function weekT(){var W=WB();return W[W.length-1]}
+// 04.12: «Підсумковий» — 5 тестів зошита (усі теми) + 2 картки + 3 тести КРОК з фармакології, що мають пояснення; спершу нові й помилки (series)
+function finIds(){var a=[],c=[],k=[];WB().forEach(function(t){a=a.concat(ids(t));c=c.concat(cardIds(t))});
+  KB().forEach(function(t){if((t.subj||'farm')=='farm')t.tests.forEach(function(q){if(q.x)k.push(q.id)})});return {a:a,c:c,k:k}}
+function startFinal(){var F=finIds();start.opt={fin:true};start(series(F.a,5).concat(series(F.c,2),series(F.k,3)),'Підсумковий · фармакологія','mix',true,false)}
 function cardIds(t){return (t.cards||[]).map(function(q){return q.id})}
 function startSeries(t){start.opt={ser:t.slug};start(series(ids(t)),'Серія · '+t.title,t.slug,false,false)}
 // 29.11: + 2 справжні тести КРОК до теми (t.kb — з бази, про препарати зошита)
@@ -162,6 +170,9 @@ function todayCard(){var D=dueIds(),sk=streak(),td=(S.days||{})[today()]||0,r=ru
   var a=ids(nt),C=cardIds(nt),kn=a.concat(C).filter(known).length,pm=prepMix(nt);
   main='<div class="td-k">Тема тижня</div><div class="td-h">'+esc(nt.title)+'</div><div class="td-s">10 хвилин: '+pm.nt+' тестів зошита'+(pm.nc?' + '+pm.nc+' картки':'')+(pm.nk?' + '+pm.nk+' тести КРОК':'')+' · '+kn+' з '+(a.length+C.length)+' правильно</div>'+
     '<button class="btn" id="bprep">✅ Підготуйся до пари</button>'+(D.length?'<button class="btn alt" id="brep">🔁 Повторення на сьогодні ('+Math.min(D.length,SER)+')</button>':'');
+  if(window.FINAL){var F=finIds(),FA=F.a.concat(F.c,F.k),fk=FA.filter(known).length;   // 04.12: «Підсумковий» замість теми тижня
+    main='<div class="td-k">Підсумковий</div><div class="td-h">Фармакологія: увесь семестр</div><div class="td-s">10 хвилин: 5 тестів зошита + 2 картки + 3 тести КРОК з поясненнями · '+fk+' з '+FA.length+' правильно</div>'+
+      '<button class="btn" id="bfin0">✅ Готуюсь до підсумкового</button>'+(D.length?'<button class="btn alt" id="brep">🔁 Повторення на сьогодні ('+Math.min(D.length,SER)+')</button>':'')}
   var sub=r?'<div class="td-sub"><span class="tm">⏸ Не завершено: <b>'+esc(r.label)+'</b> · '+r.done+'/'+r.n+'</span><button class="lnk" id="brs">Продовжити</button><button class="rx" id="brn" aria-label="Скинути незавершений тест">✕</button></div>':'';
   // 24.11: нагадування від бота о 19:00 (лише в Telegram, коли вже є відповіді); 29.11 — одним дотиком
   var rem=TGW&&ON&&S.code&&any?(S.rem?'<div class="td-sub"><span class="tm mut">🔔 Нагадування о 19:00 увімкнено · вимкнути — /stop у чаті з ботом</span></div>'
@@ -376,12 +387,12 @@ function topic(slug){
   if($('bkb'))$('bkb').onclick=function(){start(series(t.kb,SER),'КРОК до теми · '+t.title,slug,true,false)};
   $('b2').onclick=function(){start(W,t.title,slug,false,false)};$('b3').onclick=function(){start(F,t.title,slug,false,false)};
 }
-function start(list,label,key,mixed,full,warm,cards){var o=start.opt||{};start.opt=null;if(!list.length)return;logEv('start',{key:key,n:list.length,warm:!!warm,ser:o.ser?1:0,prep:o.prep?1:0,duel:o.duel?1:0});var Q0=shuffle(list);if(start.first){var f0=start.first;Q0=[f0].concat(Q0.filter(function(x){return x!=f0}));start.first=null}R={q:Q0,all:list.slice(),n:list.length,done:0,first:{},miss:[],label:label,key:key,mixed:mixed,full:full,warm:!!warm,cards:!!cards,ser:o.ser||null,prep:!!o.prep,duel:o.duel||null,subj:o.subj||null};keepRun();window.scrollTo(0,0);next()}
+function start(list,label,key,mixed,full,warm,cards){var o=start.opt||{};start.opt=null;if(!list.length)return;logEv('start',{key:key,n:list.length,warm:!!warm,ser:o.ser?1:0,prep:o.prep?1:0,duel:o.duel?1:0,fin:o.fin?1:0});var Q0=shuffle(list);if(start.first){var f0=start.first;Q0=[f0].concat(Q0.filter(function(x){return x!=f0}));start.first=null}R={q:Q0,all:list.slice(),n:list.length,done:0,first:{},miss:[],label:label,key:key,mixed:mixed,full:full,warm:!!warm,cards:!!cards,ser:o.ser||null,prep:!!o.prep,fin:!!o.fin,duel:o.duel||null,subj:o.subj||null};keepRun();window.scrollTo(0,0);next()}
 // 19.11: незавершений тест не губиться — зберігається після кожної відповіді (у браузері й на сервері разом із прогресом)
 function keepRun(){S.rt=Date.now();if(R){S.run=JSON.parse(JSON.stringify(R))}else delete S.run;save()}
 function runOk(r){return r&&r.q&&r.q.length&&r.all&&r.q.every(function(id){return BY[id]})}
 function resume(){var r=S.run;if(!runOk(r))return;logEv('resume',{key:r.key});R=JSON.parse(JSON.stringify(r));window.scrollTo(0,0);next()}
-function restart(){var r=S.run;if(!r)return;start.opt={ser:r.ser,prep:r.prep,duel:r.duel};start(r.all.filter(function(id){return BY[id]}),r.label,r.key,r.mixed,r.full,r.warm,r.cards)}
+function restart(){var r=S.run;if(!r)return;start.opt={ser:r.ser,prep:r.prep,fin:r.fin,duel:r.duel};start(r.all.filter(function(id){return BY[id]}),r.label,r.key,r.mixed,r.full,r.warm,r.cards)}
 // 20.11: тонка смужка замість великої картки (користувач: «маячить в очі»); ✕ — скинути незавершений тест
 function resumeCard(){var r=S.run;if(!runOk(r))return '';var a=Object.keys(r.first||{}).length;
   return '<div class="resume"><span class="ri">⏸</span><span class="rt"><b>'+esc(r.label)+'</b><i>не завершено · '+r.done+'/'+r.n+'</i></span>'+
@@ -445,9 +456,10 @@ function finish(early){
   // 29.11: серія (по 10) — «Ще 10» з тієї ж теми; «Готовий до пари» — свій заголовок; одразу після серії — нагадування одним дотиком
   var TS=r.ser?TOPICS.filter(function(x){return x.slug==r.ser})[0]:null,TA=TS?ids(TS).concat(r.prep?cardIds(TS):[]):[],tk=TA.filter(known).length;
   var shTxt=r.warm?'Розім\'явся перед тестами КРОК 1 з фармакології («'+(TP?TP.title:'')+'») — '+pct+'%. Тренажер до робочого зошита, безкоштовно:'
+    :r.fin?'Готуюсь до підсумкового з фармакології: '+pct+'% з першої спроби 💪 Пані КРОК 0 : '+ok+' Я. 10 хвилин — і ти теж готовий:'
     :r.prep&&TS?'Готуюсь до пари з фармакології («'+TS.title+'»): '+pct+'% з першої спроби 💪 Пані КРОК 0 : '+ok+' Я. 10 хвилин — і ти теж готовий:'
     :'Пройшов тренажер «'+r.label+'»: '+pct+'% з першої спроби ('+ok+' з '+a+') 💪 Пані КРОК 0 : '+ok+' Я. Спробуй і ти — тести КРОК 1 до робочого зошита з фармакології:';
-  var head=r.prep?(pct>=80?'Готовий до <em>пари</em> ✅':pct>=50?'Майже <em>готовий</em>':'Ще серія — і <em>готовий</em>'):(perfect?'Ідеально!':done?'Зараховано всі '+r.n:'Тест <em>завершено</em>');
+  var head=r.fin?(pct>=80?'Готовий до <em>підсумкового</em> ✅':pct>=50?'Майже <em>готовий</em>':'Ще серія — і <em>готовий</em>'):r.prep?(pct>=80?'Готовий до <em>пари</em> ✅':pct>=50?'Майже <em>готовий</em>':'Ще серія — і <em>готовий</em>'):(perfect?'Ідеально!':done?'Зараховано всі '+r.n:'Тест <em>завершено</em>');
   var remc=TGW&&ON&&S.code&&!S.rem?'<div class="remc" id="remc"><b>🔔 Нагадати завтра о 19:00?</b><span class="tm">Бот напише, лише коли буде що повторити — щоб не забулось до пари й до КРОКу.</span><button class="btn" id="brem2">Так, нагадуй</button></div>':'';
   // 29.11: виклик — результат проти суперника; після будь-якої серії ≤10 — «Кинь виклик одногрупнику»
   var DU=r.duel&&done?{him:r.duel.s,n:r.all.length}:null;
@@ -461,8 +473,9 @@ function finish(early){
    '<p class="lead">'+(perfect?'Пані КРОК тебе не підловить.':pct>=80?'Дуже добре! Помилки нижче — пройди їх ще раз.':pct>=50?'Непогано. Помилки нижче — пройди їх ще раз, і відсоток виросте.':'Пані КРОК поки веде — пройди помилки ще раз, вони повертаються, доки не запам\'ятаєш.')+'</p>'+
    (r.warm&&TP?'<button class="btn" id="bgo">Тепер — тести зошита ('+TP.tests.length+') →</button>':'')+
    (TS?'<button class="btn" id="bmore">Ще '+(r.prep?SER:Math.min(SER,ids(TS).length))+(left(TA)?' →':' на закріплення →')+'</button>':'')+
-   (r.miss.length&&!r.warm?'<button class="btn'+(TS?' alt':'')+'" id="b2">Пройти помилки ('+r.miss.length+')</button>':'')+
-   (TS?'':'<button class="btn'+(r.warm||(r.miss.length&&!r.warm)?' alt':'')+'" id="b1">'+(r.warm?'Розминка ще раз':'Пройти тест ще раз')+'</button>')+
+   (r.fin?'<button class="btn" id="bfin">Ще 10 до підсумкового →</button>':'')+
+   (r.miss.length&&!r.warm?'<button class="btn'+(TS||r.fin?' alt':'')+'" id="b2">Пройти помилки ('+r.miss.length+')</button>':'')+
+   (TS?'':'<button class="btn'+(r.fin||r.warm||(r.miss.length&&!r.warm)?' alt':'')+'" id="b1">'+(r.warm?'Розминка ще раз':'Пройти тест ще раз')+'</button>')+
    dc+remc+
    '<div class="row nav">'+(r.key=='mix'||r.key=='rep'?'':'<button class="btn sm alt" data-go="'+back+'">'+(r.key=='krokmix'?'До бази КРОК':'До теми')+'</button>')+'<button class="btn sm alt" data-go="#/">Усі теми</button></div>'+
    (dc?'':'<button class="btn share" id="bsh">📤 Поділитись результатом</button>')+'<button class="btn alt" id="bimg">🖼 Картинка результату для сторіс</button>'+
@@ -474,7 +487,7 @@ function finish(early){
   $('bimg').onclick=function(){shareImg({pct:pct,ok:ok,a:a,title:TS?TS.title:r.label,duel:DU?'Я '+ok+' : '+DU.him+' суперник':null,text:shTxt})};
   app.querySelectorAll('[data-go]').forEach(function(x){x.onclick=function(){go(x.dataset.go)}});
   if($('b1'))$('b1').onclick=function(){start(r.all.filter(function(id){return BY[id]}),r.label,r.key,r.mixed,r.full,r.warm,r.cards)};if($('b2'))$('b2').onclick=function(){start(r.miss.slice(),r.label,r.key,r.mixed,false)};
-  if($('bmore'))$('bmore').onclick=function(){if(r.prep)startPrep(TS);else startSeries(TS)};bindRem();
+  if($('bmore'))$('bmore').onclick=function(){if(r.prep)startPrep(TS);else startSeries(TS)};if($('bfin'))$('bfin').onclick=startFinal;bindRem();
 }
 // 20.11: перехід, що спрацьовує й тоді, коли адреса вже така сама (посилання на той самий #… нічого не робило)
 function go(h){if((location.hash||'#/')==h)route();else location.hash=h}
@@ -489,6 +502,7 @@ function used(){var n=0;Object.keys(S.st).forEach(function(k){var x=S.st[k];if(k
 function locked(){return GATE&&SUB!==true&&used()>=FREE}
 function after(){if(!GSHOW)return;if(SUB===true){logEv('gate_pass');GSHOW=0;if(R)next();else route()}else gate()}  // результат перевірки прийшов, поки видно замок
 function openTg(u){if(TGW&&TGW.openTelegramLink)TGW.openTelegramLink(u);else window.open(u,'_blank','noopener')}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('.kpost'):null;if(!a)return;e.preventDefault();logEv('post_open',{key:a.dataset.k,u:a.getAttribute('href')});openTg(a.getAttribute('href'))});
 function subCheck(cb){if(!GATE)return cb&&cb();if(!TGW){SUB='web';return cb&&cb()}
   if(S.subOk&&Date.now()-S.subOk<6*3600e3){SUB=true;return cb&&cb()}
   SUB=null;cb&&cb();
