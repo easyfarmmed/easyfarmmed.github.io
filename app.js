@@ -502,13 +502,14 @@ function next(){
   if(!R)return home();if(!R.q.length)return finish();if(!R.warm&&!R.duel&&!R.daily&&locked())return gate();GSHOW=0;   // виклик (≤10 питань) доводимо до результату без замка
   var id=R.q[0],t=BY[id],ord=shuffle(t.o.map(function(_,k){return k})),fv=!!(S.fav&&S.fav[id]);window.scrollTo(0,0);
   var kind=R.warm?'РОЗМИНКА':id.slice(0,3)=='dc-'?'КАРТКА ПРЕПАРАТУ':'ТЕСТ';
-  app.innerHTML=bar()+'<div class="bar"><i style="width:'+(100*R.done/R.n)+'%"></i></div><div class="meta">'+(R.daily?'<span>🧩 П\'ятірка №'+R.daily+'</span><span>питання '+Math.min(dCnt(R.daily)+1,dIds(R.daily).length)+' з '+dIds(R.daily).length+'</span>':'<span>'+R.done+' з '+R.n+' зараховано</span><span>залишилось: '+R.q.length+'</span>')+'</div>'+
+  app.innerHTML=bar()+'<div class="bar"><i style="width:'+(100*R.done/R.n)+'%"></i></div><div class="meta"><span class="ml"><button class="mback" id="bhome" title="На головну" aria-label="На головну">←</button>'+(R.daily?'🧩 П\'ятірка №'+R.daily:R.done+' з '+R.n+' зараховано')+'</span>'+(R.daily?'<span>питання '+Math.min(dCnt(R.daily)+1,dIds(R.daily).length)+' з '+dIds(R.daily).length+'</span>':'<span>залишилось: '+R.q.length+'</span>')+'</div>'+
    '<div class="qtools"><button class="fav'+(fv?' on':'')+'" id="bfav">'+(fv?'★ В обраному':'☆ В обране')+'</button><button class="fz'+(S.fast?' on':'')+'" id="bfz" title="Після правильної відповіді — одразу далі">⚡ Швидко</button></div>'+
    '<div class="q"><small>'+(t.y?'КРОК '+t.y.join(', ')+(t.y.length>1?' · 🔁 '+t.y.length+' РОКИ':'')+' · ':'')+(t.a?'ВІДПОВІДЬ — НАШ РОЗБІР · ':'')+(R.mixed?esc(t.topic).toUpperCase()+' · ':'')+kind+(t.m?' · КІЛЬКА ПРАВИЛЬНИХ':'')+(R.first[id]===false?' · ЩЕ РАЗ':'')+'</small>'+esc(t.q)+'</div>'+(t.m&&(S.hm||0)<3?'<div class="mhint">☑️ Тут кілька правильних: познач <b>усі</b>, потім натисни «Перевірити»</div>':'')+
    ord.map(function(k,j){return '<button class="opt'+(t.m?' mul':'')+'" data-k="'+k+'"><i>'+(t.m?'':L[j])+'</i><span>'+esc(t.o[k])+'</span></button>'}).join('')+
    (t.m?'<button class="btn" id="chk" disabled>Перевірити</button>':'')+'<div id="fb"></div>'+
    '<button class="endb" id="bend">'+(Object.keys(R.first).length?'⏹ Завершити тест і побачити результат':'✕ Вийти')+'</button>';
   $('bend').onclick=function(){finish(true)};
+  $('bhome').onclick=function(){go('#/')};   // 07.12: стрілочка в шапці — на головну; S.run збережено, тест можна продовжити
   // 29.11: ☆ обране і ⚡ швидкий режим (після правильної — одразу далі, без бульбашки)
   $('bfav').onclick=function(){S.fav=S.fav||{};if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();var on=!!S.fav[id];this.classList.toggle('on',on);this.textContent=on?'★ В обраному':'☆ В обране';logEv('fav',{on:on?1:0})};
   $('bfz').onclick=function(){S.fast=!S.fast;save();this.classList.toggle('on',!!S.fast)};
