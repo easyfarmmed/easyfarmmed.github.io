@@ -277,7 +277,7 @@ h2{font-weight:800;font-size:24px;margin:0;text-align:center}
         <div class="wart"><img id="wKro" alt=""><img id="wDoc" alt=""></div>
       </div>
       <div class="wr">
-        <div class="card"><div class="stat"><div><b id="wC">0</b>монеток</div><div><b id="wT">0:00</b>час</div><div><b id="wK">0</b>ворогів</div><div><b id="wR">0/3</b>рецепти</div></div></div>
+        <div class="card"><div class="stat"><div><b id="wC">0</b>монеток</div><div><b id="wT">0:00</b>час</div><div><b id="wK">0</b>ворогів</div><div><b id="wX">0</b>комбо</div><div><b id="wR">0/3</b>рецепти</div></div></div>
         <div class="bub" id="wTip"></div>
         <button class="b big" id="wNext">▶ Далі</button>
         <div class="mrow"><button class="b plum" id="wLab">🧪 Лабораторія</button><button class="b sec" id="wRe">↻</button><button class="b sec" id="wMap">🗺</button></div>
@@ -419,7 +419,7 @@ var sws,dis={},coinGot=0,hits=0;
 function resetLevel(n){
  if(n){CUR=n;LD=LEVELS[n-1];LV=LD.rows;W=LV[0].length;H=LV.length;bgStrip=null;$('stage').style.background='linear-gradient('+LD.sky[0]+','+LD.sky[1]+')'}
  sws=[];grid=[];ens=[];coinsL=[];signs=[];cps=[];shots=[];parts=[];pops=[];fin=null;runCoins=0;kills=0;tRun=0;glare=0;shootCd=0;seenRun={};
- boxC={};bumps={};items=[];dis={};coinGot=0;hits=0;springs=[];plats=[];runRec=0;beat=0;var nrec=0;
+ boxC={};bumps={};items=[];dis={};coinGot=0;hits=0;springs=[];plats=[];runRec=0;beat=0;combo=0;comboT=0;comboMax=0;killMul=1;shake=0;hstop=0;cfx=null;var nrec=0;
  dose={};Object.keys(WEAP).forEach(function(k){dose[k]=DOSES[star(k)]||0});
  for(var y=0;y<H;y++){var r=[];for(var x=0;x<W;x++){var c=LV[y][x],px=x*T,py=y*T;
   if(c==='#'||c==='-'||c==='m'||c==='F'){r.push(c);continue}
@@ -489,10 +489,19 @@ function bump(cx,cy){if(tileAt(cx,cy)!=='B')return;grid[cy][cx]='b';var k=cx+','
  ens.forEach(function(e){if(!e.dead&&e.t!=='fos'&&e.x<x+T/2&&e.x+e.w>x-T/2&&Math.abs(e.y+e.h-y)<6)kill(e,1)})}
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 function burst(x,y,n,c,sp,up){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=(.3+Math.random())*(sp||120);parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(up||0),l:.5+Math.random()*.4,m:.9,c:c,r:2+Math.random()*3})}}
-function pop(x,y,t,c){pops.push({x:x,y:y,t:t,c:c||'#1e2a3a',l:1.1})}
-function addCoins(n,x,y){runCoins+=n;pop(x,y,'+'+n,'#d99a12');sfx('coin')}
+function pop(x,y,t,c,big){pops.push({x:x,y:y,t:t,c:c||'#1e2a3a',l:big?.8:1.1,big:big})}
+var combo=0,comboT=0,comboMax=0,killMul=1,shake=0,hstop=0,cfx=null;
+var HITW=['Бам!','Хрусь!','Шмяк!','Бум!','Тиць!'];
+function comboMul(){return combo>=8?4:combo>=5?3:combo>=3?2:1}
+function addCoins(n,x,y){if(killMul>1){n*=killMul;killMul=1}runCoins+=n;pop(x,y,'+'+n,'#d99a12');sfx('coin')}
+function comboHit(e){var m0=comboMul();combo++;comboT=2.6;if(combo>comboMax)comboMax=combo;var m=comboMul();killMul=m;hstop=.06;shake=Math.max(shake,4);
+ pop(e.x+e.w/2,e.y-22,HITW[(Math.random()*HITW.length)|0],'#1e2a3a',1);
+ if(m>m0){cfx={t:'КОМБО ×'+m+'!',l:1.1};burst(P.x+P.w/2,P.y+10,16,'#ffc928',160,60);sfx('item');buzz('light');P.sx=1.15;P.sy=.88;
+  if(!S.seen.combo){S.seen.combo=1;save();toast('Комбо! Б\'єш ворогів одного за одним без ударів по тобі — монетки множаться: ×2, ×3, ×4.','doc')}}}
+function comboBreak(){if(combo>=3)pop(P.x+P.w/2,P.y-30,'комбо '+combo+' обірвано','#d7263d');combo=0;comboT=0}
 
-function step(dt){
+function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/2,P.y-30,'комбо ×'+comboMul()+' · '+combo+' поспіль','#1f8a70');combo=0}}
+ shake=Math.max(0,shake-dt*28);if(cfx){cfx.l-=dt;if(cfx.l<=0)cfx=null}
  time+=dt;tRun+=dt;var deb=P.deb>0,adr=P.adr>0,par=P.par>0,dir=(K.r?1:0)-(K.l?1:0),ana=P.ana>0,maxv=MAXV*(deb?.55:1)*(adr?1.4:1)*(par?.6:1)*(ana?.72:1),wasOn=P.on,jk=(deb?.84:1)*(adr?1.1:1)*(ana?.9:1);
  // рухомі капсули (Крокусь їде разом із капсулою)
  plats.forEach(function(p){p.ph+=dt*p.sp;var nx=p.x0+Math.sin(p.ph)*p.ax,ny=p.y0+Math.sin(p.ph)*p.ay;p.dx=nx-p.x;p.dy=ny-p.y;p.x=nx;p.y=ny});
@@ -610,7 +619,7 @@ function burstMast(e){e.st=1;burst(e.x+e.w/2,e.y+e.h/2,22,'#f28fb0',170,50);sfx(
 function openSw(w){w.open=1;w.t=0;sfx('ok');buzz('medium');burst(w.x+w.w/2,w.y+6,16,'#8a5bb8',140,60);pop(w.x+w.w/2,w.y-20,'рецептор вільний!','#1e9e5a');
  if(w.k==='epi'){if(!S.seen.swEpi){S.seen.swEpi=1;save();toast('Адреналін → β₂-рецептори → бронхи розширились. Міст-бронх відкрито!','doc')}return}
  if(!S.seen.swOpen){S.seen.swOpen=1;save();toast('Прозерин → більше ацетилхоліну → тубокурарин витіснено. Нерв знову наказує м\'язу — міст скорочується!','doc')}}
-function kill(e,how){e.dead=1;e.dt=0;kills++;
+function kill(e,how){e.dead=1;e.dt=0;kills++;comboHit(e);
  if(e.t==='web'){addCoins(1,e.x+e.w/2,e.y);burst(e.x+e.w/2,e.y+e.h/2,12,'#b79cd8',90);sfx('swing');return}
  if(e.t==='bee'){e.vy=-120;e.vx=P.face*60;addCoins(2,e.x+e.w/2,e.y-6);burst(e.x+e.w/2,e.y+e.h/2,10,'#ffc928',120);sfx('stomp');return}
  if(e.t==='his'){e.vy=-260;e.vx=P.face*50;addCoins(how===2?3:2,e.x+e.w/2,e.y-6);burst(e.x+e.w/2,e.y+e.h/2,10,'#f28fb0',120);sfx('stomp');return}
@@ -627,7 +636,7 @@ function take(it){var x=it.x,y=it.y;burst(x,y,10,it.t==='adr'?'#f6c343':it.t==='
  else if(it.t==='vit'){if(P.hp<3){P.hp++;pop(x,y-16,'+1 ❤','#e5484d')}else addCoins(3,x,y-16)}
  else if(it.t==='rec'){runRec|=1<<it.n;var n=0;for(var i=0;i<3;i++)if(runRec>>i&1)n++;pop(x,y-16,'рецепт '+n+'/3','#1f8a70');toast(n<3?'Рецепт Капі знайдено: '+n+' з 3. Збери всі — і отримаєш бонус!':'Усі 3 рецепти! +15 монеток на фініші.','doc');return}
  if(TIPS[it.t]&&!seenRun['t'+it.t]){seenRun['t'+it.t]=1;if(!S.seen['t'+it.t]||it.t!=='vit'){S.seen['t'+it.t]=1;save();toast(TIPS[it.t],it.t==='adr'?'doc':'doc')}}}
-function hurt(fx,keepVy){if(P.inv>0)return;
+function hurt(fx,keepVy){if(P.inv>0)return;shake=Math.max(shake,P.sh?5:10);if(!P.sh)comboBreak();
  if(P.sh){P.sh=0;P.inv=1;P.vx=(P.x+P.w/2<fx?-1:1)*200;if(!keepVy)P.vy=-280;burst(P.x+P.w/2,P.y+P.h/2,16,'#7cc8f0',150);pop(P.x+P.w/2,P.y-12,'заблоковано!','#2a7fb8');sfx('block');buzz('medium');return}P.hp--;P.inv=1.3;P.vx=(P.x+P.w/2<fx?-1:1)*240;if(!keepVy)P.vy=-330;sfx('hurt');buzz('err');if(P.hp<=0)faint()}
 function faint(){var lost=Math.min(5,runCoins);runCoins-=lost;respawn();P.hp=3;toast('Капі-лікар тебе підлатав. Лікування: −'+lost+' монеток.','doc',1)}
 function respawn(){P.x=cp.x;P.y=cp.y;P.vx=P.vy=0;P.inv=1.5;P.deb=0;P.adr=0;P.par=0;P.ana=0;P.plat=null;cam.x=Math.max(0,Math.min(W*T-VW,P.x-VW*.35))}
@@ -744,6 +753,8 @@ function drawHud(){ctx.save();ctx.scale(DPR,DPR);var x=12,y=12+(window.visualVie
  ctx.fillStyle='#fff';ctx.fillRect(x+16.4,y+12,3.2,12);ctx.fillRect(x+12,y+16.4,12,3.2);ctx.fillStyle='#1e2a3a';ctx.font='800 19px Nunito,sans-serif';ctx.textAlign='left';ctx.fillText(String(S.coins+runCoins),x+34,y+25);
  var hx=x+114;ctx.fillStyle='rgba(255,255,255,.92)';rr(hx,y,92,36,18);ctx.fill();for(var i=0;i<3;i++){heart(hx+18+i*28,y+18,i<P.hp)}
  var cy2=y+44;function chip(t,c,w){ctx.fillStyle=c;rr(x,cy2,w,26,13);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='left';ctx.fillText(t,x+12,cy2+18);cy2+=32}
+ if(combo>=2){var cm=comboMul();chip('🔥 Комбо '+combo+(cm>1?' · ×'+cm:''),cm>=4?'rgba(229,72,77,.95)':cm>=3?'rgba(242,107,58,.95)':'rgba(217,154,18,.95)',cm>1?150:110);ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(x+10,cy2-9,Math.max(0,comboT/2.6)*((cm>1?150:110)-20),3)}
+ if(cfx){var k2=cfx.l,s3=1+Math.max(0,k2-.85)*3;ctx.save();ctx.translate(CW/2,CH*.3);ctx.scale(s3,s3);ctx.globalAlpha=Math.min(1,k2*2);ctx.font='900 34px Nunito,sans-serif';ctx.textAlign='center';ctx.lineWidth=7;ctx.strokeStyle='#fff';ctx.strokeText(cfx.t,0,0);ctx.fillStyle='#f26b3a';ctx.fillText(cfx.t,0,0);ctx.restore();ctx.globalAlpha=1}
  if(P.ana>0)chip('Анафілаксія · '+Math.ceil(P.ana)+' с → адреналін!','rgba(215,38,61,.95)',236);
  if(P.deb>0)chip('М-ефекти · '+Math.ceil(P.deb)+' с','rgba(124,200,90,.95)',140);
  if(P.adr>0)chip('⚡ Адреналін · '+Math.ceil(P.adr)+' с','rgba(217,154,18,.95)',150);
@@ -753,7 +764,7 @@ function drawHud(){ctx.save();ctx.scale(DPR,DPR);var x=12,y=12+(window.visualVie
  ctx.restore()}
 function heart(x,y,full){ctx.save();ctx.translate(x,y);ctx.fillStyle=full?'#e5484d':'#d6dfe3';ctx.beginPath();ctx.moveTo(0,8);ctx.bezierCurveTo(-14,-2,-9,-13,0,-6);ctx.bezierCurveTo(9,-13,14,-2,0,8);ctx.fill();
  if(full){ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(-5,-5,2.5,0,7);ctx.fill()}ctx.restore()}
-function render(){if(!grid)return;ctx.setTransform(DPR,0,0,DPR,0,0);drawBg();ctx.setTransform(DPR*SC,0,0,DPR*SC,-cam.x*DPR*SC,-cam.y*DPR*SC);
+function render(){if(!grid)return;ctx.setTransform(DPR,0,0,DPR,0,0);drawBg();var shx=shake?(Math.random()-.5)*shake:0,shy=shake?(Math.random()-.5)*shake:0;ctx.setTransform(DPR*SC,0,0,DPR*SC,(-cam.x+shx)*DPR*SC,(-cam.y+shy)*DPR*SC);
  drawTiles();drawBoxes(Math.max(0,Math.floor(cam.x/T)),Math.min(W-1,Math.ceil((cam.x+VW)/T)),Math.max(0,Math.floor(cam.y/T)),Math.min(H-1,Math.ceil((cam.y+VH)/T)));
  drawCaps(Math.max(0,Math.floor(cam.x/T)),Math.min(W-1,Math.ceil((cam.x+VW)/T)),Math.max(0,Math.floor(cam.y/T)),Math.min(H-1,Math.ceil((cam.y+VH)/T)));drawMuscle(Math.max(0,Math.floor(cam.x/T)),Math.min(W-1,Math.ceil((cam.x+VW)/T)),Math.max(0,Math.floor(cam.y/T)),Math.min(H-1,Math.ceil((cam.y+VH)/T)));sws.forEach(drawSw);
  springs.forEach(drawSpring);plats.forEach(drawPlat);signs.forEach(drawSign);items.forEach(function(it){if(it.x>cam.x-30&&it.x<cam.x+VW+30)drawItem(it)});cps.forEach(drawCp);if(fin)drawFin();
@@ -762,7 +773,7 @@ function render(){if(!grid)return;ctx.setTransform(DPR,0,0,DPR,0,0);drawBg();ctx
  shots.forEach(function(s){spr(WEAP[s.k].spr,s.x,s.y+11,22,s.face<0,time*18*s.face)});
  drawPlayer();
  parts.forEach(function(p){ctx.globalAlpha=Math.max(0,Math.min(1,p.l*2));ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});ctx.globalAlpha=1;
- ctx.textAlign='center';pops.forEach(function(p){ctx.globalAlpha=Math.min(1,p.l*1.6);ctx.font='800 14px Nunito,sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.strokeText(p.t,p.x,p.y);ctx.fillStyle=p.c;ctx.fillText(p.t,p.x,p.y)});ctx.globalAlpha=1;
+ ctx.textAlign='center';pops.forEach(function(p){ctx.globalAlpha=Math.min(1,p.l*1.6);var sc2=p.big?1+Math.max(0,p.l-.6)*1.5:1;ctx.font='800 '+Math.round((p.big?19:14)*sc2)+'px Nunito,sans-serif';ctx.lineWidth=p.big?5:4;ctx.strokeStyle='#fff';ctx.strokeText(p.t,p.x,p.y);ctx.fillStyle=p.c;ctx.fillText(p.t,p.x,p.y)});ctx.globalAlpha=1;
  ctx.setTransform(DPR,0,0,DPR,0,0);
  if(P.deb>0){var g=ctx.createRadialGradient(CW/2,CH/2,CH*.25,CW/2,CH/2,CH*.75);g.addColorStop(0,'rgba(150,210,90,0)');g.addColorStop(1,'rgba(150,210,90,'+(.28+Math.sin(time*5)*.06)+')');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH)}
  if(P.par>0){var g4=ctx.createRadialGradient(CW/2,CH/2,Math.min(CW,CH)*.3,CW/2,CH/2,Math.max(CW,CH)*.7);g4.addColorStop(0,'rgba(138,91,184,0)');g4.addColorStop(1,'rgba(138,91,184,.3)');ctx.fillStyle=g4;ctx.fillRect(0,0,CW,CH)}
@@ -804,7 +815,7 @@ function win(){if(state!=='play')return;state='win';clearKeys();$('intro').class
  $('wStars').innerHTML=[0,1,2].map(function(i){return '<div class="ws'+(i===1?' mid':'')+((got>>i&1)?' on':'')+'" style="animation-delay:'+(i*.25)+'s"><b style="animation-delay:'+(.2+i*.3)+'s">★</b>'+lbl[i]+(i===2?' · '+Math.round(coinPct()*100)+'%':'')+'</div>'}).join('');
  setTimeout(function(){[0,1,2].forEach(function(i){if(got>>i&1)setTimeout(function(){sfx('coin')},(200+i*300))})},10);
  $('wH').textContent=nr===3&&coinPct()>=.8?'Ідеально! 🎉':'Рівень '+CUR+' пройдено!';
- $('wC').textContent=runCoins;$('wT').textContent=fmt(tRun);$('wK').textContent=kills;$('wR').textContent=nr+'/3';$('wAll').textContent=S.coins;
+ $('wC').textContent=runCoins;$('wT').textContent=fmt(tRun);$('wK').textContent=kills;$('wX').textContent=comboMax;$('wR').textContent=nr+'/3';$('wAll').textContent=S.coins;
  var nx=MAP[CUR],nb=$('wNext');if(nx&&!nx.soon){nb.style.display='';nb.textContent='▶ Рівень '+nx.n+': '+nx.name;nb.onclick=function(){play(nx.n)}}else{nb.style.display='';nb.textContent='🗺 До карти світу';nb.onclick=function(){map()}}
  var tip;
  if(CUR===1)tip=!star('atr')?(S.coins>=20?'Монеток досить! У Лабораторії Капі синтезуй атропін — і розчиняй ФОС-краплі.':'На атропін потрібно 20 монеток. Пройди рівень ще раз — і повертайся.'):(first?'Відкрито рівень 2 — Нервово-м\'язовий міст. А в Лабораторії з\'явився прозерин!':'Атропін у тебе є. Зазирни в Лабораторію: чи не час прокачати його?');
@@ -861,7 +872,7 @@ function map(keep){state='map';clearKeys();setPad(false);$('mapCoins').textConte
  $('mapInfo').innerHTML='<div class="mi"><div class="qmeta">Рівень '+m.n+' · <span class="zz">'+[0,1,2].map(function(i){return '<i class="'+((st>>i&1)?'on':'')+'">★</i>'}).join('')+'</span>'+(L.done?' · рекорд '+fmt(L.best||0):'')+'</div><div class="t">'+m.name+'</div>'+
   '<div class="d">Ліки рівня: <b>'+wn+'</b> '+(wst?'<span class="stars">'+'★'.repeat(wst)+'</span>':'— синтезуй у Лабораторії')+'</div></div><button class="b big play" id="mapGo">▶ Грати</button>';
  $('mapGo').onclick=function(){play(mapSel)};show('map')}
-$('mPlay').onclick=function(){unlockAudio();wantLand();if(!S.seen.story)story(function(){map()});else map()};
+$('mPlay').onclick=function(){unlockAudio();wantLand();if(!S.seen.story&&!lvDone(1)){S.seen.story=1;save();play(1)}else map()};
 $('mLab').onclick=function(){lab('menu')};$('mSnd').onclick=toggleSnd;$('pSnd').onclick=toggleSnd;$('mHelp').onclick=helpOpen;$('mStory').onclick=function(){story()};
 $('bp').onclick=function(){pause()};$('pGo').onclick=resume;$('pRe').onclick=function(){play()};$('pMenu').onclick=function(){map()};
 $('wLab').onclick=function(){lab('win')};$('wRe').onclick=function(){play()};$('wMap').onclick=function(){map()};
@@ -932,7 +943,7 @@ $('sBack').onclick=function(){lab()};
 // ---------- цикл
 var last=0,acc=0;
 function frame(ts){requestAnimationFrame(frame);var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
- if(state==='play'){acc+=dt;while(acc>=STEP){step(STEP);acc-=STEP}}else{acc=0;time+=dt}
+ if(state==='play'){if(hstop>0){hstop-=dt;acc=0}else{acc+=dt;while(acc>=STEP){step(STEP);acc-=STEP}}}else{acc=0;time+=dt}
  render()}
 resize();resetLevel();cityBg();menu();requestAnimationFrame(frame);
 window.__G={S:S,P:function(){return P},st:function(){return state},ens:function(){return ens},coins:function(){return runCoins},play:play,lab:lab,K:K,
