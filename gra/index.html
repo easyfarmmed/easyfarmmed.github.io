@@ -332,6 +332,24 @@ h2{font-weight:800;font-size:24px;margin:0;text-align:center}
 #lvup{position:fixed;left:50%;top:14%;transform:translate(-50%,-30px) scale(.8);opacity:0;z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 26px 14px;border-radius:22px;background:linear-gradient(#a487ff,#6a45e0);color:#fff;border:3px solid #fff;box-shadow:0 10px 30px rgba(60,30,140,.35);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
 #lvup.show{opacity:1;transform:translate(-50%,0) scale(1)}#lvup b{font:700 22px Unbounded,Nunito,sans-serif}#lvup .rk{font:800 14px Nunito,sans-serif;color:#ffe48a}#lvup span{font:800 13px Nunito,sans-serif;display:flex;align-items:center;gap:4px}#lvup .coin{width:16px;height:16px}
 #menu .mchips #mSkl.hot em{background:#7048e8}
+
+/* ===== важливі підказки (11.12) */
+#tipm{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(18,30,44,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+#tipm.show{opacity:1;pointer-events:auto}
+#tipm .tcard{position:relative;display:flex;gap:16px;align-items:center;width:min(640px,92vw);max-height:92%;background:#fff;border:4px solid #fff;border-radius:26px;padding:16px 18px 16px 16px;box-shadow:0 18px 50px rgba(10,20,40,.35),0 0 0 3px #cfe3dc inset;transform:scale(.7) translateY(20px);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#tipm.show .tcard{transform:none}
+#tipm .tpic{flex:none;width:min(130px,26vh);height:min(130px,26vh);border-radius:22px;background:radial-gradient(circle at 50% 40%,#fff7d6,#ffe9a8 60%,#f6d27a);display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+#tipm .tpic img{max-width:78%;max-height:78%;object-fit:contain;animation:tpb 1.6s ease-in-out infinite}
+#tipm .tpic span{font-size:min(64px,13vh);animation:tpb 1.6s ease-in-out infinite}
+@keyframes tpb{50%{transform:translateY(-6px) rotate(-3deg)}}
+#tipm .tbody{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#tipm .tkick{font:800 11px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#e3f4ee;color:#1f8a70}
+#tipm .tkick.owl{background:#f1e9fb;color:#6a45a8}#tipm .tkick.kro{background:#fde7e8;color:#c3343a}
+#tipm h3{margin:2px 0 0;font:700 clamp(17px,4.6vh,23px)/1.15 Unbounded,Nunito,sans-serif;color:#1e2a3a}
+#tipm p{margin:2px 0 6px;font:700 clamp(13px,3.6vh,16px)/1.35 Nunito,sans-serif;color:#3b4a5a}
+#tipm #tOk{align-self:stretch;margin-top:2px;padding:10px 18px;font-size:clamp(15px,4vh,18px)}
+#tipm .tq{font:800 11px Nunito,sans-serif;color:#9aa6b2;align-self:flex-end;min-height:0}
+#tipm .twho{position:absolute;right:-14px;top:-30px;width:min(70px,15vh);height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
 </style><script src="https://telegram.org/js/telegram-web-app.js"></script></head>
 <body>
 <div id="app">
@@ -339,6 +357,7 @@ h2{font-weight:800;font-size:24px;margin:0;text-align:center}
     <canvas id="cv"></canvas>
     <button id="bp" aria-label="Пауза">⏸</button>
     <div id="toast"><img alt=""><div></div></div>
+    <div id="tipm"><div class="tcard"><div class="tpic" id="tPic"></div><div class="tbody"><div class="tkick" id="tKick">Порада Капі</div><h3 id="tT"></h3><p id="tX"></p><button class="b big" id="tOk">Зрозуміло ▶</button><div class="tq" id="tQ"></div></div><img class="twho" id="tWho" alt=""></div></div>
 
     <div id="intro"><div class="it"></div><div class="ig"></div></div>
 
@@ -632,9 +651,26 @@ var tT=0;
 function toast(txt,who,warn){var el=$('toast');el.querySelector('img').src=SPR[who==='owl'?'owl_a':who==='kro'?'kro_g':'doc'].src;el.querySelector('div').textContent=txt;
  el.className='show'+(warn?' warn':'');clearTimeout(tT);tT=setTimeout(function(){el.className=''},Math.max(3200,txt.length*55))}
 function hideToast(){clearTimeout(tT);$('toast').className=''}
+// ---------- важливі підказки (11.12): вікно ставить гру на паузу, показується один раз
+var tipQ=[],tipOn=0;
+var qPend=null;
+function tipImp(key,title,text,pic,who){if(window.__noTip||(key&&S.seen['ti_'+key])){toast(text,who);return}
+ if(state!=='play'&&state!=='tip'){toast(text,who);return}
+ if(key){S.seen['ti_'+key]=1;save()}tipQ.push({t:title,x:text,p:pic,w:who||'doc'});if(!tipOn)tipNext()}
+function tipNext(){var t=tipQ.shift(),m=$('tipm');if(!t){tipOn=0;m.classList.remove('show');if(state==='tip'){state='play';clearKeys();setPad(true);if(qPend!=null){var q=qPend;qPend=null;setTimeout(function(){openQuiz(q)},180)}}return}
+ tipOn=1;state='tip';clearKeys();setPad(false);hideToast();
+ var pic=$('tPic');pic.innerHTML=t.p?(t.p.charAt(0)==='#'?'<span>'+t.p.slice(1)+'</span>':SPR[t.p]?'<img src="'+SPR[t.p].src+'" alt="">':''):'';pic.style.display=t.p?'':'none';
+ $('tKick').textContent=t.w==='owl'?'Пані КРОК попереджає':t.w==='kro'?'Увага!':'Порада Капі';$('tKick').className='tkick '+t.w;
+ $('tT').textContent=t.t;$('tX').textContent=t.x;$('tWho').src=SPR[t.w==='owl'?'owl_a':t.w==='kro'?'kro_w':'doc'].src;
+ $('tQ').textContent=tipQ.length?'Ще '+tipQ.length+' →':'';$('tOk').textContent=tipQ.length?'Далі ▶':'Зрозуміло ▶';
+ m.classList.remove('show');void m.offsetWidth;m.classList.add('show');sfx(t.w==='owl'?'nope':'box');buzz('light');tipOk.t=Date.now()}
+function tipOk(){if(!tipOn||Date.now()-(tipOk.t||0)<350)return;sfx('ok');tipNext()}
+$('tOk').onclick=tipOk;
+function signTitle(t){var m=t.match(/^[^!.?]{3,46}[!?.]/);return m?[m[0].replace(/[.]$/,''),t.slice(m[0].length).trim()||t]:['Порада Капі',t]}
+var SIGNIMP={1:{'1':'kro','7':'#🧰','2':'crab','3':'hog','4':'fos','Q':'#💊'},2:{'1':'kro','2':'spi','3':'lock','4':'spi'},3:{'1':'bee','2':'bee','4':'mast_p','6':'adr'}};
 
 // ---------- рівень
-var grid, P, ens, coinsL, signs, cps, fin, shots, parts, pops, cam={x:0,y:0}, cp, runCoins, kills, tRun, glare, dose, shootCd, seenRun, state='menu', time=0;
+var qOpen={};var grid, P, ens, coinsL, signs, cps, fin, shots, parts, pops, cam={x:0,y:0}, cp, runCoins, kills, tRun, glare, dose, shootCd, seenRun, state='menu', time=0;
 var boxC, bumps, items, springs, plats, runRec, beat;
 function tileAt(cx,cy){if(cx<0||cx>=W)return '#';if(cy<0)return grid[0][cx]==='G'?'G':'.';if(cy>=H)return '.';return grid[cy][cx]}
 function solid(c){return c==='#'||c==='B'||c==='b'||c==='G'}
@@ -645,7 +681,7 @@ var sws,dis={},coinGot=0,hits=0,mb=null,gates=[],banked=0,boxN={},qOk=0,qAll=0;
 function resetLevel(n){
  if(n){CUR=n;LD=n==='d'?dailyLD():LEVELS[n-1];LV=LD.rows;W=LV[0].length;H=LV.length;BG=null;TL=null}
  sws=[];grid=[];ens=[];coinsL=[];signs=[];cps=[];shots=[];parts=[];pops=[];fin=null;runCoins=0;kills=0;tRun=0;glare=0;shootCd=0;seenRun={};
- boxC={};bumps={};items=[];gates=[];mb=null;banked=0;boxN={};qOk=0;qAll=0;var qn=0;dis={};coinGot=0;hits=0;springs=[];plats=[];runRec=0;beat=0;boss=null;drops=[];bossWrong=0;hurtN=0;revUsed=0;goldAcc=0;combo=0;comboT=0;comboMax=0;killMul=1;shake=0;hstop=0;cfx=null;var nrec=0;
+ boxC={};qOpen={};qPend=null;tipQ=[];tipOn=0;$('tipm').classList.remove('show');bumps={};items=[];gates=[];mb=null;banked=0;boxN={};qOk=0;qAll=0;var qn=0;dis={};coinGot=0;hits=0;springs=[];plats=[];runRec=0;beat=0;boss=null;drops=[];bossWrong=0;hurtN=0;revUsed=0;goldAcc=0;combo=0;comboT=0;comboMax=0;killMul=1;shake=0;hstop=0;cfx=null;var nrec=0;
  dose={};Object.keys(WEAP).forEach(function(k){dose[k]=star(k)?DOSES[star(k)]+upL('dose')+sk('pharm'):0});
  for(var y=0;y<H;y++){var r=[];for(var x=0;x<W;x++){var c=LV[y][x],px=x*T,py=y*T;
   if(c==='#'||c==='-'||c==='m'||c==='F'){r.push(c);continue}
@@ -682,7 +718,7 @@ var K={l:0,r:0,j:0},jp=false,ap=false,sp=false,wp_=false;
 function clearKeys(){K.l=K.r=K.j=0;jp=ap=sp=false;document.querySelectorAll('.on').forEach(function(e){e.classList.remove('on')})}
 var KM={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'j',ArrowUp:'j',KeyW:'j'};
 addEventListener('keydown',function(e){unlockAudio();if(e.code==='Escape'||e.code==='KeyP'){if(state==='play')pause();else if(state==='pause')resume();return}
- if(state!=='play')return;var k=KM[e.code];if(k){e.preventDefault();if(k==='j'&&!K.j)jp=true;K[k]=1}
+ if(state==='tip'){if(e.code==='Enter'||e.code==='Space'||e.code==='KeyJ'||e.code==='Escape'){e.preventDefault();tipOk()}return}if(state!=='play')return;var k=KM[e.code];if(k){e.preventDefault();if(k==='j'&&!K.j)jp=true;K[k]=1}
  if(e.code==='KeyJ'||e.code==='KeyX'){if(!e.repeat)ap=true}if(e.code==='KeyK'||e.code==='KeyC'){if(!e.repeat)sp=true}if(e.code==='KeyL'||e.code==='KeyQ'){if(!e.repeat)wp_=true}});
 addEventListener('keyup',function(e){var k=KM[e.code];if(k)K[k]=0});
 (function(){var dp=$('dp'),bl=dp.querySelector('.l'),br=dp.querySelector('.r'),act=null;
@@ -714,7 +750,7 @@ function moveY(o,dy){var pb=o.y+o.h;o.y+=dy;o.on=false;var l=Math.floor((o.x+1)/
 function bump(cx,cy){if(tileAt(cx,cy)!=='B')return;grid[cy][cx]='b';var k=cx+','+cy,t=boxC[k];bumps[k]=.18;sfx('box');buzz('light');
  var x=cx*T+T/2,y=cy*T;burst(x,y,6,'#ffffff',80,40);
  if(t==='coin'){addCoins(3,x,y-14);for(var i=0;i<3;i++)parts.push({x:x,y:y,vx:(i-1)*40,vy:-260,l:.55,m:1.2,c:'#f6c343',r:5})}
- else if(t==='quiz'){burst(x,y,14,'#b79cd8',140,60);sfx('ok');var qi=boxN[k]||0;setTimeout(function(){openQuiz(qi)},220)}
+ else if(t==='quiz'){qOpen[k]=time;burst(x,y-6,18,'#ffd34d',160,80);burst(x,y,10,'#b79cd8',120,40);sfx('item');var qi=boxN[k]||0;setTimeout(function(){if(state==='tip')qPend=qi;else openQuiz(qi)},520)}
  else{items.push({t:t,x:x,y:y-4,y0:y-20,ph:0,rise:1});if(!S.seen.box){S.seen.box=1;save()}}
  ens.forEach(function(e){if(!e.dead&&e.t!=='fos'&&e.x<x+T/2&&e.x+e.w>x-T/2&&Math.abs(e.y+e.h-y)<6)kill(e,1)})}
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
@@ -730,7 +766,7 @@ function addCoins(n,x,y){if(killMul>1){n*=killMul;killMul=1}if(sk('gold')){goldA
 function comboHit(e){var m0=comboMul();combo++;comboT=2.6;if(combo>comboMax)comboMax=combo;var m=comboMul();killMul=m;hstop=.06;shake=Math.max(shake,4);
  pop(e.x+e.w/2,e.y-22,HITW[(Math.random()*HITW.length)|0],'#1e2a3a',1);
  if(m>m0){cfx={t:'КОМБО ×'+m+'!',l:1.1};burst(P.x+P.w/2,P.y+10,16,'#ffc928',160,60);sfx('item');buzz('light');P.sx=1.15;P.sy=.88;
-  if(!S.seen.combo){S.seen.combo=1;save();toast('Комбо! Б\'єш ворогів одного за одним без ударів по тобі — монетки множаться: ×2, ×3, ×4.','doc')}}}
+  if(!S.seen.combo){S.seen.combo=1;save();tipImp('combo','Комбо!','Б\'єш ворогів одного за одним без ударів по тобі — монетки множаться: 3 поспіль ×2, 5 — ×3, 8 — ×4. Пропустиш удар — комбо обірветься.','crab_x','doc')}}}
 function bossStep(dt){var b=boss;if(!b)return;b.inv-=dt;
  drops.forEach(function(d){d.vy+=G*.45*dt;d.y+=d.vy*dt;d.r=(d.r||0)+dt*8;
   if(hit(P,{x:d.x-9,y:d.y-9,w:18,h:18})){d.gone=1;hurt(d.x);burst(d.x,d.y,10,'#8a5bb8',120);return}
@@ -841,7 +877,7 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
  if(P.adr>0){P.adr-=dt;beat-=dt;if(beat<=0){beat=.42;sfx('beat')}if(Math.abs(P.vx)>60&&Math.random()<dt*30)parts.push({x:P.x+P.w/2-P.face*8,y:P.y+14+Math.random()*20,vx:-P.face*40,vy:0,l:.3,m:0,c:'#f6c343',r:3});
   if(P.adr<=0)pop(P.x+P.w/2,P.y-10,'серце заспокоїлось','#5b6b7a')}
  if(P.ana>0){P.ana-=dt;if(Math.random()<dt*6)parts.push({x:P.x+P.w/2+(Math.random()-.5)*22,y:P.y+10+Math.random()*20,vx:0,vy:-25,l:.5,m:0,c:'#e5484d',r:2.5});
-  if(P.ana<=0){P.ana=0;pop(P.x+P.w/2,P.y-12,'шок! −1 ❤','#d7263d');sfx('hurt');buzz('err');P.hp--;hurtN++;P.inv=1;if(P.hp<=0)faint();else if(!seenRun.shock){seenRun.shock=1;toast('Анафілактичний шок: тиск упав. Наступного разу — адреналін одразу (кнопка з білкою або ящик з адреналіном)!','owl',1)}}}
+  if(P.ana<=0){P.ana=0;pop(P.x+P.w/2,P.y-12,'шок! −1 ❤','#d7263d');sfx('hurt');buzz('err');P.hp--;hurtN++;P.inv=1;if(P.hp<=0)faint();else if(!seenRun.shock){seenRun.shock=1;tipImp('shock','Анафілактичний шок','Тиск упав — мінус серце. Наступного разу рятуйся одразу: постріл адреналіном (кнопка з білкою) або ящик з адреналіном.','kro_w','owl')}}}
  if(P.deb>0){P.deb-=dt;if(Math.random()<dt*7)parts.push({x:P.x+P.w/2+(Math.random()-.5)*20,y:P.y+8,vx:0,vy:20,l:.6,m:.6,c:'#7cc8f0',r:2.5})}
  // удар конспектом
  if(ap){ap=false;if(P.atkCd<=0){P.atk=.22;P.atkCd=.32*(1-.15*sk('atk'));sfx('swing');P.hitDone={}}}
@@ -853,7 +889,7 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
   sws.forEach(function(w){if(!w.open&&!P.hitDone['s'+w.x]&&hit(hb,w)){P.hitDone['s'+w.x]=1;pop(w.x+w.w/2,w.y-14,w.k==='epi'?'потрібен адреналін':'потрібен прозерин',w.k==='epi'?'#c46a10':'#8a5bb8');sfx('nope')}});
   if(!P.hitDone.box){for(var bx=Math.floor(hb.x/T);bx<=Math.floor((hb.x+hb.w)/T);bx++)for(var by=Math.floor(hb.y/T);by<=Math.floor((hb.y+hb.h)/T);by++)if(tileAt(bx,by)==='B'){P.hitDone.box=1;bump(bx,by)}}
   ens.forEach(function(e,i){if(e.dead||P.hitDone[i]||!hit(hb,e))return;P.hitDone[i]=1;
-   if(e.t==='fos'){pop(e.x+e.w/2,e.y-6,'не бере!','#d7263d');sfx('nope');if(!seenRun.fosHit){seenRun.fosHit=1;toast(atrStar()?'Конспект ФОС не бере — стріляй атропіном (кнопка з ягодою беладони)!':'Конспект ФОС не бере. Тут потрібен антидот — атропін (Лабораторія Капі).','owl',1)}}
+   if(e.t==='fos'){pop(e.x+e.w/2,e.y-6,'не бере!','#d7263d');sfx('nope');if(!seenRun.fosHit){seenRun.fosHit=1;tipImp('fosk','Конспект ФОС не бере',atrStar()?'ФОС-крапля — отрута. Її розчиняє лише антидот: стріляй атропіном (кнопка з ягодою беладони).':'ФОС-крапля — отрута. Її розчиняє лише антидот — атропін. Збери монетки й синтезуй його в Лабораторії Капі.','fos','owl')}}
    else if(e.t==='mast'){if(!e.st)burstMast(e)}
    else kill(e,1)})}
  // атропін
@@ -899,7 +935,7 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
    if(e.on){var ax=e.dir>0?e.x+e.w+2:e.x-2;if(!footPt(ax,e.y+e.h+4))e.dir*=-1;if(e.t==='his'){e.hop-=dt;if(e.hop<=0){e.vy=-430;e.on=false;e.hop=1+Math.random()*.9}}}if(e.y>H*T+50)e.dead=1}
   if(e.t==='mast'||!hit(P,e))return;
   if(e.t==='fos'){if(P.fosCd<=0){P.fosCd=.8;var first=P.deb<=0;P.deb=4.5*imF();P.vx=(P.x+P.w/2<e.x+e.w/2?-1:1)*170;P.vy=Math.min(P.vy,-180);sfx('gross');buzz('medium');
-    if(first&&!seenRun.deb){seenRun.deb=1;toast(atrStar()?'М-ефекти! Натисни ягоду беладони — атропін їх зніме.':'М-ефекти: піт, слинотеча, повільність — надлишок ацетилхоліну. Антидот — атропін.','kro',1)}}return}
+    if(first&&!seenRun.deb){seenRun.deb=1;tipImp('deb','М-ефекти!',atrStar()?'Піт, слинотеча, повільність — ФОС блокує холінестеразу, і ацетилхоліну забагато. Натисни ягоду беладони: атропін блокує М-рецептори й знімає ефекти.':'Піт, слинотеча, повільність — ФОС блокує холінестеразу, і ацетилхоліну забагато. Антидот — атропін: він блокує М-холінорецептори.','fos','kro')}}return}
   if(e.t==='web'){e.dead=1;e.dt=0;burst(e.x+e.w/2,e.y+e.h/2,12,'#b79cd8',90);paralyse(4);return}
   var stomp=P.vy>50&&P.pb<=e.y+10;
   if(stomp&&e.t==='spi'){kill(e,1);P.vy=-(K.j?640:430);P.sx=1.2;P.sy=.8;sfx('stomp');buzz('light');return}
@@ -907,7 +943,7 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
   if(stomp&&(e.t==='bee'||e.t==='his')){kill(e,1);P.vy=-(K.j?640:430);P.sx=1.2;P.sy=.8;sfx('stomp');buzz('light');return}
   if(e.t==='bee'||e.t==='his'){var can2=P.inv<=0&&!P.sh;hurt(e.x+e.w/2);if(can2&&P.hp>0)anaph(e.t);return}
   if(stomp&&e.t==='crab'){kill(e,1);P.vy=-(K.j?640:430);P.sx=1.2;P.sy=.8;sfx('stomp');buzz('light')}
-  else if(stomp&&e.t==='hog'){P.vy=-480;hurt(e.x+e.w/2,1);if(!seenRun.spike){seenRun.spike=1;toast('Ай! Брадики колючі — зверху не можна. Тільки конспектом!','owl',1)}}
+  else if(stomp&&e.t==='hog'){P.vy=-480;hurt(e.x+e.w/2,1);if(!seenRun.spike){seenRun.spike=1;tipImp('hog','Брадики колючі!','На їжака-брадикініна зверху стрибати не можна — колеться. Бий його тільки конспектом 📘.','hog','owl')}}
   else hurt(e.x+e.w/2)});
  bossStep(dt);
  // монетки, чекпойнти, таблички, фініш
@@ -922,8 +958,8 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
  gates.forEach(function(g){if(g.open){g.t+=dt;return}var gx=g.x*T;g.cd=(g.cd||0)-dt;if(P.x+P.w>gx-4&&P.x<gx+T){
   if(!star(g.k)){if(!g.told){g.told=1;gateStop(g)}else if(g.cd<=0){g.cd=2;pop(gx+T/2,P.y-16,'потрібен '+WEAP[g.k].lbl.toLowerCase(),WEAP[g.k].dk);sfx('nope')}}
   else if(dose[g.k]<=0&&!g.spare){g.spare=1;dose[g.k]=1;updBtn();toast('Дози скінчились — Капі кинув запасну. Стріляй у заставу!','doc')}
-  else if(!g.hint){g.hint=1;toast(GATE[g.k].hint,'doc')}}});
- signs.forEach(function(s){if(!s.shown&&Math.abs(s.x-pc.x)<46){s.shown=1;var d=SIGNS[CUR][s.n];if(!d)return;var alt=star(LVW[CUR])&&d[2];toast(alt?d[3]:d[1],alt?d[2]:d[0])}});
+  else if(!g.hint){g.hint=1;tipImp('gate'+g.k,'Застава!',GATE[g.k].hint,WEAP[g.k].spr,'doc')}}});
+ signs.forEach(function(s){if(!s.shown&&Math.abs(s.x-pc.x)<46){s.shown=1;var d=SIGNS[CUR][s.n];if(!d)return;var alt=star(LVW[CUR])&&d[2],tx=alt?d[3]:d[1],wh=alt?d[2]:d[0],im=SIGNIMP[CUR]&&SIGNIMP[CUR][s.n];if(im&&!alt){var st=signTitle(tx);tipImp('sg'+CUR+s.n,st[0],st[1],im,wh)}else toast(tx,wh)}});
  if(fin&&hit(P,fin)){if(mb&&!mb.dead){if(!seenRun.mbFin||seenRun.mbFin<time-3){seenRun.mbFin=time;pop(P.x+P.w/2,P.y-20,'спершу переможи: '+mb.c.name,'#d7263d');sfx('nope')}}else win()}
  mbStep(dt);
  if(P.y>H*T+80){P.hp--;hurtN++;sfx('hurt');buzz('err');if(P.hp<=0)faint();else{respawn();toast('Обережно з ямами!','doc')}}
@@ -933,13 +969,13 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
  var tx=P.x+P.w/2-VW/2+P.face*VW*.15;tx=Math.max(0,Math.min(W*T-VW,tx));cam.x+=(tx-cam.x)*Math.min(1,dt*5);cam.y+=(camY()-cam.y)*Math.min(1,dt*4);
 }
 function camY(){var lh=H*T;if(VH>=lh)return lh-VH;var ty=P.y+P.h/2-VH*.55;return Math.max(0,Math.min(lh-VH,ty))}
-function paralyse(t){if(P.par<=0&&!seenRun.par){seenRun.par=1;toast(curW()==='proz'||star('proz')?'Параліч! Тубокурарин заблокував Н-рецептори м\'язів. Постріл прозерином (кнопка із замочком) його зніме.':'Параліч! Тубокурарин заблокував Н-холінорецептори м\'язів — не стрибнеш, поки не мине.','kro',1)}
+function paralyse(t){if(P.par<=0&&!seenRun.par){seenRun.par=1;tipImp('par','Параліч!',curW()==='proz'||star('proz')?'Тубокурарин заблокував Н-холінорецептори м\'язів — не стрибнеш. Постріл прозерином (кнопка із замочком) його зніме.':'Тубокурарин заблокував Н-холінорецептори м\'язів — кілька секунд не зможеш стрибати. Антидот — прозерин з Лабораторії.','spi','kro')}
  P.par=Math.max(P.par,t*imF());sfx('gross');buzz('medium')}
 function anaph(src){var first=P.ana<=0;P.ana=7*imF();if(first&&!seenRun.ana){seenRun.ana=1;
-  toast(src==='bee'?'Укус бджоли → алергія: тучні клітини викинули гістамін. Анафілаксія! За 7 с — шок. Рятує адреналін: кнопка з білкою або ящик з адреналіном.':'Гістамін! Судини розширились, бронхи звузились — анафілаксія. За 7 с — шок. Рятує адреналін!','kro',1)}}
+  tipImp('ana','Анафілаксія! 7 секунд до шоку',src==='bee'?'Укус бджоли → тучні клітини викинули гістамін: тиск падає, бронхи звужуються. Рятує адреналін — кнопка з білкою або ящик з адреналіном.':'Гістамін розширив судини й звузив бронхи. Рятує адреналін — кнопка з білкою або ящик з адреналіном.',src==='bee'?'bee':'his','kro')}}
 function burstMast(e){e.st=1;burst(e.x+e.w/2,e.y+e.h/2,22,'#f28fb0',170,50);sfx('gross');buzz('medium');
  for(var i=0;i<2;i++)ens.push({t:'his',x:e.x+6+i*8,y:e.y+e.h-26,w:28,h:26,vx:0,vy:-380-i*80,dir:i?1:-1,sp:46,hop:.8+i*.4});
- if(!seenRun.mast){seenRun.mast=1;toast('Тучна клітина «вибухнула» — дегрануляція! Вилетіли Гістаміни. Адреналін заздалегідь стабілізує тучні клітини.','owl',1)}}
+ if(!seenRun.mast){seenRun.mast=1;tipImp('mast','Дегрануляція!','Тучна клітина «вибухнула» й випустила Гістамінів. Пробігай повз швидко, бий першою — або стабілізуй її адреналіном заздалегідь.','mast_x','owl')}}
 function openSw(w){w.open=1;w.t=0;sfx('ok');buzz('medium');burst(w.x+w.w/2,w.y+6,16,'#8a5bb8',140,60);pop(w.x+w.w/2,w.y-20,'рецептор вільний!','#1e9e5a');
  if(w.k==='epi'){if(!S.seen.swEpi){S.seen.swEpi=1;save();toast('Адреналін → β₂-рецептори → бронхи розширились. Міст-бронх відкрито!','doc')}return}
  if(!S.seen.swOpen){S.seen.swOpen=1;save();toast('Прозерин → більше ацетилхоліну → тубокурарин витіснено. Нерв знову наказує м\'язу — міст скорочується!','doc')}}
@@ -958,8 +994,8 @@ function take(it){var x=it.x,y=it.y;burst(x,y,10,it.t==='adr'?'#f6c343':it.t==='
  if(it.t==='shield'){P.sh=1;pop(x,y-16,'щит!','#2a7fb8')}
  else if(it.t==='adr'){P.adr=7;beat=0;pop(x,y-16,'адреналін!','#d99a12');if(P.ana>0){P.ana=0;pop(x,y-40,'анафілаксію знято!','#1e9e5a')}}
  else if(it.t==='vit'){if(P.hp<maxHp()){P.hp++;pop(x,y-16,'+1 ❤','#e5484d')}else addCoins(3,x,y-16)}
- else if(it.t==='rec'){dq('rec');gainXp(15,x,y-40);runRec|=1<<it.n;var n=0;for(var i=0;i<3;i++)if(runRec>>i&1)n++;pop(x,y-16,'рецепт '+n+'/3','#1f8a70');toast(n<3?'Рецепт Капі знайдено: '+n+' з 3. Збери всі — і отримаєш бонус!':'Усі 3 рецепти! +15 монеток на фініші.','doc');return}
- if(TIPS[it.t]&&!seenRun['t'+it.t]){seenRun['t'+it.t]=1;if(!S.seen['t'+it.t]||it.t!=='vit'){S.seen['t'+it.t]=1;save();toast(TIPS[it.t],it.t==='adr'?'doc':'doc')}}}
+ else if(it.t==='rec'){dq('rec');gainXp(15,x,y-40);runRec|=1<<it.n;var n=0;for(var i=0;i<3;i++)if(runRec>>i&1)n++;pop(x,y-16,'рецепт '+n+'/3','#1f8a70');if(n===1)tipImp('rec','Рецепт Капі!','На кожному рівні сховано 3 рецепти. Збери всі — отримаєш +15 монеток і зірку рівня.','#📜','doc');else toast(n<3?'Рецепт Капі знайдено: '+n+' з 3. Збери всі — і отримаєш бонус!':'Усі 3 рецепти! +15 монеток на фініші.','doc');return}
+ if(TIPS[it.t]&&!seenRun['t'+it.t]){seenRun['t'+it.t]=1;if(!S.seen['t'+it.t]){S.seen['t'+it.t]=1;save();tipImp('i'+it.t,{shield:'Щит Капі Блок',adr:'Адреналін',vit:'Цитрик — вітамін C'}[it.t]||'Знахідка!',TIPS[it.t],it.t==='adr'?'adr':it.t==='vit'?'vit':'capy_s','doc')}else if(it.t!=='vit')toast(TIPS[it.t],'doc')}}
 function hurt(fx,keepVy){if(P.inv>0)return;shake=Math.max(shake,P.sh?5:10);if(!P.sh)comboBreak();
  if(P.sh){P.sh=0;P.inv=1;P.vx=(P.x+P.w/2<fx?-1:1)*200;if(!keepVy)P.vy=-280;burst(P.x+P.w/2,P.y+P.h/2,16,'#7cc8f0',150);pop(P.x+P.w/2,P.y-12,'заблоковано!','#2a7fb8');sfx('block');buzz('medium');return}P.hp--;hurtN++;P.inv=1.3;P.vx=(P.x+P.w/2<fx?-1:1)*240;if(!keepVy)P.vy=-330;sfx('hurt');buzz('err');if(P.hp<=0)faint()}
 function faint(){if(sk('rev')&&!revUsed&&!LD.daily){revUsed=1;P.hp=1;P.inv=2;burst(P.x+P.w/2,P.y+P.h/2,24,'#5ad18a',160,40);pop(P.x+P.w/2,P.y-20,'Друге дихання!','#1e9e5a',1);sfx('item');return}var lost=Math.min(5,runCoins);runCoins-=lost;respawn();P.hp=maxHp();toast('Капі-лікар тебе підлатав. Лікування: −'+lost+' монеток.','doc',1)}
@@ -1075,10 +1111,32 @@ function drawCaps(x0,x1,y0,y1){for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){if
   ctx.globalAlpha=a;ctx.fillStyle='rgba(0,0,0,.07)';rr(px+2,py+5,w,h,h/2);ctx.fill();ctx.save();rr(px,py,w,h,h/2);ctx.clip();ctx.fillStyle='#fff3ec';ctx.fillRect(px,py,w,h);ctx.fillStyle='#f7a98a';ctx.fillRect(px+w/2,py,w/2,h);
   ctx.fillStyle='#fff';for(var k=0;k<3;k++){ctx.beginPath();ctx.arc(px+5+k*10,py+5+(k%2)*5,1.6,0,7);ctx.fill()}ctx.restore();ctx.strokeStyle=d?'#e2725b':'#f1c9b8';ctx.lineWidth=2;rr(px,py,w,h,h/2);ctx.stroke();
   if(d){ctx.strokeStyle='#c4553f';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px+w/2,py);ctx.lineTo(px+w/2-4,py+6);ctx.lineTo(px+w/2+3,py+10);ctx.stroke()}ctx.globalAlpha=1}}
+function sparkle(x,y,r,a){ctx.globalAlpha=a;ctx.fillStyle='#fff6c2';ctx.beginPath();ctx.moveTo(x,y-r*2.2);ctx.lineTo(x+r*.6,y-r*.6);ctx.lineTo(x+r*2.2,y);ctx.lineTo(x+r*.6,y+r*.6);ctx.lineTo(x,y+r*2.2);ctx.lineTo(x-r*.6,y+r*.6);ctx.lineTo(x-r*2.2,y);ctx.lineTo(x-r*.6,y-r*.6);ctx.closePath();ctx.fill();ctx.globalAlpha=1}
+// скриня Пані КРОК (11.12): світиться, кришка підскакує, навколо іскорки; удар знизу — кришка відкидається й вилітає світло
+function drawChest(px,py,x,k,full){ctx.save();ctx.translate(px+T/2,py+T);ctx.scale(1.14,1.14);ctx.translate(-px-T/2,-py-T);drawChest0(px,py,x,k,full);ctx.restore()}
+function drawChest0(px,py,x,k,full){var w=T-2,cx=px+w/2,bt=py+13,bh=T-2-13,o=qOpen[k],lt=o!=null?Math.min(1,(time-o)/.4):(full?0:1),ang=0,lift=0,ph=(time*1+x*.37)%2.8,dim=!full&&lt>=1,i;
+ if(full){var gl=.32+Math.sin(time*3+x)*.14,g=ctx.createRadialGradient(cx,py+T/2,3,cx,py+T/2,T);g.addColorStop(0,'rgba(255,214,90,'+gl+')');g.addColorStop(1,'rgba(255,214,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,py+T/2,T,0,7);ctx.fill();
+  if(ph<.5){var q=Math.abs(Math.sin(ph*28));ang=q*.26;lift=q*2.4}}
+ else ang=2.1*(1-Math.pow(1-lt,3));
+ ctx.fillStyle='rgba(0,0,0,.12)';rr(px+2,bt+4,w,bh,5);ctx.fill();
+ var gb=ctx.createLinearGradient(0,bt,0,bt+bh);gb.addColorStop(0,dim?'#a99cbf':'#9068cc');gb.addColorStop(1,dim?'#86789b':'#5b3a8f');ctx.fillStyle=gb;ctx.strokeStyle=dim?'#6b5d80':'#3d2566';ctx.lineWidth=2.5;rr(px,bt,w,bh,5);ctx.fill();ctx.stroke();
+ ctx.fillStyle=dim?'#cbbd94':'#f6c343';ctx.fillRect(px+5,bt+1.5,4,bh-3);ctx.fillRect(px+w-9,bt+1.5,4,bh-3);
+ if(!full){ctx.fillStyle='#2b1a45';rr(px+3,bt-1.5,w-6,4,2);ctx.fill()}
+ if(full){var sh=ph<.5?Math.sin(ph*40)*1.2:0;ctx.fillStyle='#ffd34d';ctx.strokeStyle='#a8720c';ctx.lineWidth=1.5;rr(cx-6+sh,bt+1,12,12,3.5);ctx.fill();ctx.stroke();ctx.fillStyle='#5b3a8f';ctx.font='900 11px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',cx+sh,bt+7.5)}
+ if(full&&ph<.5){ctx.fillStyle='rgba(255,236,140,.85)';for(i=0;i<5;i++){var rx=px+6+i*(w-12)/4;ctx.beginPath();ctx.moveTo(rx-1.6,bt-lift*.3);ctx.lineTo(rx+1.6,bt-lift*.3);ctx.lineTo(rx+(i-2)*2.5,bt-5-lift*2.2);ctx.closePath();ctx.fill()}}
+ if(o!=null&&time-o<.9){var bl=Math.max(0,1-(time-o)/.9),bg=ctx.createLinearGradient(0,bt,0,bt-58);bg.addColorStop(0,'rgba(255,230,120,'+(.85*bl)+')');bg.addColorStop(1,'rgba(255,230,120,0)');ctx.fillStyle=bg;ctx.beginPath();ctx.moveTo(px+4,bt);ctx.lineTo(px+w-4,bt);ctx.lineTo(px+w+10,bt-58);ctx.lineTo(px-10,bt-58);ctx.closePath();ctx.fill();
+  for(i=0;i<4;i++)sparkle(cx+Math.sin(i*1.7+o)*14,bt-10-(time-o)*70-i*8,1.6,bl)}
+ ctx.save();ctx.translate(px+w,bt-lift);ctx.rotate(ang);
+ var g2=ctx.createLinearGradient(0,-12,0,0);g2.addColorStop(0,dim?'#b8abcc':'#a882e0');g2.addColorStop(1,dim?'#8e80a5':'#6a45a8');ctx.fillStyle=g2;ctx.strokeStyle=dim?'#6b5d80':'#3d2566';ctx.lineWidth=2.5;
+ ctx.beginPath();ctx.moveTo(-w,0);ctx.lineTo(-w,-5);ctx.quadraticCurveTo(-w,-12,-w+7,-12);ctx.lineTo(-7,-12);ctx.quadraticCurveTo(0,-12,0,-5);ctx.lineTo(0,0);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle=dim?'#cbbd94':'#f6c343';ctx.fillRect(-w+5,-11,4,10);ctx.fillRect(-9,-11,4,10);
+ if(full){ctx.globalAlpha=.45;ctx.fillStyle='#fff';ctx.fillRect(-w+11,-10,w-22,2);ctx.globalAlpha=1}
+ ctx.restore();
+ if(full)for(i=0;i<3;i++){var a=time*2.1+i*2.09+x,tw=.5+.5*Math.sin(time*5+i*2+x);sparkle(cx+Math.cos(a)*20,py+T/2+Math.sin(a)*14,1.5,.35+tw*.6)}}
 function drawBoxes(x0,x1,y0,y1){for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){var c=grid[y][x];if(c!=='B'&&c!=='b')continue;var k=x+','+y,b=bumps[k]>0?-Math.sin((1-bumps[k]/.18)*Math.PI)*8:0,px=x*T+1,py=y*T+1+b,full=c==='B';
-  ctx.fillStyle='rgba(0,0,0,.08)';rr(px+2,py+4,T-2,T-2,7);ctx.fill();var qb=boxC[k]==='quiz';ctx.fillStyle=full?(qb?'#7a5ba6':'#fff'):'#e4ece9';ctx.strokeStyle=full?(qb?'#4a326e':'#1f8a70'):'#a9bfb7';ctx.lineWidth=3;rr(px,py,T-2,T-2,7);ctx.fill();ctx.stroke();
-  if(full&&qb){var pq=1+Math.sin(time*5+x)*.08;ctx.save();ctx.translate(px+T/2-1,py+T/2);ctx.scale(pq,pq);ctx.fillStyle='#fff';ctx.font='900 22px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',0,1);ctx.restore()}
-  else if(full){var pul=1+Math.sin(time*4+x)*.06;ctx.save();ctx.translate(px+T/2-1,py+T/2-1);ctx.scale(pul,pul);ctx.fillStyle='#e5484d';ctx.fillRect(-3.5,-10,7,20);ctx.fillRect(-10,-3.5,20,7);ctx.restore()}
+  var qb=boxC[k]==='quiz';if(qb){drawChest(px,py,x,k,full);continue}ctx.fillStyle='rgba(0,0,0,.08)';rr(px+2,py+4,T-2,T-2,7);ctx.fill();ctx.fillStyle=full?(qb?'#7a5ba6':'#fff'):'#e4ece9';ctx.strokeStyle=full?(qb?'#4a326e':'#1f8a70'):'#a9bfb7';ctx.lineWidth=3;rr(px,py,T-2,T-2,7);ctx.fill();ctx.stroke();
+  
+  if(full){var pul=1+Math.sin(time*4+x)*.06;ctx.save();ctx.translate(px+T/2-1,py+T/2-1);ctx.scale(pul,pul);ctx.fillStyle='#e5484d';ctx.fillRect(-3.5,-10,7,20);ctx.fillRect(-10,-3.5,20,7);ctx.restore()}
   else{ctx.fillStyle='#c3d3cd';ctx.fillRect(px+T/2-7,py+T/2-2,12,3)}}}
 function drawMuscle(x0,x1,y0,y1){for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){var c=grid[y][x];if(c!=='m'&&c!=='n')continue;var px=x*T,py=y*T;
   if(c==='m'){var sag=Math.sin(time*1.5+x*.7)*2+4;ctx.strokeStyle='rgba(214,120,140,.55)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(px,py+4);ctx.quadraticCurveTo(px+T/2,py+4+sag*2,px+T,py+4);ctx.moveTo(px,py+12);ctx.quadraticCurveTo(px+T/2,py+12+sag*2,px+T,py+12);ctx.stroke();ctx.setLineDash([])}
@@ -1200,7 +1258,7 @@ function setPad(on){$('pad').classList.toggle('hide',!(on&&TOUCH));$('bp').style
 function wantLand(){try{if(TG&&TG.isVersionAtLeast&&TG.isVersionAtLeast('8.0')){if(innerWidth>innerHeight&&TG.lockOrientation)TG.lockOrientation();return}
  if(!TOUCH||document.fullscreenElement||!document.documentElement.requestFullscreen)return;
  document.documentElement.requestFullscreen({navigationUI:'hide'}).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape')}).catch(function(){})}catch(e){}}
-function play(n){unlockAudio();wantLand();resetLevel(n||CUR);runXp=0;elxOn=0;if(S.elx>0){S.elx--;elxOn=1}state='play';show(null);setPad(true);hideToast();S.runs++;save();intro();if(LD.boss)setTimeout(function(){if(state==='play')toast('«Думаєш, складеш мене?» Пані КРОК кидає пастки згори. Бий її, коли вона пікірує вниз: стрибок зверху, конспект або ліки!','owl',1)},900)}
+function play(n){unlockAudio();wantLand();resetLevel(n||CUR);runXp=0;elxOn=0;if(S.elx>0){S.elx--;elxOn=1}state='play';show(null);setPad(true);hideToast();S.runs++;save();intro();if(LD.boss)setTimeout(function(){if(state==='play')tipImp('boss','«Думаєш, складеш мене?»','Пані КРОК кидає пастки згори. Бий її, коли вона пікірує вниз (жовте кільце): стрибок зверху, конспект або ліки. Після 3 ударів — питання КРОК.','owl_a','owl')},900)}
 function pause(){if(state!=='play')return;state='pause';clearKeys();$('pGoal').innerHTML=goalHtml(true);show('pause')}
 function resume(){state='play';clearKeys();show(null)}
 function fmt(t){t=Math.round(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
@@ -1434,7 +1492,7 @@ var MBC={1:{name:'Король ФОС',k:'atr',spr:'fos',w:58,h:70,col:'#4f8f35'
  2:{name:'Курарик-велетень',k:'proz',spr:'spi',w:66,h:50,col:'#8a5bb8',sp:'spi',fx:'par',intro:'Курарик-велетень! Прозерин витіснить його тубокурарин — і на 3 секунди він вразливий. Тоді бий!',vul:'Ацетилхоліну більше — Курарик-велетень вразливий! Бий!',kn:'Спершу прозерин — інакше Курарика-велетня не взяти!'},
  3:{name:'Тучна клітина-гігант',k:'epi',spr:'mast_p',w:70,h:84,col:'#d9673a',sp:'his',fx:'ana',intro:'Тучна клітина-гігант викидає Гістамінів! Адреналін стабілізує її на 3 секунди — тоді бий!',vul:'Адреналін через β₂ стабілізував клітину — вона вразлива! Бий!',kn:'Спершу адреналін — тучна клітина вибухає гістаміном!'}};
 function mbStep(dt){var b=mb;if(!b)return;if(b.dead){b.dt+=dt;return}var d=Math.abs(P.x-b.x);if(d>T*13)return;b.t+=dt;b.inv-=dt;b.spare-=dt;
- if(!b.seen){b.seen=1;toast(b.c.intro,'doc',1);sfx('nope')}
+ if(!b.seen){b.seen=1;tipImp('mb'+CUR,b.c.name,b.c.intro,b.c.spr,'doc')}
  if(b.v>0){b.v-=dt;if(b.v<=0)pop(b.x+b.w/2,b.y-14,'знову захищений','#8a9a96')}
  var nx=b.x0+Math.sin(b.t*(b.v>0?.35:.9))*T*2.6;b.face=nx<b.x?-1:1;b.x=nx;if(CUR===2)b.y=b.y0-T*.7+Math.sin(b.t*1.7)*T*.7;else b.y=b.y0+(b.v>0?0:-Math.abs(Math.sin(b.t*3))*6);
  if(b.v<=0){b.sp-=dt;if(b.sp<=0){b.sp=4.2;var al=ens.filter(function(e){return e.ttl!=null&&!e.dead}).length;if(al<3){var sx=b.x+b.w/2,gy=b.y0+b.h;
@@ -1623,7 +1681,7 @@ resize();resetLevel();cityBg();menu();requestAnimationFrame(frame);
 if(TG||/easyfarmmed\.github\.io$/.test(location.hostname)){$('mTr').style.display='';$('mTr').onclick=function(){location.href='/?src=game'}}
 syncInit();
 try{if(/[?&]d=1/.test(location.search)||(TG&&TG.initDataUnsafe&&/^daily/.test(TG.initDataUnsafe.start_param||'')))dly()}catch(e){}
-window.__G={gainXp:function(n){gainXp(n)},plv:function(){return plv()},skills:function(){skills()},win:function(){win()},sk:function(i){return sk(i)},dly:function(){dly()},LD:function(){return LD},W:function(){return W},boss:function(){return boss},hitBoss:function(d){return hitBoss(d)},S:S,P:function(){return P},st:function(){return state},ens:function(){return ens},coins:function(){return runCoins},play:play,lab:lab,K:K,
+window.__G={tip:function(a,b,c,d,e){tipImp(a,b,c,d,e)},tipOk:function(){tipOk.t=0;tipOk()},tipQ:function(){return tipQ.length},bump:function(x,y){bump(x,y)},boxes:function(){return Object.keys(boxC).filter(function(k){return boxC[k]==='quiz'})},gainXp:function(n){gainXp(n)},plv:function(){return plv()},skills:function(){skills()},win:function(){win()},sk:function(i){return sk(i)},dly:function(){dly()},LD:function(){return LD},W:function(){return W},boss:function(){return boss},hitBoss:function(d){return hitBoss(d)},S:S,P:function(){return P},st:function(){return state},ens:function(){return ens},coins:function(){return runCoins},play:play,lab:lab,K:K,
  tp:function(tx,ty){P.x=tx*T+5;P.y=ty*T-8;P.vx=P.vy=0;cam.x=Math.max(0,Math.min(W*T-VW,P.x-VW*.4))},snap:function(){cam.x=Math.max(0,Math.min(W*T-VW,P.x-VW*.4))},press:function(k){if(k==='a')ap=true;else if(k==='s')sp=true;else if(k==='w')wp_=true;else if(k==='j'){jp=true;K.j=1}},
  grid:function(){return grid},items:function(){return items},plats:function(){return plats},give:function(t){take({t:t,x:P.x,y:P.y,n:0})},setRec:function(m){runRec=m},
  answerRight:function(){var i=cur.ord.indexOf(cur.q.k);answer(i)},answerWrong:function(){var i=cur.ord.findIndex(function(o){return o!==cur.q.k});answer(i)},cur:function(){return cur},gates:function(){return gates},quiz:function(n){openQuiz(n)},dose:function(){return dose},banked:function(){return banked},menuR:function(){menu()},saveS:function(){save()},mb:function(){return mb},dq:function(e,n){dq(e,n)}};
