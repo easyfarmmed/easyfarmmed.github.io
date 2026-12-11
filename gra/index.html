@@ -908,7 +908,7 @@ function sbRpc(fn,body){return fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',he
 function myUid(){if(!S.uid){var a='g';for(var i=0;i<15;i++)a+='0123456789abcdef'[(Math.random()*16)|0];S.uid=a;save()}return S.uid}
 function tgName(){try{var u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;return u?(u.first_name||u.username||'').slice(0,16):''}catch(e){return ''}}
 var dLast=null;
-function dailyWin(){dq('dly');gainXp(25);state='dly';clearKeys();hideToast();$('intro').classList.remove('show');var r=dScore(),day=today();S.dly=S.dly||{};var me=S.dly[day]=S.dly[day]||{best:0,tries:0};
+function dailyWin(){gev('daily',{t:Math.round(tRun),c:runCoins,k:kills,cm:comboMax});dq('dly');gainXp(25);state='dly';clearKeys();hideToast();$('intro').classList.remove('show');var r=dScore(),day=today();S.dly=S.dly||{};var me=S.dly[day]=S.dly[day]||{best:0,tries:0};
  me.tries++;var nb=r.score>me.best;if(nb){me.best=r.score;me.r=r}S.coins+=runCoins;save();sfx('win');buzz('medium');dLast={r:r,nb:nb};if(S.nick)dSubmit(r);dly()}
 function dSubmit(r){var day=today();sbRpc('game_submit',{p_day:day,p_uid:myUid(),p_name:S.nick,p_score:r.score,p_coins:r.coins,p_kills:r.kills,p_combo:r.combo,p_secs:r.secs,p_tg:!!TG}).then(function(x){var o=x&&x[0];S.dly[day].sync=r.score;if(o){S.dly[day].rank=o.rank;S.dly[day].players=o.players;save()}if(state==='dly')dly(1)}).catch(function(){if(dLast)dLast.err=1;if(state==='dly')dly(1)})}
 function dly(keepTop){state='dly';setPad(false);show('dly');var N=dayNum(),day=today(),me=(S.dly||{})[day]||{best:0,tries:0};$('dCoins').textContent=S.coins;
@@ -1084,7 +1084,7 @@ function take(it){var x=it.x,y=it.y;burst(x,y,10,it.t==='adr'?'#f6c343':it.t==='
  if(TIPS[it.t]&&!seenRun['t'+it.t]){seenRun['t'+it.t]=1;if(!S.seen['t'+it.t]){S.seen['t'+it.t]=1;save();tipImp('i'+it.t,{shield:'Щит Капі Блок',adr:'Адреналін',vit:'Цитрик — вітамін C'}[it.t]||'Знахідка!',TIPS[it.t],it.t==='adr'?'adr':it.t==='vit'?'vit':'capy_s','doc')}else if(it.t!=='vit')toast(TIPS[it.t],'doc')}}
 function hurt(fx,keepVy){if(P.inv>0)return;shake=Math.max(shake,P.sh?5:10);if(!P.sh)comboBreak();
  if(P.sh){P.sh=0;P.inv=1;P.vx=(P.x+P.w/2<fx?-1:1)*200;if(!keepVy)P.vy=-280;burst(P.x+P.w/2,P.y+P.h/2,16,'#7cc8f0',150);pop(P.x+P.w/2,P.y-12,'заблоковано!','#2a7fb8');sfx('block');buzz('medium');return}P.hp--;hurtN++;P.inv=1.3;P.vx=(P.x+P.w/2<fx?-1:1)*240;if(!keepVy)P.vy=-330;sfx('hurt');buzz('err');if(P.hp<=0)faint()}
-function faint(){if(sk('rev')&&!revUsed&&!LD.daily){revUsed=1;P.hp=1;P.inv=2;burst(P.x+P.w/2,P.y+P.h/2,24,'#5ad18a',160,40);pop(P.x+P.w/2,P.y-20,'Друге дихання!','#1e9e5a',1);sfx('item');return}var lost=Math.min(5,runCoins);runCoins-=lost;respawn();P.hp=maxHp();toast('Капі-лікар тебе підлатав. Лікування: −'+lost+' монеток.','doc',1)}
+function faint(){gev('die',{lv:LD&&LD.daily?'d':CUR,x:Math.round(P.x/T),t:Math.round(tRun)});if(sk('rev')&&!revUsed&&!LD.daily){revUsed=1;P.hp=1;P.inv=2;burst(P.x+P.w/2,P.y+P.h/2,24,'#5ad18a',160,40);pop(P.x+P.w/2,P.y-20,'Друге дихання!','#1e9e5a',1);sfx('item');return}var lost=Math.min(5,runCoins);runCoins-=lost;respawn();P.hp=maxHp();toast('Капі-лікар тебе підлатав. Лікування: −'+lost+' монеток.','doc',1)}
 function respawn(){P.x=cp.x;P.y=cp.y;P.vx=P.vy=0;P.inv=1.5;P.deb=0;P.adr=0;P.par=0;P.ana=0;P.plat=null;cam.x=Math.max(0,Math.min(W*T-VW,P.x-VW*.35))}
 
 // ---------- малювання
@@ -1354,7 +1354,7 @@ function setPad(on){$('pad').classList.toggle('hide',!(on&&TOUCH));$('bp').style
 function wantLand(){try{if(TG&&TG.isVersionAtLeast&&TG.isVersionAtLeast('8.0')){if(innerWidth>innerHeight&&TG.lockOrientation)TG.lockOrientation();return}
  if(!TOUCH||document.fullscreenElement||!document.documentElement.requestFullscreen)return;
  document.documentElement.requestFullscreen({navigationUI:'hide'}).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape')}).catch(function(){})}catch(e){}}
-function play(n){runRet=0;runSn=null;unlockAudio();wantLand();resetLevel(n||CUR);runXp=0;elxOn=0;if(S.elx>0){S.elx--;elxOn=1}state='play';show(null);setPad(true);hideToast();S.runs++;save();intro();if(LD.boss)setTimeout(function(){if(state==='play')tipImp('boss','«Думаєш, складеш мене?»','Пані КРОК кидає пастки згори. Бий її, коли вона пікірує вниз (жовте кільце): стрибок зверху, конспект або ліки. Після 3 ударів — питання КРОК.','owl_a','owl')},900)}
+function play(n){runRet=0;runSn=null;unlockAudio();setTimeout(function(){gev('start',{lv:LD&&LD.daily?'d':CUR,boss:LD&&LD.boss?1:0,pl:plv().l,run:S.runs})},0);wantLand();resetLevel(n||CUR);runXp=0;elxOn=0;if(S.elx>0){S.elx--;elxOn=1}state='play';show(null);setPad(true);hideToast();S.runs++;save();intro();if(LD.boss)setTimeout(function(){if(state==='play')tipImp('boss','«Думаєш, складеш мене?»','Пані КРОК кидає пастки згори. Бий її, коли вона пікірує вниз (жовте кільце): стрибок зверху, конспект або ліки. Після 3 ударів — питання КРОК.','owl_a','owl')},900)}
 function pause(){if(state!=='play')return;state='pause';clearKeys();$('pGoal').innerHTML=goalHtml(true);var dl=!!(LD&&LD.daily);$('pLab').style.display=dl?'none':'';$('pShop').style.display=dl?'none':'';show('pause')}
 var runRet=0,runSn=null;
 function runOut(){runRet=1;bank();runSn={st:{},mh:maxHp(),du:upL('dose'),sh:upL('sh')};Object.keys(WEAP).forEach(function(k){runSn.st[k]=star(k)})}
@@ -1395,7 +1395,7 @@ function gateSign(g){if(g.open)return;var r=rcp(g.k),wp=WEAP[g.k],G=GATE[g.k],nm
  if(star(g.k)||dose[g.k]>0){toast('Попереду застава «'+G.name+'». Стріляй: кнопка з ліками внизу праворуч — '+nm+' її відкриє.','doc');return}
  var all=S.coins+runCoins,ok=all>=r.cost,tx='Попереду застава «'+G.name+'» — пройти її можна лише з ліками: '+nm+'. У тебе їх ще немає. Натисни ⏸ Пауза → 🧪 Лабораторія, синтезуй '+r.gen+' ('+r.cost+' монеток) — і повертайся: рівень чекатиме тут.'+(ok?'':' Зараз бракує '+(r.cost-all)+' монеток — збирай їх і відкривай скрині Пані КРОК.');
  tipImp('gs'+g.k+(ok?'':'n'),'Тут потрібен '+nm+'!',tx,wp.spr,'doc',ok?{l:'🧪 До Лабораторії зараз',f:function(){runOut();lab('gate')}}:null)}
-function gateStop(g){var n=bank(),G=GATE[g.k],r=rcp(g.k),wp=WEAP[g.k];state='gate';clearKeys();setPad(false);hideToast();P.vx=0;P.x=Math.min(P.x,g.x*T-P.w-6);
+function gateStop(g){gev('gate',{k:g.k,lv:CUR,c:S.coins+runCoins});var n=bank(),G=GATE[g.k],r=rcp(g.k),wp=WEAP[g.k];state='gate';clearKeys();setPad(false);hideToast();P.vx=0;P.x=Math.min(P.x,g.x*T-P.w-6);
  $('gmImg').src=SPR[wp.spr].src;$('gmT').textContent='🚧 Застава: '+G.name;$('gmD').textContent=G.stop;
  $('gmC').innerHTML=(banked?'Монетки за забіг збережено: <b>+'+banked+'</b>. ':'')+'У тебе <b>'+S.coins+'</b> монеток. '+(S.coins>=r.cost?'✓ Вистачає на '+r.name.toLowerCase()+' ('+r.cost+'). Синтезуй у Лабораторії — і повертайся!':r.name+' коштує <b>'+r.cost+'</b> — бракує <b>'+(r.cost-S.coins)+'</b>. Монетки й скриньки КРОК з\'являються в кожному забігу — збирай!');
  $('gmC').className='fb gcoin '+(S.coins>=r.cost?'ok':'bad');
@@ -1469,7 +1469,7 @@ function openQuiz(n){if(state!=='play')return;state='quiz';clearKeys();setPad(fa
   B.querySelectorAll('.tf2 button').forEach(function(b){b.onclick=function(){bl(b.getAttribute('data-o'))}});
   qTimer=setInterval(function(){var el=$('qzTm'),p=1-(Date.now()-t0)/7000;if(el)el.style.width=Math.max(0,p*100)+'%';if(p<=0)bl(null)},50)}
  $('qz').classList.remove('hidden');$('qz').querySelector('.mcard').scrollTop=0}
-function qFin(ok,right,x,rew,extra,mk){qAll++;if(ok)qOk++;$('qzOwl').src=SPR[ok?'owl_h':'owl_a'].src;sfx(ok?'ok':'hurt');buzz(ok?'light':'err');var fr='';S.rep=S.rep||[];
+function qFin(ok,right,x,rew,extra,mk){gev('quiz',{f:mk&&mk.f,ok:ok?1:0,lv:CUR,q:mk&&mk.i!=null?String(mk.i).slice(0,24):null});qAll++;if(ok)qOk++;$('qzOwl').src=SPR[ok?'owl_h':'owl_a'].src;sfx(ok?'ok':'hurt');buzz(ok?'light':'err');var fr='';S.rep=S.rep||[];
  if(!ok)gainXp(2);if(mk){var at=-1;S.rep.forEach(function(r,j){if(r.f===mk.f&&r.i===mk.i)at=j});if(ok&&at>=0)S.rep.splice(at,1);if(!ok&&at<0){S.rep.push({f:mk.f,i:mk.i});if(S.rep.length>30)S.rep.shift()}}
  if(ok){runCoins+=rew;pop(P.x+P.w/2,P.y-20,'+'+rew,'#d99a12',1);gainXp(Math.round(12*(1+.25*sk('nerd'))),P.x+P.w/2,P.y-44);dq('qok');if(mk&&mk.c){var fn=frag(mk.c);if(fn)fr='<br>📗 +1 фрагмент картки «'+cardName(mk.c)+'» ('+fn+'/3)'+(fn===3?' — картку відкрито в Атласі!':'')}}
  save();
@@ -1495,7 +1495,7 @@ function spFree(){var u=0;Object.keys(S.sk2||{}).forEach(function(k){u+=S.sk2[k]
 function imF(){return 1-.15*sk('imm')}
 var runXp=0,elxOn=0,revUsed=0,goldAcc=0;
 function gainXp(n,x,y){if(!n)return;if(elxOn)n=Math.round(n*1.5);var a=plv().l;S.xp=(S.xp||0)+n;runXp+=n;var b=plv().l;if(x!=null&&state==='play')pop(x,y,'+'+n+' XP','#7048e8');if(b>a)lvUp(a,b)}
-function lvUp(a,b){var bon=0,nr='';for(var l=a+1;l<=b;l++){bon+=10*l;RANKS.forEach(function(r){if(r[0]===l)nr=r[1]})}S.coins+=bon;save();sfx('win');buzz('medium');
+function lvUp(a,b){gev('lvup',{l:b});var bon=0,nr='';for(var l=a+1;l<=b;l++){bon+=10*l;RANKS.forEach(function(r){if(r[0]===l)nr=r[1]})}S.coins+=bon;save();sfx('win');buzz('medium');
  var el=$('lvup');el.innerHTML='<b>Новий рівень '+b+'!</b>'+(nr?'<span class="rk">Ранг: '+nr+'</span>':'<span class="rk">'+rankOf(b)+'</span>')+'<span>+'+(b-a)+' '+(b-a===1?'очко':'очки')+' навичок · +'+bon+' <i class="coin"></i></span>';
  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(lvUp.t);lvUp.t=setTimeout(function(){el.classList.remove('show')},3200);
  if(state==='play'){cfx={t:'РІВЕНЬ '+b+'!',l:1.4};burst(P.x+P.w/2,P.y,30,'#9b7bff',200,60)}}
@@ -1561,11 +1561,11 @@ function shop(){S.up=S.up||{};S.sk=S.sk||{own:{},on:''};var h='',L=plv().l;
  $('pgC').querySelectorAll('canvas.skp').forEach(function(cv){var c2=cv.getContext('2d'),id=cv.getAttribute('data-s'),ci=cv.getAttribute('data-c');c2.scale(2,2);c2.translate(30,50);c2.scale(1.02,1.02);
   var o={pose:'idle',t:.6,skin:id||(S.sk&&S.sk.on),sc:wc.sc,kd:wc.kd};if(ci){var cc=colOf(ci);o[cc.slot]=cc.c}drawKro(c2,o)});
  $('pgC').querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){shopTab=b.getAttribute('data-t');sfx('box');shop()}});
- $('pgC').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){if(S.coins<ELX.cost)return;S.coins-=ELX.cost;S.elx=(S.elx||0)+ELX.runs;save();sfx('win');buzz('medium');shop()}});
- $('pgC').querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){var u=UPS.filter(function(x){return x.id===b.getAttribute('data-u')})[0],l=upL(u.id),c=u.cost[l];if(S.coins<c||plv().l<u.req[l])return;S.coins-=c;S.up[u.id]=l+1;save();sfx('win');buzz('medium');shop()}});
- $('pgC').querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){var k=SKINS.filter(function(x){return x.id===b.getAttribute('data-b')})[0];if(S.coins<k.cost||plv().l<k.req)return;S.coins-=k.cost;S.sk.own[k.id]=1;S.sk.on=k.id;save();sfx('win');shop()}});
+ $('pgC').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){if(S.coins<ELX.cost)return;gev('buy',{it:'elx',cost:ELX.cost});S.coins-=ELX.cost;S.elx=(S.elx||0)+ELX.runs;save();sfx('win');buzz('medium');shop()}});
+ $('pgC').querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){var u=UPS.filter(function(x){return x.id===b.getAttribute('data-u')})[0],l=upL(u.id),c=u.cost[l];if(S.coins<c||plv().l<u.req[l])return;gev('buy',{it:u.id+(l+1),cost:c,run:runRet?1:0});S.coins-=c;S.up[u.id]=l+1;save();sfx('win');buzz('medium');shop()}});
+ $('pgC').querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){var k=SKINS.filter(function(x){return x.id===b.getAttribute('data-b')})[0];if(S.coins<k.cost||plv().l<k.req)return;gev('buy',{it:k.id,cost:k.cost});S.coins-=k.cost;S.sk.own[k.id]=1;S.sk.on=k.id;save();sfx('win');shop()}});
  $('pgC').querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-k');S.sk.on=S.sk.on===id?'':id;save();sfx('box');shop()}});
- $('pgC').querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var k=colOf(b.getAttribute('data-v'));if(S.coins<k.cost||plv().l<k.req)return;S.coins-=k.cost;S.sk.own[k.id]=1;S.sk[k.slot]=k.id;save();sfx('win');shop()}});
+ $('pgC').querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var k=colOf(b.getAttribute('data-v'));if(S.coins<k.cost||plv().l<k.req)return;gev('buy',{it:k.id,cost:k.cost});S.coins-=k.cost;S.sk.own[k.id]=1;S.sk[k.slot]=k.id;save();sfx('win');shop()}});
  $('pgC').querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){var k=colOf(b.getAttribute('data-w'));S.sk[k.slot]=S.sk[k.slot]===k.id?'':k.id;save();sfx('box');shop()}})}
 // ---------- завдання дня
 var DQ=[{id:'box',t:'Відкрий 3 скриньки Пані КРОК',n:3},{id:'qok',t:'Дай 4 правильні відповіді в скриньках',n:4},{id:'gate',t:'Відкрий 2 застави ліками',n:2},
@@ -1645,7 +1645,7 @@ function drawMb(){var b=mb;if(!b||(b.dead&&b.dt>1.2))return;if(b.x<cam.x-120||b.
  if(b.inv>0&&Math.floor(b.inv*14)%2&&!b.dead)return;
  spr(b.dead&&b.c.spr==='fos'?'fos_x':b.dead&&b.c.spr==='spi'?'spi_x':b.dead?'mast_x':b.c.spr,cx,by+3,b.h*1.12,0,b.dead?b.dt*2:0,pl,b.v>0?.94:pl,a);
  if(!b.dead){var ky=b.y-6;ctx.fillStyle='#f6c343';ctx.strokeStyle='#c98a0e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-15,ky);ctx.lineTo(cx-17,ky-14);ctx.lineTo(cx-8,ky-7);ctx.lineTo(cx,ky-18);ctx.lineTo(cx+8,ky-7);ctx.lineTo(cx+17,ky-14);ctx.lineTo(cx+15,ky);ctx.closePath();ctx.fill();ctx.stroke()}}
-function win(){if(state!=='play')return;if(LD.daily){dailyWin();return}state='win';clearKeys();$('intro').classList.remove('show');var nr=nrec(runRec);if(nr===3)runCoins+=15;
+function win(){if(state!=='play')return;if(LD.daily){dailyWin();return}gev('win',{lv:CUR,t:Math.round(tRun),c:runCoins+banked,k:kills,cm:comboMax,rec:nrec(runRec),hurt:hurtN,bw:LD.boss?bossWrong:null});state='win';clearKeys();$('intro').classList.remove('show');var nr=nrec(runRec);if(nr===3)runCoins+=15;
  var got=LD.boss?1|(!bossWrong?2:0)|(!hurtN?4:0):1|(nr===3?2:0)|(coinPct()>=.8?4:0);
  if(!hurtN)dq('nohit');if(LD.boss)skinGive('crown');var L=S.lv[CUR]=S.lv[CUR]||{},first=!L.done,old=L.st||0;L.done=1;L.rec=(L.rec||0)|runRec;L.st=old|got;if(!L.best||tRun<L.best)L.best=Math.round(tRun);S.coins+=runCoins;var nst=nrec(got&~old);gainXp((LD.boss?150:40)+(first?60:0)+25*nst);save();
  sfx('win');buzz('medium');hideToast();
@@ -1750,7 +1750,7 @@ function map(keep){runRet=0;runSn=null;state='map';clearKeys();setPad(false);$('
 $('mPlay').onclick=function(){unlockAudio();wantLand();if(!S.seen.story&&!lvDone(1)){S.seen.story=1;save();play(1)}else map()};
 $('mLab').onclick=function(){lab('menu')};$('mShop').onclick=shop;$('mTask').onclick=tasks;$('mAtl').onclick=atlas;$('mSnd').onclick=toggleSnd;$('pSnd').onclick=toggleSnd;$('mHelp').onclick=helpOpen;$('mStory').onclick=function(){story()};$('mDly').onclick=function(){unlockAudio();wantLand();dLast=null;dly()};
 $('bp').onclick=function(){pause()};$('pGo').onclick=resume;$('pRe').onclick=function(){bank();play()};$('pLab').onclick=function(){runOut();lab('run')};$('pShop').onclick=function(){runOut();shop()};
-$('pMenu').onclick=function(){if(LD&&LD.daily){dLast=null;dly()}else{bank();map()}};
+$('pMenu').onclick=function(){gev('quit',{lv:LD&&LD.daily?'d':CUR,x:Math.round(P.x/T),t:Math.round(tRun),why:'map'});if(LD&&LD.daily){dLast=null;dly()}else{bank();map()}};
 $('wLab').onclick=function(){lab('win')};$('wRe').onclick=function(){play()};$('wMap').onclick=function(){map()};
 $('mapBack').onclick=menu;$('mapLab').onclick=function(){lab('map')};
 document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
@@ -1777,7 +1777,7 @@ function lab(from){labFrom=from||labFrom;state='lab';setPad(false);$('lCoins').t
   h+='<div class="card"><div class="rec"><img src="'+SPR[WEAP[r.id].spr].src+'"><div><div class="t">'+r.name+(st?' <span class="stars">'+'★'.repeat(st)+'</span>':'')+'</div><div class="d">'+r.d+'</div></div></div><div class="hint" style="text-align:left">'+r.game+(st?' Доз на рівень: '+DOSES[st]+'.':'')+'</div>'+btn+'</div>'});
  $('lCards').innerHTML=h;
  $('lCards').querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var a=b.getAttribute('data-a'),id=b.getAttribute('data-id'),r=RECIPES.filter(function(x){return x.id===id})[0];
-  if(a==='buy'){if(S.coins<r.cost)return;S.coins-=r.cost;S.syn={id:id,need:5,fill:0,up:0};save();synth()}
+  if(a==='buy'){if(S.coins<r.cost)return;gev('buy',{it:'lab_'+id,cost:r.cost,run:runRet?1:0});S.coins-=r.cost;S.syn={id:id,need:5,fill:0,up:0};save();synth()}
   else if(a==='cont')synth();
   else if(a==='up'){S.syn={id:id,need:3,fill:0,up:1};save();synth()}}});
  show('lab')}
@@ -1808,7 +1808,7 @@ function answer(i){var y=S.syn,q=cur.q,ok=cur.ord[i]===q.k,bs=$('sCard').querySe
  f.innerHTML='<img src="'+SPR[ok?'owl_h':'owl_a'].src+'" class="pop"><div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?'Так! Колба наповнюється.':'Пастка спрацювала — колба тріснула (−1).')+'</b>'+(ok?'':'<br>Правильно: <b>'+esc(q.o[q.k])+'</b>')+'<br>'+esc(q.x)+'</div>';
  $('sCard').appendChild(f);var b=document.createElement('button');b.className='b';b.textContent=y.fill>=y.need?'Завершити синтез ✨':'Далі →';b.onclick=function(){next(!ok)};$('sCard').appendChild(b);
  $('sFlask').innerHTML=flask(y.fill,y.need,!ok,WEAP[y.id].col);setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'end'})},50)}
-function done(){var y=S.syn,id=y.id,r=rcp(id),st=y.up?2:1,wp=WEAP[id];S.w[id]={star:st,day:today()};S.cw=id;S.syn=null;save();sfx('win');buzz('medium');
+function done(){var y=S.syn,id=y.id,r=rcp(id),st=y.up?2:1,wp=WEAP[id];gev('synth',{id:id,st:st,run:runRet?1:0});S.w[id]={star:st,day:today()};S.cw=id;S.syn=null;save();sfx('win');buzz('medium');
  var what={atr:'Розчиняє ФОС-краплі й знімає М-ефекти. На краба, їжака й Курарика не діє — кожні ліки на свою мішень.',proz:'Знімає параліч, збиває Курариків і відкриває рецептори — м\'язові мости твердіють. На ФОС не діє.',epi:'Знімає анафілаксію, збиває Гістамінів, стабілізує тучні клітини й відкриває β₂-рецептори. На бджіл не діє.'}[id];
  $('sCard').innerHTML='<div style="text-align:center"><img src="'+SPR[wp.spr].src+'" class="pop" style="width:150px"></div><h2>'+r.name+' '+(st===2?'прокачано до ★2':'синтезовано!')+' <span class="stars">'+'★'.repeat(st)+'</span></h2>'+
   '<div class="hint">Кнопка '+BTNN[id]+': '+DOSES[st]+' доз на рівень. '+what+(owned().length>1?' Кнопка ⇄ (або L) — змінити ліки.':'')+'</div>'+
@@ -1824,6 +1824,15 @@ function frame(ts){requestAnimationFrame(frame);var dt=Math.min(.05,(ts-last)/10
 resize();resetLevel();cityBg();menu();requestAnimationFrame(frame);
 if(TG||/easyfarmmed\.github\.io$/.test(location.hostname)){$('mTr').style.display='';$('mTr').onclick=function(){location.href='/?src=game'}}
 syncInit();
+var GEQ=[],GEON=!!(window.SB&&SB.url&&/^https?:$/.test(location.protocol)),GSRC=(function(){try{var q=new URLSearchParams(location.search);return (q.get('src')||(q.get('d')?'daily':'')||'').slice(0,30)||null}catch(e){return null}})();
+function gUid(){try{var t=JSON.parse(localStorage.getItem('efm-v2')||'null');if(t&&t.uid&&t.uid.length>=8)return String(t.uid).slice(0,40)}catch(e){}return myUid()}
+function gev(ev,p){if(!GEON)return;try{GEQ.push({uid:gUid(),ev:('g_'+ev).slice(0,30),p:p||null,src:GSRC,tg:!!TG});if(GEQ.length>120)GEQ=GEQ.slice(-120)}catch(e){}}
+function gflush(keep){if(!GEON||!GEQ.length||gflush.busy)return;gflush.busy=1;var b=GEQ.splice(0,40);
+ try{fetch(SB.url+'/rest/v1/events',{method:'POST',keepalive:!!keep,headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)}).then(function(r){gflush.busy=0;if(!r.ok&&r.status>=500)GEQ=b.concat(GEQ)}).catch(function(){gflush.busy=0;GEQ=b.concat(GEQ)})}catch(e){gflush.busy=0}}
+setInterval(function(){gflush()},6000);
+addEventListener('pagehide',function(){if(state==='play'||state==='pause')gev('quit',{lv:LD&&LD.daily?'d':CUR,x:P?Math.round(P.x/T):0,t:Math.round(tRun||0),why:'close'});gflush(true)});
+document.addEventListener('visibilitychange',function(){if(document.hidden)gflush(true)});
+gev('open',{pl:plv().l,c:S.coins,new:S.runs?0:1});
 try{if(/[?&]d=1/.test(location.search)||(TG&&TG.initDataUnsafe&&/^daily/.test(TG.initDataUnsafe.start_param||'')))dly()}catch(e){}
 window.__G={signs:function(){return signs},tip:function(a,b,c,d,e){tipImp(a,b,c,d,e)},tipOk:function(){tipOk.t=0;tipOk()},tipQ:function(){return tipQ.length},bump:function(x,y){bump(x,y)},boxes:function(){return Object.keys(boxC).filter(function(k){return boxC[k]==='quiz'})},gainXp:function(n){gainXp(n)},plv:function(){return plv()},skills:function(){skills()},win:function(){win()},sk:function(i){return sk(i)},dly:function(){dly()},LD:function(){return LD},W:function(){return W},boss:function(){return boss},hitBoss:function(d){return hitBoss(d)},S:S,P:function(){return P},st:function(){return state},ens:function(){return ens},coins:function(){return runCoins},play:play,lab:lab,K:K,
  tp:function(tx,ty){P.x=tx*T+5;P.y=ty*T-8;P.vx=P.vy=0;cam.x=Math.max(0,Math.min(W*T-VW,P.x-VW*.4))},snap:function(){cam.x=Math.max(0,Math.min(W*T-VW,P.x-VW*.4))},press:function(k){if(k==='a')ap=true;else if(k==='s')sp=true;else if(k==='w')wp_=true;else if(k==='j'){jp=true;K.j=1}},
