@@ -317,6 +317,21 @@ h2{font-weight:800;font-size:24px;margin:0;text-align:center}
 #menu .mhero.owl{left:6.5%;right:auto;top:19%;height:14vh}
 #menu .sun{right:12%;top:17%}
 #menu .foot{left:0;right:0;text-align:center}
+
+/* ===== досвід і навички (11.12) */
+#menu .top .lvp{gap:7px;padding:3px 12px 3px 4px;cursor:pointer;font:inherit;color:#1e2a3a}
+.lvp b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:linear-gradient(#9b7bff,#6a45e0);color:#fff;font-family:Unbounded,Nunito,sans-serif;font-size:13px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.lvp .lvx{display:flex;flex-direction:column;gap:2px;align-items:flex-start}.lvp small{font:800 10px Nunito,sans-serif;color:#5b4a99;line-height:1}
+.xpb{display:block;width:74px;height:6px;border-radius:3px;background:#e6defc;overflow:hidden}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#9b7bff,#7048e8);border-radius:3px;transition:width .4s}
+.xpl{display:flex;gap:10px;align-items:center;text-align:left}.xpl .lvn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(#9b7bff,#6a45e0);color:#fff;font:700 18px Unbounded,Nunito,sans-serif;flex:none}
+.xpl .xpc{flex:1}.xpt{font:800 13px Nunito,sans-serif;color:#3d2f7a;margin-bottom:5px}.xpl .xpb{width:100%;height:9px;border-radius:5px}
+.skhead .sppill{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;background:#eee8ff;color:#5b4a99;font:800 13px Nunito,sans-serif}.skhead .sppill.on{background:#7048e8;color:#fff;animation:breathe 1.6s ease-in-out infinite}
+.rkl{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.rkl span{font:800 10.5px Nunito,sans-serif;padding:3px 7px;border-radius:7px;background:#f1f4f6;color:#9aa6b2}.rkl span.on{background:#e3f4ee;color:#1f8a70}
+.b.vio{background:linear-gradient(#9b7bff,#6a45e0);color:#fff;box-shadow:0 4px 0 #4a2fb0}
+.wxp{margin-top:8px;padding-top:8px;border-top:2px dashed #e6ece9}.wxp .xpg{font:700 15px Unbounded,Nunito,sans-serif;color:#7048e8;margin-bottom:6px}.wxp .xpg small{font:800 11px Nunito,sans-serif;color:#b07a0e}
+#lvup{position:fixed;left:50%;top:14%;transform:translate(-50%,-30px) scale(.8);opacity:0;z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 26px 14px;border-radius:22px;background:linear-gradient(#a487ff,#6a45e0);color:#fff;border:3px solid #fff;box-shadow:0 10px 30px rgba(60,30,140,.35);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+#lvup.show{opacity:1;transform:translate(-50%,0) scale(1)}#lvup b{font:700 22px Unbounded,Nunito,sans-serif}#lvup .rk{font:800 14px Nunito,sans-serif;color:#ffe48a}#lvup span{font:800 13px Nunito,sans-serif;display:flex;align-items:center;gap:4px}#lvup .coin{width:16px;height:16px}
+#menu .mchips #mSkl.hot em{background:#7048e8}
 </style><script src="https://telegram.org/js/telegram-web-app.js"></script></head>
 <body>
 <div id="app">
@@ -329,7 +344,7 @@ h2{font-weight:800;font-size:24px;margin:0;text-align:center}
 
     <div class="scr scene" id="menu">
       <div class="sky"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i><div class="mfar"></div><div class="city"></div><div class="mnear"></div><div class="gnd"></div></div>
-      <div class="top"><span class="pill"><i class="coin"></i><span id="mCoins">0</span></span><span class="pill"><b class="st">★</b><span id="mStars">0</span></span>
+      <div class="top"><button class="pill lvp" id="mLv" aria-label="Рівень гравця"><b id="mLvN">1</b><span class="lvx"><small id="mLvR">Першокурсник</small><span class="xpb"><i id="mXp"></i></span></span></button><span class="pill"><i class="coin"></i><span id="mCoins">0</span></span><span class="pill"><b class="st">★</b><span id="mStars">0</span></span>
         <span class="sp"></span><button class="ib" id="mTr" aria-label="Тренажер" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 8.5l11 5.5 9-4.5V16h2V8.5zM5.5 12.6v3.6c0 1.6 2.9 3.3 6.5 3.3s6.5-1.7 6.5-3.3v-3.6L12 15.9z"/></svg></button><button class="ib" id="mStory" aria-label="Історія"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V5a1.5 1.5 0 0 1 1-1.5zM5 17a3 3 0 0 1 3-3h11M9 7.5h6"/></svg></button><button class="ib" id="mSnd" aria-label="Звук"></button><button class="ib" id="mHelp" aria-label="Як грати">?</button></div>
       <div class="mmid">
         <div class="logo"><span class="l1">Місто</span><span class="l2">Організм</span><span class="rib">Світ 1 · ВНС</span></div>
@@ -341,6 +356,7 @@ h2{font-weight:800;font-size:24px;margin:0;text-align:center}
   <div class="mchips">
           <button class="dk" id="mShop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 3.5h2.8l2.3 11a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.5-1.1l2.1-6.9H6.3"/><circle cx="9.5" cy="20" r="1.7" fill="currentColor"/><circle cx="17" cy="20" r="1.7" fill="currentColor"/></svg><span>Крамниця</span></button>
           <button class="dk" id="mTask"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M8 9.5l1.6 1.6L12.5 8M8 15.5l1.6 1.6 2.9-3.1M15 10h1.5M15 16h1.5"/></svg><span>Завдання</span><em id="mTaskN"></em></button>
+          <button class="dk" id="mSkl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg><span>Навички</span><em id="mSklN" style="display:none">0</em></button>
           <button class="dk" id="mAtl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M12 6.5C10 4.8 7 4.3 3.5 4.8v13.5c3.5-.5 6.5 0 8.5 1.7 2-1.7 5-2.2 8.5-1.7V4.8C17 4.3 14 4.8 12 6.5zm0 0v13"/></svg><span>Атлас</span></button>
         </div>
       </div>
@@ -379,6 +395,7 @@ h2{font-weight:800;font-size:24px;margin:0;text-align:center}
       <button class="b sec" id="pSnd">🔊 Звук</button><button class="b sec" id="pMenu">🗺 Карта</button></div>
     </div></div>
 
+    <div id="lvup"></div>
     <div class="scr scene hidden" id="win">
       <div class="sky"><i class="sun"></i><i class="cl c1"></i><i class="cl c2"></i><div class="mfar"></div><div class="city"></div><div class="mnear"></div><div class="gnd"></div></div>
       <div class="wl">
@@ -387,7 +404,7 @@ h2{font-weight:800;font-size:24px;margin:0;text-align:center}
         <div class="wart"><img id="wKro" alt=""><img id="wDoc" alt=""></div>
       </div>
       <div class="wr">
-        <div class="card"><div class="stat"><div><b id="wC">0</b>монеток</div><div><b id="wT">0:00</b>час</div><div><b id="wK">0</b>ворогів</div><div><b id="wX">0</b>комбо</div><div><b id="wR">0/3</b>рецепти</div></div></div>
+        <div class="card"><div class="stat"><div><b id="wC">0</b>монеток</div><div><b id="wT">0:00</b>час</div><div><b id="wK">0</b>ворогів</div><div><b id="wX">0</b>комбо</div><div><b id="wR">0/3</b>рецепти</div></div><div id="wXp" class="wxp"></div></div>
         <div class="bub" id="wTip"></div>
         <button class="b big" id="wNext">▶ Далі</button>
         <div class="mrow"><button class="b plum" id="wLab">🧪 Лабораторія</button><button class="b sec" id="wRe">↻</button><button class="b sec" id="wMap">🗺</button></div>
@@ -453,6 +470,71 @@ window.LEVELS=[{"n": 1, "name": "Холінергічне містечко", "ro
 'use strict';
 var T=32, LEVELS=window.LEVELS, SPR=window.SPR, QS=window.QS, CUR=1, LD=LEVELS[0], LV=LD.rows, W=LV[0].length, H=LV.length;
 var $=function(id){return document.getElementById(id)};
+// ---------- Крокусь (11.12): малюється частинами — ноги, руки, хвіст, шарф, очі — щоб мати справжні анімації бігу, стрибка, падіння
+var KC={fur:'#a7b0bf',furD:'#838d9e',dark:'#3b4250',belly:'#f1f4f8',ear:'#f4b6c3',nose:'#272c36',shoe:'#e5484d',shoeD:'#a92f37',scarf:'#1f8a70',scarfL:'#3cbf98'},
+ KG={fur:'#a8c0a2',furD:'#82a07c',dark:'#3b5244',belly:'#eef6ea',ear:'#e2c0b6',nose:'#272c36',shoe:'#e5484d',shoeD:'#a92f37',scarf:'#1f8a70',scarfL:'#3cbf98'};
+function kEll(c,x,y,rx,ry,col,rot){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,rot||0,0,7);c.fill()}
+function kLine(c,x1,y1,x2,y2,w,col){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+// o: {pose:'idle'|'run'|'jump'|'fall', ph: фаза бігу, t: час, mood:''|'w' (боляче)|'g' (отрута), skin, atk: 0..1 замах}
+// ноги в (0,0), дивиться праворуч, висота ≈ 47
+function drawKro(c,o){var K=o.mood==='g'?KG:KC,t=o.t||0,ph=o.ph||0,pose=o.pose||'idle';
+ var lA=0,lB=0,uA=0,uB=0,aF=.25,aB=-.2,by=0,lean=0,tl=0,ear=0,sc=0,air=0;
+ if(pose==='run'){var sn=Math.sin(ph),cs=Math.cos(ph);lA=sn*.9;lB=-sn*.9;uA=Math.max(0,cs)*4;uB=Math.max(0,-cs)*4;aF=-sn*1.05;aB=sn*1.05;by=-Math.abs(cs)*2.4;lean=.13;tl=Math.sin(ph*2)*.18-.25;ear=-.18;sc=.6+Math.sin(ph*2)*.25}
+ else if(pose==='jump'){lA=.85;lB=-.35;uA=6;uB=4;aF=-2.05;aB=-2.35;tl=.45;ear=-.32;air=1;sc=.9}
+ else if(pose==='fall'){lA=.2;lB=-.4;aF=1.95+Math.sin(t*22)*.3;aB=-1.95-Math.sin(t*22)*.3;tl=-.5;ear=.25;air=1;sc=-.5}
+ else{var br=Math.sin(t*2.4);by=br*.55;aF=.22+br*.06;aB=-.2-br*.06;tl=Math.sin(t*1.7)*.25;sc=Math.sin(t*1.9)*.15}
+ if(o.atk!=null)aF=-2.4+o.atk*3.3;
+ c.save();c.rotate(lean);c.lineJoin='round';
+ var hy=-9+by;
+ // хвіст: смугасті кільця вздовж дуги
+ c.save();c.translate(-7,-14+by);c.rotate(tl);
+ c.beginPath();c.moveTo(1,4);c.quadraticCurveTo(-11,7,-18,-3);c.quadraticCurveTo(-23,-12,-16,-16.5);c.quadraticCurveTo(-9,-17,-8,-8);c.quadraticCurveTo(-5,-2,1,-4);c.closePath();c.fillStyle=K.fur;c.fill();c.save();c.clip();kLine(c,-6,8,-3,-6,3.4,K.dark);kLine(c,-12.5,5,-7.5,-9,3.4,K.dark);kEll(c,-17.5,-12.5,6.4,6.4,K.dark);c.restore();c.restore();
+ // шарф: хвостик позаду, майорить
+ c.save();c.translate(-3,-24+by);c.rotate(-.3-sc*.5);c.fillStyle=K.scarf;c.beginPath();c.moveTo(0,-2);c.quadraticCurveTo(-7,-3+sc*2,-13,1+sc*3);c.lineTo(-11,5+sc*3);c.quadraticCurveTo(-6,2,0,3);c.closePath();c.fill();c.restore();
+ function leg(a,u,col,dx){var fx=dx+Math.sin(a)*7.5,fy=air?hy+9-u:-u;kLine(c,dx,hy,fx,fy-1.5,5,col);kEll(c,fx+1.6,fy-1.6,4.4,2.7,K.shoe);kLine(c,fx-2.2,fy-.2,fx+5.4,fy-.2,1.6,K.shoeD)}
+ function arm(a,col,dx){var x0=dx,y0=-21+by,x1=x0+Math.sin(a)*8,y1=y0+Math.cos(a)*8;kLine(c,x0,y0,x1,y1,4.6,col);kEll(c,x1,y1,2.7,2.7,K.dark)}
+ arm(aB,K.furD,-2.5);leg(lB,uB,K.furD,-3);
+ // тулуб і животик
+ kEll(c,0,-16.5+by,9.6,9.4,K.fur);kEll(c,1.6,-14.6+by,6.1,6.6,K.belly);
+ leg(lA,uA,K.fur,2.5);
+ // шарф на шиї
+ c.fillStyle=K.scarf;c.beginPath();c.ellipse(.5,-24.3+by,8.6,3.4,0,0,7);c.fill();c.fillStyle=K.scarfL;c.fillRect(-6,-25.2+by,13,1.6);
+ // голова
+ var hx=1.5,hY=-34+by*1.15;c.save();c.translate(hx,hY);
+ function earS(x,r){c.save();c.translate(x,-9.5);c.rotate(r+ear);c.fillStyle=K.furD;c.beginPath();c.moveTo(-4.8,2);c.quadraticCurveTo(-1.5,-9.5,2.8,-8.6);c.quadraticCurveTo(5.2,-2,4.6,2.4);c.closePath();c.fill();c.fillStyle=K.ear;c.beginPath();c.moveTo(-2.6,1.4);c.quadraticCurveTo(-.6,-6,2.1,-5.9);c.quadraticCurveTo(3.4,-1.6,3,1.8);c.closePath();c.fill();c.restore()}
+ earS(-6.5,-.35);earS(6.8,.32);
+ kEll(c,0,0,12.6,11.8,K.fur);
+ kEll(c,-4.6,-7.4,3.4,1.5,K.belly,-.2);kEll(c,6.4,-7.4,3.4,1.5,K.belly,.2);
+ // маска
+ c.fillStyle=K.dark;c.beginPath();c.ellipse(-3.6,-.6,6.2,4.3,.12,0,7);c.ellipse(6.4,-.6,6.2,4.3,-.12,0,7);c.fill();c.fillRect(-1,-2.6,4.6,3.6);
+ // очі
+ var bl=(t%3.6)<.13&&pose==='idle';
+ if(o.mood==='w'){c.strokeStyle='#fff';c.lineWidth=1.8;c.lineCap='round';[-3.4,6.6].forEach(function(x){c.beginPath();c.moveTo(x-2.2,-2.6);c.lineTo(x+1.6,-.6);c.lineTo(x-2.2,1.4);c.stroke()})}
+ else if(bl){kLine(c,-5.6,-.4,-1.2,-.4,1.6,'#fff');kLine(c,4.4,-.4,8.8,-.4,1.6,'#fff')}
+ else{var wide=pose==='fall'||pose==='jump',ry=wide?3.9:3.5,pdx=pose==='fall'?0:1.1,pdy=pose==='fall'?-.6:(o.mood==='g'?.8:0);
+  kEll(c,-3.4,-.6,3.1,ry,'#fff');kEll(c,6.6,-.6,3.1,ry,'#fff');kEll(c,-3.4+pdx,-.4+pdy,1.85,2.1,K.nose);kEll(c,6.6+pdx,-.4+pdy,1.85,2.1,K.nose);
+  kEll(c,-2.8+pdx,-1.4+pdy,.7,.7,'#fff');kEll(c,7.2+pdx,-1.4+pdy,.7,.7,'#fff');
+  if(o.mood==='g'){c.fillStyle=K.fur;c.fillRect(-7,-5.2,17,3.2)}}
+ // мордочка, ніс, рот, рум'янець
+ kEll(c,3.2,5.6,6.6,4.5,K.belly);kEll(c,6.6,3.6,2.4,1.75,K.nose);kEll(c,6,3.1,.8,.5,'#fff');
+ c.strokeStyle=K.nose;c.lineWidth=1.3;c.lineCap='round';c.beginPath();
+ if(pose==='fall'||pose==='jump'){c.ellipse(4.4,7.6,1.5,pose==='fall'?2:1.4,0,0,7);c.fillStyle='#8a2b33';c.fill()}
+ else if(o.mood==='w'||o.mood==='g'){c.moveTo(1.6,8.2);c.quadraticCurveTo(3,7,4.4,8.2);c.quadraticCurveTo(5.8,9.4,7.2,8.2);c.stroke()}
+ else{c.moveTo(6.6,5.2);c.lineTo(6.6,6.4);c.moveTo(3.4,6.6);c.quadraticCurveTo(5,8.6,6.6,6.4);c.quadraticCurveTo(8.2,8.6,9.6,6.6);c.stroke()}
+ c.globalAlpha=.45;kEll(c,-5.6,4.4,2.4,1.5,'#f28aa0');c.globalAlpha=1;
+ if(o.mood==='g'){kEll(c,-9,-6,1.6,2.4,'#8fd0ff');}
+ // вигляд із Крамниці
+ var sk=o.skin;
+ if(sk==='cap'){c.fillStyle='#fff';c.strokeStyle='#9fb7b0';c.lineWidth=1.2;c.beginPath();c.moveTo(-9,-9.5);c.quadraticCurveTo(1,-19,11,-9.5);c.closePath();c.fill();c.stroke();c.fillStyle='#e5484d';c.fillRect(.2,-15.2,2.4,6);c.fillRect(-1.6,-13.4,6,2.4)}
+ else if(sk==='glass'){c.strokeStyle='#1e2a3a';c.lineWidth=1.4;c.fillStyle='rgba(190,230,255,.3)';c.beginPath();c.arc(-3.4,-.6,4.4,0,7);c.fill();c.stroke();c.beginPath();c.arc(6.6,-.6,4.4,0,7);c.fill();c.stroke();kLine(c,1,-1,2.2,-1,1.4,'#1e2a3a')}
+ else if(sk==='mask'){c.fillStyle='#8fd3ef';c.strokeStyle='#4aa3c8';c.lineWidth=1;c.beginPath();c.moveTo(-3,2.4);c.quadraticCurveTo(4,.8,11,2.4);c.lineTo(10.4,9.4);c.quadraticCurveTo(4,12.4,-2.4,9.4);c.closePath();c.fill();c.stroke();kLine(c,-1.6,5,9.6,5,.8,'#4aa3c8');kLine(c,-1.6,7.4,9.6,7.4,.8,'#4aa3c8');kLine(c,-3,3.4,-10,-1.6,.9,'#eaf6fb');kLine(c,11,3.4,11.8,-2,.9,'#eaf6fb')}
+ else if(sk==='crown'){c.fillStyle='#f6c343';c.strokeStyle='#c98a0e';c.lineWidth=1.2;c.beginPath();c.moveTo(-6,-10);c.lineTo(-7.5,-18);c.lineTo(-3,-14);c.lineTo(1,-20);c.lineTo(5,-14);c.lineTo(9.5,-18);c.lineTo(8,-10);c.closePath();c.fill();c.stroke();kEll(c,1,-12.6,1.4,1.4,'#e5484d')}
+ c.restore();
+ if(sk==='steth'){c.strokeStyle='#3b4a5a';c.lineWidth=1.6;c.beginPath();c.moveTo(-5,-22.5+by);c.quadraticCurveTo(-2,-12+by,4.5,-14+by);c.stroke();c.fillStyle='#c9d3da';c.strokeStyle='#5b6b7a';c.lineWidth=1.1;c.beginPath();c.arc(5,-14+by,2.8,0,7);c.fill();c.stroke()}
+ arm(aF,K.fur,3);
+ c.restore()}
+function kroPng(mood,pose,skin){var k=4,cv=document.createElement('canvas');cv.width=54*k;cv.height=56*k;var c=cv.getContext('2d');c.translate(28*k,53*k);c.scale(k,k);drawKro(c,{pose:pose||'idle',t:.6,mood:mood,skin:skin});return {src:cv.toDataURL(),w:cv.width,h:cv.height}}
+window.__K=drawKro;SPR.kro=kroPng('');SPR.kro_w=kroPng('w');SPR.kro_g=kroPng('g');
 var IMG={};Object.keys(SPR).forEach(function(k){var im=new Image();im.src=SPR[k].src;IMG[k]=im;if(im.decode)im.decode().catch(function(){})});
 ['mKro','wKro'].forEach(function(i){$(i).src=SPR.kro.src});['mDoc','wDoc','lDoc','mLabI','mapLabI'].forEach(function(i){$(i).src=SPR.doc.src});$('mOwl').src=SPR.owl_h.src;$('rKro').src=SPR.kro_w.src;
 var TG=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData?window.Telegram.WebApp:null;
@@ -563,8 +645,8 @@ var sws,dis={},coinGot=0,hits=0,mb=null,gates=[],banked=0,boxN={},qOk=0,qAll=0;
 function resetLevel(n){
  if(n){CUR=n;LD=n==='d'?dailyLD():LEVELS[n-1];LV=LD.rows;W=LV[0].length;H=LV.length;BG=null;TL=null}
  sws=[];grid=[];ens=[];coinsL=[];signs=[];cps=[];shots=[];parts=[];pops=[];fin=null;runCoins=0;kills=0;tRun=0;glare=0;shootCd=0;seenRun={};
- boxC={};bumps={};items=[];gates=[];mb=null;banked=0;boxN={};qOk=0;qAll=0;var qn=0;dis={};coinGot=0;hits=0;springs=[];plats=[];runRec=0;beat=0;boss=null;drops=[];bossWrong=0;hurtN=0;combo=0;comboT=0;comboMax=0;killMul=1;shake=0;hstop=0;cfx=null;var nrec=0;
- dose={};Object.keys(WEAP).forEach(function(k){dose[k]=star(k)?DOSES[star(k)]+upL('dose'):0});
+ boxC={};bumps={};items=[];gates=[];mb=null;banked=0;boxN={};qOk=0;qAll=0;var qn=0;dis={};coinGot=0;hits=0;springs=[];plats=[];runRec=0;beat=0;boss=null;drops=[];bossWrong=0;hurtN=0;revUsed=0;goldAcc=0;combo=0;comboT=0;comboMax=0;killMul=1;shake=0;hstop=0;cfx=null;var nrec=0;
+ dose={};Object.keys(WEAP).forEach(function(k){dose[k]=star(k)?DOSES[star(k)]+upL('dose')+sk('pharm'):0});
  for(var y=0;y<H;y++){var r=[];for(var x=0;x<W;x++){var c=LV[y][x],px=x*T,py=y*T;
   if(c==='#'||c==='-'||c==='m'||c==='F'){r.push(c);continue}
   if(BOXT[c]){r.push('B');boxC[x+','+y]=BOXT[c];if(c==='?')boxN[x+','+y]=qn++;continue}
@@ -644,7 +726,7 @@ var boss=null,drops=[],bossWrong=0,hurtN=0,bqUsed={};
 var combo=0,comboT=0,comboMax=0,killMul=1,shake=0,hstop=0,cfx=null;
 var HITW=['Бам!','Хрусь!','Шмяк!','Бум!','Тиць!'];
 function comboMul(){return combo>=8?4:combo>=5?3:combo>=3?2:1}
-function addCoins(n,x,y){if(killMul>1){n*=killMul;killMul=1}runCoins+=n;if(!LD.daily)dq('coin',n);pop(x,y,'+'+n,'#d99a12');sfx('coin')}
+function addCoins(n,x,y){if(killMul>1){n*=killMul;killMul=1}if(sk('gold')){goldAcc+=n*.1*sk('gold');var gx=Math.floor(goldAcc);goldAcc-=gx;n+=gx}runCoins+=n;if(!LD.daily)dq('coin',n);pop(x,y,'+'+n,'#d99a12');sfx('coin')}
 function comboHit(e){var m0=comboMul();combo++;comboT=2.6;if(combo>comboMax)comboMax=combo;var m=comboMul();killMul=m;hstop=.06;shake=Math.max(shake,4);
  pop(e.x+e.w/2,e.y-22,HITW[(Math.random()*HITW.length)|0],'#1e2a3a',1);
  if(m>m0){cfx={t:'КОМБО ×'+m+'!',l:1.1};burst(P.x+P.w/2,P.y+10,16,'#ffc928',160,60);sfx('item');buzz('light');P.sx=1.15;P.sy=.88;
@@ -695,7 +777,7 @@ function bossAsk(){if(state!=='play'||!boss)return;state='quiz';clearKeys();setP
   $('bqGo').onclick=function(){bossResume(ok)};setTimeout(function(){$('bqGo').scrollIntoView({behavior:'smooth',block:'end'})},50)}});
  $('bq').classList.remove('hidden')}
 function bossResume(ok){$('bq').classList.add('hidden');state='play';setPad(true);var b=boss;b.inv=1.2;b.mt=-1;if(ok)frag(BQK[b.phase]);
- if(ok){b.phase++;if(b.phase>=3){b.dead=1;b.dt=0;sfx('win');burst(b.x+b.w/2,b.y+b.h/2,40,'#ffc928',220,60);cfx={t:'ПЕРЕМОГА!',l:1.6};toast('Пані КРОК переможена! Ти знаєш ліки Світу 1 ✓','doc');return}
+ if(ok){gainXp(30);b.phase++;if(b.phase>=3){b.dead=1;b.dt=0;sfx('win');burst(b.x+b.w/2,b.y+b.h/2,40,'#ffc928',220,60);cfx={t:'ПЕРЕМОГА!',l:1.6};toast('Пані КРОК переможена! Ти знаєш ліки Світу 1 ✓','doc');return}
   b.hp=3;b.mode='rise';cfx={t:'ФАЗА '+(b.phase+1)+'!',l:1.3};toast('Фаза '+(b.phase+1)+': '+BQN[b.phase]+'. Пані КРОК кидає нові пастки!','owl',1)}
  else{b.hp=2;b.mode='rise';toast('Ще 2 удари — і нове питання. Цього разу уважніше!','owl',1)}}
 // ---------- «Виклик дня»: однаковий рівень для всіх, рекорди в Supabase (game_submit / game_top)
@@ -704,7 +786,7 @@ function sbRpc(fn,body){return fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',he
 function myUid(){if(!S.uid){var a='g';for(var i=0;i<15;i++)a+='0123456789abcdef'[(Math.random()*16)|0];S.uid=a;save()}return S.uid}
 function tgName(){try{var u=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;return u?(u.first_name||u.username||'').slice(0,16):''}catch(e){return ''}}
 var dLast=null;
-function dailyWin(){dq('dly');state='dly';clearKeys();hideToast();$('intro').classList.remove('show');var r=dScore(),day=today();S.dly=S.dly||{};var me=S.dly[day]=S.dly[day]||{best:0,tries:0};
+function dailyWin(){dq('dly');gainXp(25);state='dly';clearKeys();hideToast();$('intro').classList.remove('show');var r=dScore(),day=today();S.dly=S.dly||{};var me=S.dly[day]=S.dly[day]||{best:0,tries:0};
  me.tries++;var nb=r.score>me.best;if(nb){me.best=r.score;me.r=r}S.coins+=runCoins;save();sfx('win');buzz('medium');dLast={r:r,nb:nb};if(S.nick)dSubmit(r);dly()}
 function dSubmit(r){var day=today();sbRpc('game_submit',{p_day:day,p_uid:myUid(),p_name:S.nick,p_score:r.score,p_coins:r.coins,p_kills:r.kills,p_combo:r.combo,p_secs:r.secs,p_tg:!!TG}).then(function(x){var o=x&&x[0];S.dly[day].sync=r.score;if(o){S.dly[day].rank=o.rank;S.dly[day].players=o.players;save()}if(state==='dly')dly(1)}).catch(function(){if(dLast)dLast.err=1;if(state==='dly')dly(1)})}
 function dly(keepTop){state='dly';setPad(false);show('dly');var N=dayNum(),day=today(),me=(S.dly||{})[day]||{best:0,tries:0};$('dCoins').textContent=S.coins;
@@ -731,7 +813,7 @@ function comboBreak(){if(combo>=3)pop(P.x+P.w/2,P.y-30,'комбо '+combo+' о�
 
 function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/2,P.y-30,'комбо ×'+comboMul()+' · '+combo+' поспіль','#1f8a70');combo=0}}
  shake=Math.max(0,shake-dt*28);if(cfx){cfx.l-=dt;if(cfx.l<=0)cfx=null}
- time+=dt;tRun+=dt;var deb=P.deb>0,adr=P.adr>0,par=P.par>0,dir=(K.r?1:0)-(K.l?1:0),ana=P.ana>0,maxv=MAXV*(deb?.55:1)*(adr?1.4:1)*(par?.6:1)*(ana?.72:1),wasOn=P.on,jk=(deb?.84:1)*(adr?1.1:1)*(ana?.9:1);
+ time+=dt;tRun+=dt;var deb=P.deb>0,adr=P.adr>0,par=P.par>0,dir=(K.r?1:0)-(K.l?1:0),ana=P.ana>0,maxv=MAXV*(1+.06*sk('spd'))*(deb?.55:1)*(adr?1.4:1)*(par?.6:1)*(ana?.72:1),wasOn=P.on,jk=(deb?.84:1)*(adr?1.1:1)*(ana?.9:1)*(1+.04*sk('jmp'));
  // рухомі капсули (Крокусь їде разом із капсулою)
  plats.forEach(function(p){p.ph+=dt*p.sp;var nx=p.x0+Math.sin(p.ph)*p.ax,ny=p.y0+Math.sin(p.ph)*p.ay;p.dx=nx-p.x;p.dy=ny-p.y;p.x=nx;p.y=ny});
  if(P.plat){moveX(P,P.plat.dx);P.y+=P.plat.dy}
@@ -750,7 +832,7 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
  if(P.on&&!wasOn){if(P.lvy>320){P.sx=1.22;P.sy=.78;burst(P.x+P.w/2,P.y+P.h,6,'#c9ddd5',70,30);sfx('land')}}
  if(!P.on&&wasOn&&P.vy>=0)P.coy=.12;
  P.lvy=P.vy;P.sx+=(1-P.sx)*Math.min(1,dt*14);P.sy+=(1-P.sy)*Math.min(1,dt*14);
- if(P.on&&Math.abs(P.vx)>20)P.run+=dt*Math.abs(P.vx)/MAXV;
+ if(P.on&&Math.abs(P.vx)>20)var pr0=P.run;P.run+=dt*Math.abs(P.vx)/MAXV;if(P.on&&Math.abs(P.vx)>120&&Math.floor(pr0*14/Math.PI)!==Math.floor(P.run*14/Math.PI)&&parts.length<120)parts.push({x:P.x+P.w/2-P.face*6,y:P.y+P.h-2,vx:-P.face*30,vy:-30,l:.35,m:.15,c:'rgba(225,215,195,.9)',r:2.4});
  if(P.on&&!P.plat){var fy=Math.floor((P.y+P.h+2)/T);for(var fx=Math.floor((P.x+1)/T);fx<=Math.floor((P.x+P.w-1)/T);fx++)if(tileAt(fx,fy)==='F'&&!dis[fx+','+fy]){dis[fx+','+fy]={x:fx,y:fy,t:0};sfx('fizz');if(!seenRun.dis){seenRun.dis=1;pop(P.x+P.w/2,P.y-14,'розчиняється!','#f26b3a')}}}
  for(var dk in dis){var d=dis[dk];d.t+=dt;if(!d.gone&&d.t>.6){d.gone=1;grid[d.y][d.x]='.';burst(d.x*T+T/2,d.y*T+8,8,'#f7a98a',90,20)}
   else if(d.gone&&d.t>3.6){var cell={x:d.x*T,y:d.y*T,w:T,h:T};if(!hit(P,cell)){grid[d.y][d.x]='F';delete dis[dk];burst(d.x*T+T/2,d.y*T+8,5,'#ffffff',50)}}}
@@ -762,9 +844,9 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
   if(P.ana<=0){P.ana=0;pop(P.x+P.w/2,P.y-12,'шок! −1 ❤','#d7263d');sfx('hurt');buzz('err');P.hp--;hurtN++;P.inv=1;if(P.hp<=0)faint();else if(!seenRun.shock){seenRun.shock=1;toast('Анафілактичний шок: тиск упав. Наступного разу — адреналін одразу (кнопка з білкою або ящик з адреналіном)!','owl',1)}}}
  if(P.deb>0){P.deb-=dt;if(Math.random()<dt*7)parts.push({x:P.x+P.w/2+(Math.random()-.5)*20,y:P.y+8,vx:0,vy:20,l:.6,m:.6,c:'#7cc8f0',r:2.5})}
  // удар конспектом
- if(ap){ap=false;if(P.atkCd<=0){P.atk=.22;P.atkCd=.32;sfx('swing');P.hitDone={}}}
+ if(ap){ap=false;if(P.atkCd<=0){P.atk=.22;P.atkCd=.32*(1-.15*sk('atk'));sfx('swing');P.hitDone={}}}
  P.atk-=dt;P.atkCd-=dt;
- if(P.atk>.04&&P.atk<.19){var hb={x:P.face>0?P.x+P.w-4:P.x-26,y:P.y+2,w:30,h:34};
+ if(P.atk>.04&&P.atk<.19){var ar=4*sk('atk'),hb={x:P.face>0?P.x+P.w-4:P.x-26-ar,y:P.y+2,w:30+ar,h:34};
   if(boss&&!boss.dead&&!P.hitDone.boss&&hit(hb,boss)){P.hitDone.boss=1;hitBoss(1)}
   if(mb&&!mb.dead&&!P.hitDone.mb&&hit(hb,mb)){P.hitDone.mb=1;mbHit('k')}
   gates.forEach(function(g){if(!g.open&&!P.hitDone['g'+g.x]&&hb.x+hb.w>g.x*T&&hb.x<g.x*T+T){P.hitDone['g'+g.x]=1;pop(g.x*T+T/2,P.y-14,'потрібен '+WEAP[g.k].lbl.toLowerCase(),WEAP[g.k].dk);sfx('nope')}});
@@ -816,7 +898,7 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
   else{e.vx=e.dir*e.sp;moveX(e,e.vx*dt);if(e.hw)e.dir*=-1;e.vy=Math.min(e.vy+G*dt,MAXF);moveY(e,e.vy*dt);
    if(e.on){var ax=e.dir>0?e.x+e.w+2:e.x-2;if(!footPt(ax,e.y+e.h+4))e.dir*=-1;if(e.t==='his'){e.hop-=dt;if(e.hop<=0){e.vy=-430;e.on=false;e.hop=1+Math.random()*.9}}}if(e.y>H*T+50)e.dead=1}
   if(e.t==='mast'||!hit(P,e))return;
-  if(e.t==='fos'){if(P.fosCd<=0){P.fosCd=.8;var first=P.deb<=0;P.deb=4.5;P.vx=(P.x+P.w/2<e.x+e.w/2?-1:1)*170;P.vy=Math.min(P.vy,-180);sfx('gross');buzz('medium');
+  if(e.t==='fos'){if(P.fosCd<=0){P.fosCd=.8;var first=P.deb<=0;P.deb=4.5*imF();P.vx=(P.x+P.w/2<e.x+e.w/2?-1:1)*170;P.vy=Math.min(P.vy,-180);sfx('gross');buzz('medium');
     if(first&&!seenRun.deb){seenRun.deb=1;toast(atrStar()?'М-ефекти! Натисни ягоду беладони — атропін їх зніме.':'М-ефекти: піт, слинотеча, повільність — надлишок ацетилхоліну. Антидот — атропін.','kro',1)}}return}
   if(e.t==='web'){e.dead=1;e.dt=0;burst(e.x+e.w/2,e.y+e.h/2,12,'#b79cd8',90);paralyse(4);return}
   var stomp=P.vy>50&&P.pb<=e.y+10;
@@ -852,8 +934,8 @@ function step(dt){if(comboT>0){comboT-=dt;if(comboT<=0){if(combo>=3)pop(P.x+P.w/
 }
 function camY(){var lh=H*T;if(VH>=lh)return lh-VH;var ty=P.y+P.h/2-VH*.55;return Math.max(0,Math.min(lh-VH,ty))}
 function paralyse(t){if(P.par<=0&&!seenRun.par){seenRun.par=1;toast(curW()==='proz'||star('proz')?'Параліч! Тубокурарин заблокував Н-рецептори м\'язів. Постріл прозерином (кнопка із замочком) його зніме.':'Параліч! Тубокурарин заблокував Н-холінорецептори м\'язів — не стрибнеш, поки не мине.','kro',1)}
- P.par=Math.max(P.par,t);sfx('gross');buzz('medium')}
-function anaph(src){var first=P.ana<=0;P.ana=7;if(first&&!seenRun.ana){seenRun.ana=1;
+ P.par=Math.max(P.par,t*imF());sfx('gross');buzz('medium')}
+function anaph(src){var first=P.ana<=0;P.ana=7*imF();if(first&&!seenRun.ana){seenRun.ana=1;
   toast(src==='bee'?'Укус бджоли → алергія: тучні клітини викинули гістамін. Анафілаксія! За 7 с — шок. Рятує адреналін: кнопка з білкою або ящик з адреналіном.':'Гістамін! Судини розширились, бронхи звузились — анафілаксія. За 7 с — шок. Рятує адреналін!','kro',1)}}
 function burstMast(e){e.st=1;burst(e.x+e.w/2,e.y+e.h/2,22,'#f28fb0',170,50);sfx('gross');buzz('medium');
  for(var i=0;i<2;i++)ens.push({t:'his',x:e.x+6+i*8,y:e.y+e.h-26,w:28,h:26,vx:0,vy:-380-i*80,dir:i?1:-1,sp:46,hop:.8+i*.4});
@@ -861,7 +943,7 @@ function burstMast(e){e.st=1;burst(e.x+e.w/2,e.y+e.h/2,22,'#f28fb0',170,50);sfx(
 function openSw(w){w.open=1;w.t=0;sfx('ok');buzz('medium');burst(w.x+w.w/2,w.y+6,16,'#8a5bb8',140,60);pop(w.x+w.w/2,w.y-20,'рецептор вільний!','#1e9e5a');
  if(w.k==='epi'){if(!S.seen.swEpi){S.seen.swEpi=1;save();toast('Адреналін → β₂-рецептори → бронхи розширились. Міст-бронх відкрито!','doc')}return}
  if(!S.seen.swOpen){S.seen.swOpen=1;save();toast('Прозерин → більше ацетилхоліну → тубокурарин витіснено. Нерв знову наказує м\'язу — міст скорочується!','doc')}}
-function kill(e,how){e.dead=1;e.dt=0;kills++;comboHit(e);if(!LD.daily)dq('kill');if(combo===5)dq('combo');
+function kill(e,how){e.dead=1;e.dt=0;kills++;gainXp(2);comboHit(e);if(!LD.daily)dq('kill');if(combo===5)dq('combo');
  if(e.t==='web'){addCoins(1,e.x+e.w/2,e.y);burst(e.x+e.w/2,e.y+e.h/2,12,'#b79cd8',90);sfx('swing');return}
  if(e.t==='bee'){e.vy=-120;e.vx=P.face*60;addCoins(2,e.x+e.w/2,e.y-6);burst(e.x+e.w/2,e.y+e.h/2,10,'#ffc928',120);sfx('stomp');return}
  if(e.t==='his'){e.vy=-260;e.vx=P.face*50;addCoins(how===2?3:2,e.x+e.w/2,e.y-6);burst(e.x+e.w/2,e.y+e.h/2,10,'#f28fb0',120);sfx('stomp');return}
@@ -876,11 +958,11 @@ function take(it){var x=it.x,y=it.y;burst(x,y,10,it.t==='adr'?'#f6c343':it.t==='
  if(it.t==='shield'){P.sh=1;pop(x,y-16,'щит!','#2a7fb8')}
  else if(it.t==='adr'){P.adr=7;beat=0;pop(x,y-16,'адреналін!','#d99a12');if(P.ana>0){P.ana=0;pop(x,y-40,'анафілаксію знято!','#1e9e5a')}}
  else if(it.t==='vit'){if(P.hp<maxHp()){P.hp++;pop(x,y-16,'+1 ❤','#e5484d')}else addCoins(3,x,y-16)}
- else if(it.t==='rec'){dq('rec');runRec|=1<<it.n;var n=0;for(var i=0;i<3;i++)if(runRec>>i&1)n++;pop(x,y-16,'рецепт '+n+'/3','#1f8a70');toast(n<3?'Рецепт Капі знайдено: '+n+' з 3. Збери всі — і отримаєш бонус!':'Усі 3 рецепти! +15 монеток на фініші.','doc');return}
+ else if(it.t==='rec'){dq('rec');gainXp(15,x,y-40);runRec|=1<<it.n;var n=0;for(var i=0;i<3;i++)if(runRec>>i&1)n++;pop(x,y-16,'рецепт '+n+'/3','#1f8a70');toast(n<3?'Рецепт Капі знайдено: '+n+' з 3. Збери всі — і отримаєш бонус!':'Усі 3 рецепти! +15 монеток на фініші.','doc');return}
  if(TIPS[it.t]&&!seenRun['t'+it.t]){seenRun['t'+it.t]=1;if(!S.seen['t'+it.t]||it.t!=='vit'){S.seen['t'+it.t]=1;save();toast(TIPS[it.t],it.t==='adr'?'doc':'doc')}}}
 function hurt(fx,keepVy){if(P.inv>0)return;shake=Math.max(shake,P.sh?5:10);if(!P.sh)comboBreak();
  if(P.sh){P.sh=0;P.inv=1;P.vx=(P.x+P.w/2<fx?-1:1)*200;if(!keepVy)P.vy=-280;burst(P.x+P.w/2,P.y+P.h/2,16,'#7cc8f0',150);pop(P.x+P.w/2,P.y-12,'заблоковано!','#2a7fb8');sfx('block');buzz('medium');return}P.hp--;hurtN++;P.inv=1.3;P.vx=(P.x+P.w/2<fx?-1:1)*240;if(!keepVy)P.vy=-330;sfx('hurt');buzz('err');if(P.hp<=0)faint()}
-function faint(){var lost=Math.min(5,runCoins);runCoins-=lost;respawn();P.hp=maxHp();toast('Капі-лікар тебе підлатав. Лікування: −'+lost+' монеток.','doc',1)}
+function faint(){if(sk('rev')&&!revUsed&&!LD.daily){revUsed=1;P.hp=1;P.inv=2;burst(P.x+P.w/2,P.y+P.h/2,24,'#5ad18a',160,40);pop(P.x+P.w/2,P.y-20,'Друге дихання!','#1e9e5a',1);sfx('item');return}var lost=Math.min(5,runCoins);runCoins-=lost;respawn();P.hp=maxHp();toast('Капі-лікар тебе підлатав. Лікування: −'+lost+' монеток.','doc',1)}
 function respawn(){P.x=cp.x;P.y=cp.y;P.vx=P.vy=0;P.inv=1.5;P.deb=0;P.adr=0;P.par=0;P.ana=0;P.plat=null;cam.x=Math.max(0,Math.min(W*T-VW,P.x-VW*.35))}
 
 // ---------- малювання
@@ -1061,9 +1143,10 @@ function drawBoss(){drops.forEach(function(d){ctx.save();ctx.translate(d.x,d.y);
  var flap=b.mode==='hover'||b.mode==='rise'?Math.sin(time*12)*.06:0;spr(b.mode==='wait'?'owl_h':'owl_a',cx,by+4,86,b.face>0,Math.sin(time*2)*.05+flap,1,1+flap);ctx.globalAlpha=1}
 function floorY(x,y){var tx=Math.floor(x/T);for(var j=Math.max(0,Math.floor(y/T));j<Math.min(H,Math.floor(y/T)+7);j++){var c=tileAt(tx,j);if(solid(c)||c==='-'||c==='F'||c==='n')return j*T}return null}
 function shadow(cx,y,w,a){ctx.fillStyle='rgba(20,25,45,'+a+')';ctx.beginPath();ctx.ellipse(cx,y,w,w*.24,0,0,7);ctx.fill()}
-function drawPlayer(){if(P.inv>0&&Math.floor(P.inv*12)%2&&state==='play')return;var name=P.deb>0?'kro_g':(P.inv>1||P.par>0||P.ana>0?'kro_w':'kro');
- var bob=P.on&&Math.abs(P.vx)>20?-Math.abs(Math.sin(P.run*9))*3.5:Math.sin(time*3)*.6,rot=P.on?(Math.abs(P.vx)>20?Math.sin(P.run*9)*.07:0):P.face*Math.max(-.12,Math.min(.12,P.vy/4000));
- var cx=P.x+P.w/2,by=P.y+P.h+4+bob;var fy=P.on?P.y+P.h:floorY(cx,P.y+P.h),hgt=fy==null?999:fy-(P.y+P.h);if(hgt<170){var q=1-hgt/200;shadow(cx,fy+1,15*q,.2*q)}var sw=P.ana>0?1.07+Math.sin(time*5)*.03:1;spr(name,cx,by,54,P.face>0,rot,P.sx*sw,P.sy*sw);drawSkin(cx,by,rot,P.face>0,P.sx*sw,P.sy*sw);
+function drawPlayer(){if(P.inv>0&&Math.floor(P.inv*12)%2&&state==='play')return;var mood=P.deb>0?'g':(P.inv>1||P.par>0||P.ana>0?'w':'');
+ var pose=!P.on?(P.vy<0?'jump':'fall'):(Math.abs(P.vx)>25?'run':'idle');
+ var cx=P.x+P.w/2,by=P.y+P.h+1;var fy=P.on?P.y+P.h:floorY(cx,P.y+P.h),hgt=fy==null?999:fy-(P.y+P.h);if(hgt<170){var q=1-hgt/200;shadow(cx,fy+1,14*q,.2*q)}var sw=P.ana>0?1.07+Math.sin(time*5)*.03:1;
+ ctx.save();ctx.translate(cx,by);ctx.scale((P.face>0?1:-1)*P.sx*sw*.9,P.sy*sw*.9);drawKro(ctx,{pose:pose,ph:P.run*14,t:time,mood:mood,skin:S.sk&&S.sk.on,atk:P.atk>0?1-P.atk/.22:null});ctx.restore();
  if(P.sh){ctx.save();ctx.globalAlpha=.32+Math.sin(time*5)*.08;ctx.fillStyle='#7cc8f0';ctx.beginPath();ctx.ellipse(cx,P.y+P.h/2-2,25,30,0,0,7);ctx.fill();ctx.globalAlpha=.8;ctx.strokeStyle='#2a7fb8';ctx.lineWidth=2.5;ctx.stroke();ctx.restore()}
  if(P.atk>0){var k=1-P.atk/.22,a=P.face>0?(-1.9+k*2.6):(Math.PI+1.9-k*2.6),hx=cx+P.face*6,hy=P.y+20,bx=hx+Math.cos(a)*22,byy=hy+Math.sin(a)*22;
   ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();if(P.face>0)ctx.arc(hx,hy,24,-1.9,a);else ctx.arc(hx,hy,24,a,Math.PI+1.9);ctx.stroke();
@@ -1072,7 +1155,8 @@ function drawHud(){ctx.save();ctx.scale(DPR,DPR);var x=12,y=12+(window.visualVie
  ctx.fillStyle='rgba(255,255,255,.92)';rr(x,y,104,36,18);ctx.fill();ctx.fillStyle='#d99a12';ctx.beginPath();ctx.arc(x+18,y+18,10,0,7);ctx.fill();ctx.fillStyle='#f6c343';ctx.beginPath();ctx.arc(x+18,y+18,8,0,7);ctx.fill();
  ctx.fillStyle='#fff';ctx.fillRect(x+16.4,y+12,3.2,12);ctx.fillRect(x+12,y+16.4,12,3.2);ctx.fillStyle='#1e2a3a';ctx.font='800 19px Nunito,sans-serif';ctx.textAlign='left';ctx.fillText(String(S.coins+runCoins),x+34,y+25);
  var hx=x+114,mh=maxHp(),hw=8+mh*28;ctx.fillStyle='rgba(255,255,255,.92)';rr(hx,y,hw,36,18);ctx.fill();for(var i=0;i<mh;i++){heart(hx+18+i*28,y+18,i<P.hp)}
- var cy2=y+44;function chip(t,c,w){ctx.fillStyle=c;rr(x,cy2,w,26,13);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='left';ctx.fillText(t,x+12,cy2+18);cy2+=32}
+ var xp=plv();ctx.fillStyle='rgba(255,255,255,.92)';rr(x,y+40,104,16,8);ctx.fill();ctx.fillStyle='#7048e8';ctx.font='800 11px Nunito,sans-serif';ctx.textAlign='left';ctx.fillText(xp.l,x+7,y+52);ctx.fillStyle='#e6defc';rr(x+22,y+45,76,6,3);ctx.fill();ctx.fillStyle='#8c6cf0';rr(x+22,y+45,Math.max(6,76*(xp.need?xp.cur/xp.need:1)),6,3);ctx.fill();
+ var cy2=y+62;function chip(t,c,w){ctx.fillStyle=c;rr(x,cy2,w,26,13);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='left';ctx.fillText(t,x+12,cy2+18);cy2+=32}
  if(combo>=2){var cm=comboMul();chip('🔥 Комбо '+combo+(cm>1?' · ×'+cm:''),cm>=4?'rgba(229,72,77,.95)':cm>=3?'rgba(242,107,58,.95)':'rgba(217,154,18,.95)',cm>1?150:110);ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(x+10,cy2-9,Math.max(0,comboT/2.6)*((cm>1?150:110)-20),3)}
  if(boss&&!boss.dead){var bw=Math.min(250,CW-(TOUCH?420:120)),bx2=(CW-bw)/2,by2=CH-48-(window.visualViewport?0:0);if(bw>120){ctx.fillStyle='rgba(255,255,255,.92)';rr(bx2,by2,bw,34,17);ctx.fill();ctx.fillStyle='#5a3c88';ctx.font='800 12px Nunito,sans-serif';ctx.textAlign='left';ctx.fillText('🦉 Пані КРОК',bx2+12,by2+14);
   for(var ph=0;ph<3;ph++){ctx.fillStyle=ph<boss.phase?'#cfc3df':ph===boss.phase?'#8a5bb8':'#e6def0';rr(bx2+12+ph*((bw-24)/3),by2+20,(bw-24)/3-4,8,4);ctx.fill();if(ph===boss.phase){ctx.fillStyle='#e5484d';rr(bx2+12+ph*((bw-24)/3),by2+20,((bw-24)/3-4)*boss.hp/3,8,4);ctx.fill()}}
@@ -1116,7 +1200,7 @@ function setPad(on){$('pad').classList.toggle('hide',!(on&&TOUCH));$('bp').style
 function wantLand(){try{if(TG&&TG.isVersionAtLeast&&TG.isVersionAtLeast('8.0')){if(innerWidth>innerHeight&&TG.lockOrientation)TG.lockOrientation();return}
  if(!TOUCH||document.fullscreenElement||!document.documentElement.requestFullscreen)return;
  document.documentElement.requestFullscreen({navigationUI:'hide'}).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape')}).catch(function(){})}catch(e){}}
-function play(n){unlockAudio();wantLand();resetLevel(n||CUR);state='play';show(null);setPad(true);hideToast();S.runs++;save();intro();if(LD.boss)setTimeout(function(){if(state==='play')toast('«Думаєш, складеш мене?» Пані КРОК кидає пастки згори. Бий її, коли вона пікірує вниз: стрибок зверху, конспект або ліки!','owl',1)},900)}
+function play(n){unlockAudio();wantLand();resetLevel(n||CUR);runXp=0;elxOn=0;if(S.elx>0){S.elx--;elxOn=1}state='play';show(null);setPad(true);hideToast();S.runs++;save();intro();if(LD.boss)setTimeout(function(){if(state==='play')toast('«Думаєш, складеш мене?» Пані КРОК кидає пастки згори. Бий її, коли вона пікірує вниз: стрибок зверху, конспект або ліки!','owl',1)},900)}
 function pause(){if(state!=='play')return;state='pause';clearKeys();$('pGoal').innerHTML=goalHtml(true);show('pause')}
 function resume(){state='play';clearKeys();show(null)}
 function fmt(t){t=Math.round(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
@@ -1146,7 +1230,7 @@ function drawGate(g){var a=g.open?Math.max(0,1-g.t/.8):1;if(a<=0)return;var gx=g
  if(!g.open){var cy=10.2*T,cx=gx+T/2,pl=1+Math.sin(time*4)*.05;ctx.fillStyle='#fff';ctx.strokeStyle=G.col;ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,25*pl,0,7);ctx.fill();ctx.stroke();
   spr(WEAP[g.k].spr,cx,cy+17,32,0,0,1,1,star(g.k)?1:.35);if(!star(g.k)){ctx.font='900 16px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🔒',cx+16,cy-16)}}
  ctx.restore()}
-function openGate(g){g.open=1;g.t=0;dq('gate');for(var y=0;y<12;y++)if(grid[y][g.x]==='G')grid[y][g.x]='.';var G=GATE[g.k];
+function openGate(g){g.open=1;g.t=0;dq('gate');gainXp(5);for(var y=0;y<12;y++)if(grid[y][g.x]==='G')grid[y][g.x]='.';var G=GATE[g.k];
  for(y=0;y<12;y+=2)burst(g.x*T+T/2,y*T+T/2,6,G.col,130,30);shake=Math.max(shake,8);sfx('melt');buzz('medium');pop(g.x*T+T/2,P.y-26,'застава відкрита!','#1e9e5a',1);addCoins(5,g.x*T+T/2,P.y-46);toast(G.open,'doc')}
 function gateStop(g){var n=bank(),G=GATE[g.k],r=rcp(g.k),wp=WEAP[g.k];state='gate';clearKeys();setPad(false);hideToast();P.vx=0;P.x=Math.min(P.x,g.x*T-P.w-6);
  $('gmImg').src=SPR[wp.spr].src;$('gmT').textContent='🚧 Застава: '+G.name;$('gmD').textContent=G.stop;
@@ -1223,17 +1307,51 @@ function openQuiz(n){if(state!=='play')return;state='quiz';clearKeys();setPad(fa
   qTimer=setInterval(function(){var el=$('qzTm'),p=1-(Date.now()-t0)/7000;if(el)el.style.width=Math.max(0,p*100)+'%';if(p<=0)bl(null)},50)}
  $('qz').classList.remove('hidden');$('qz').querySelector('.mcard').scrollTop=0}
 function qFin(ok,right,x,rew,extra,mk){qAll++;if(ok)qOk++;$('qzOwl').src=SPR[ok?'owl_h':'owl_a'].src;sfx(ok?'ok':'hurt');buzz(ok?'light':'err');var fr='';S.rep=S.rep||[];
- if(mk){var at=-1;S.rep.forEach(function(r,j){if(r.f===mk.f&&r.i===mk.i)at=j});if(ok&&at>=0)S.rep.splice(at,1);if(!ok&&at<0){S.rep.push({f:mk.f,i:mk.i});if(S.rep.length>30)S.rep.shift()}}
- if(ok){runCoins+=rew;pop(P.x+P.w/2,P.y-20,'+'+rew,'#d99a12',1);dq('qok');if(mk&&mk.c){var fn=frag(mk.c);if(fn)fr='<br>📗 +1 фрагмент картки «'+cardName(mk.c)+'» ('+fn+'/3)'+(fn===3?' — картку відкрито в Атласі!':'')}}
+ if(!ok)gainXp(2);if(mk){var at=-1;S.rep.forEach(function(r,j){if(r.f===mk.f&&r.i===mk.i)at=j});if(ok&&at>=0)S.rep.splice(at,1);if(!ok&&at<0){S.rep.push({f:mk.f,i:mk.i});if(S.rep.length>30)S.rep.shift()}}
+ if(ok){runCoins+=rew;pop(P.x+P.w/2,P.y-20,'+'+rew,'#d99a12',1);gainXp(Math.round(12*(1+.25*sk('nerd'))),P.x+P.w/2,P.y-44);dq('qok');if(mk&&mk.c){var fn=frag(mk.c);if(fn)fr='<br>📗 +1 фрагмент картки «'+cardName(mk.c)+'» ('+fn+'/3)'+(fn===3?' — картку відкрито в Атласі!':'')}}
  save();
  $('qzF').innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?'Правильно! +'+rew+' монеток'+(extra||''):'Пастка Пані КРОК!')+'</b>'+(ok?'':'<br>Правильно: <b>'+esc(right)+'</b>')+'<br>'+esc(x)+fr+(ok?'':'<br><span style="opacity:.8">🔁 Це питання повернеться в одній зі скриньок.</span>')+'</div><button class="b" id="qzGo" style="margin-top:8px">▶ Далі</button>';
  $('qzGo').onclick=function(){$('qz').classList.add('hidden');state='play';setPad(true)};setTimeout(function(){$('qzGo').scrollIntoView({behavior:'smooth',block:'end'})},50)}
 // ---------- покращення й вигляд (Крамниця Капі)
-var UPS=[{id:'hp',ic:'❤️',name:'Велике серце',d:'+1 серце на рівні. Капі зміцнює Крокуся вітамінами.',cost:[80,160]},
- {id:'dose',ic:'💉',name:'Запасні дози',d:'+1 доза кожних ліків на рівень.',cost:[60,140]},
- {id:'mag',ic:'🧲',name:'Магніт монеток',d:'Монетки поруч самі летять до Крокуся.',cost:[70]},
- {id:'sh',ic:'🛡',name:'Щит на старті',d:'Кожен рівень починаєш зі щитом Капі Блок: він блокує 1 удар.',cost:[90]}];
-var SKINS=[{id:'cap',name:'Шапочка лікаря',cost:40},{id:'glass',name:'Окуляри відмінника',cost:60},{id:'steth',name:'Стетоскоп',cost:90},{id:'crown',name:'Корона переможця',cost:0,how:'за перемогу над Пані КРОК'}];
+
+// ---------- досвід, рівні гравця, ранги, навички (11.12)
+var RANKS=[[1,'Першокурсник'],[3,'Староста'],[5,'Лаборант'],[8,'Інтерн'],[12,'Ординатор'],[16,'Лікар'],[20,'Завідувач'],[25,'Професор'],[30,'Академік']],LVMAX=30;
+function xpNeed(l){return 60+l*40}
+function plv(){var l=1,r=S.xp||0;while(l<LVMAX&&r>=xpNeed(l)){r-=xpNeed(l);l++}return {l:l,cur:r,need:l<LVMAX?xpNeed(l):0}}
+function rankOf(l){var n=RANKS[0][1];RANKS.forEach(function(r){if(l>=r[0])n=r[1]});return n}
+var SKL=[{id:'spd',ic:'👟',name:'Швидкі лапи',d:'+6% швидкості бігу за кожен рівень навички.',req:[1,4,9]},
+ {id:'jmp',ic:'🦘',name:'Пружні лапи',d:'+4% висоти стрибка за кожен рівень навички.',req:[2,6,11]},
+ {id:'atk',ic:'📘',name:'Важкий конспект',d:'Конспект б\'є на 15% частіше й трохи далі.',req:[2,7,13]},
+ {id:'gold',ic:'🪙',name:'Скарбничка',d:'+10% монеток з ворогів, скриньок і рецептів.',req:[3,8,14]},
+ {id:'nerd',ic:'🎓',name:'Відмінник',d:'+25% досвіду за кожну правильну відповідь.',req:[1,5,10]},
+ {id:'imm',ic:'🛡',name:'Імунітет',d:'М-ефекти ФОС, параліч і анафілаксія тривають на 15% коротше.',req:[4,9,15]},
+ {id:'pharm',ic:'💉',name:'Фармацевт',d:'+1 доза кожних ліків на рівень.',req:[6,12]},
+ {id:'rev',ic:'💚',name:'Друге дихання',d:'Раз за рівень: коли серця скінчились, встаєш на місці з 1 серцем.',req:[10]}];
+function sk(id){return (S.sk2&&S.sk2[id])|0}
+function spFree(){var u=0;Object.keys(S.sk2||{}).forEach(function(k){u+=S.sk2[k]|0});return (plv().l-1)-u}
+function imF(){return 1-.15*sk('imm')}
+var runXp=0,elxOn=0,revUsed=0,goldAcc=0;
+function gainXp(n,x,y){if(!n)return;if(elxOn)n=Math.round(n*1.5);var a=plv().l;S.xp=(S.xp||0)+n;runXp+=n;var b=plv().l;if(x!=null&&state==='play')pop(x,y,'+'+n+' XP','#7048e8');if(b>a)lvUp(a,b)}
+function lvUp(a,b){var bon=0,nr='';for(var l=a+1;l<=b;l++){bon+=25*l;RANKS.forEach(function(r){if(r[0]===l)nr=r[1]})}S.coins+=bon;save();sfx('win');buzz('medium');
+ var el=$('lvup');el.innerHTML='<b>Новий рівень '+b+'!</b>'+(nr?'<span class="rk">Ранг: '+nr+'</span>':'<span class="rk">'+rankOf(b)+'</span>')+'<span>+'+(b-a)+' '+(b-a===1?'очко':'очки')+' навичок · +'+bon+' <i class="coin"></i></span>';
+ el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(lvUp.t);lvUp.t=setTimeout(function(){el.classList.remove('show')},3200);
+ if(state==='play'){cfx={t:'РІВЕНЬ '+b+'!',l:1.4};burst(P.x+P.w/2,P.y,30,'#9b7bff',200,60)}}
+function xpBarHtml(){var p=plv();return '<div class="xpl"><b class="lvn">'+p.l+'</b><div class="xpc"><div class="xpt">'+rankOf(p.l)+(p.need?' · '+p.cur+' / '+p.need+' XP':' · максимум')+'</div><div class="xpb"><i style="width:'+(p.need?Math.round(p.cur/p.need*100):100)+'%"></i></div></div></div>'}
+function skills(){S.sk2=S.sk2||{};var p=plv(),fr=spFree(),h='';
+ h+='<div class="card skhead">'+xpBarHtml()+'<div class="hint" style="text-align:left">Досвід дають правильні відповіді (найбільше!), рецепти, вороги, нові зірки й перемоги. Кожен рівень — <b>1 очко навичок</b> і монетки.</div>'+
+  '<div class="sppill'+(fr>0?' on':'')+'">Очок навичок: <b>'+fr+'</b></div>'+
+  '<div class="rkl">'+RANKS.map(function(r){return '<span class="'+(p.l>=r[0]?'on':'')+'">'+r[0]+' · '+r[1]+'</span>'}).join('')+'</div></div>';
+ SKL.forEach(function(k){var l=sk(k.id),mx=k.req.length,nq=k.req[l];
+  h+='<div class="card"><div class="rec"><span style="font-size:40px;width:58px;text-align:center">'+k.ic+'</span><div><div class="t">'+k.name+'</div><div class="lvd">'+k.req.map(function(_,i){return '<i class="'+(i<l?'on':'')+'"></i>'}).join('')+'</div></div></div><div class="hint" style="text-align:left">'+k.d+'</div>'+
+   (l>=mx?'<button class="b sec" disabled>✓ Вивчено повністю</button>':p.l<nq?'<button class="b" disabled>🔒 З рівня '+nq+'</button>':fr>0?'<button class="b vio" data-s="'+k.id+'">Вивчити · 1 очко</button>':'<button class="b" disabled>Потрібне очко навичок</button>')+'</div>'});
+ pgOpen('⭐ Навички Крокуся',fr>0?'У тебе '+fr+' '+(fr===1?'очко':'очок')+' навичок. Обирай з розумом — їх не повернути!':'Набирай досвід: кожен рівень гравця дає нове очко навичок.','doc',h);
+ $('pgC').querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-s');if(spFree()<=0)return;S.sk2[id]=sk(id)+1;save();sfx('item');buzz('medium');skills()}})}
+var UPS=[{id:'hp',ic:'❤️',name:'Велике серце',d:'+1 серце на кожному рівні гри. Капі зміцнює Крокуся вітамінами.',cost:[400,900,1800],req:[3,8,15]},
+ {id:'dose',ic:'💉',name:'Запасні дози',d:'+1 доза кожних ліків на рівень.',cost:[350,800,1600],req:[2,7,14]},
+ {id:'mag',ic:'🧲',name:'Магніт монеток',d:'Монетки поруч самі летять до Крокуся.',cost:[600],req:[4]},
+ {id:'sh',ic:'🛡',name:'Щит на старті',d:'Кожен рівень починаєш зі щитом Капі Блок: він блокує 1 удар.',cost:[900],req:[6]}];
+var SKINS=[{id:'cap',name:'Шапочка лікаря',cost:300,req:1},{id:'glass',name:'Окуляри відмінника',cost:500,req:3},{id:'steth',name:'Стетоскоп',cost:900,req:5},{id:'mask',name:'Маска хірурга',cost:1200,req:10},{id:'crown',name:'Корона переможця',cost:0,how:'за перемогу над Пані КРОК'}];
+var ELX={cost:250,runs:3};
 function upL(id){return (S.up&&S.up[id])|0}
 function maxHp(){return 3+upL('hp')}
 function skinGive(id){S.sk=S.sk||{own:{},on:''};if(!S.sk.own[id]){S.sk.own[id]=1;save()}}
@@ -1246,23 +1364,26 @@ function drawSkin(cx,by,rot,flip,sx,sy){var on=S.sk&&S.sk.on;if(!on)return;ctx.s
 var pgFrom='menu';
 function pgOpen(t,say,img,html,grid){state='pg';setPad(false);$('pgT').textContent=t;$('pgSay').textContent=say;$('pgImg').src=SPR[img].src;$('pgCoins').textContent=S.coins;$('pgC').className='lcards'+(grid?' agrid':'');$('pgC').innerHTML=html;$('pgC').scrollLeft=0;$('pgC').scrollTop=0;show('pg')}
 $('pgBack').onclick=function(){menu()};
-function shop(){S.up=S.up||{};S.sk=S.sk||{own:{},on:''};var h='';
+function shop(){S.up=S.up||{};S.sk=S.sk||{own:{},on:''};var h='',L=plv().l;
+ function buy(c,attr,id,req){return L<req?'<button class="b" disabled>🔒 З рівня гравця '+req+'</button>':S.coins>=c?'<button class="b plum" '+attr+'="'+id+'">Купити · '+c+' <i class="coin" style="vertical-align:-4px"></i></button>':'<button class="b" disabled>Потрібно '+c+' (є '+S.coins+')</button>'}
+ h+='<div class="card"><div class="rec"><span style="font-size:40px;width:58px;text-align:center">⚗️</span><div><div class="t">Еліксир досвіду</div><div class="d">'+(S.elx?'Діє ще '+S.elx+' '+(S.elx===1?'забіг':'забіги'):'Можна купувати багато разів')+'</div></div></div><div class="hint" style="text-align:left">+50% досвіду на '+ELX.runs+' забіги. Швидше до нових рангів і навичок.</div>'+buy(ELX.cost,'data-e','elx',1)+'</div>';
  UPS.forEach(function(u){var l=upL(u.id),mx=u.cost.length,c=u.cost[l];
   h+='<div class="card"><div class="rec"><span style="font-size:42px;width:58px;text-align:center">'+u.ic+'</span><div><div class="t">'+u.name+'</div><div class="lvd">'+u.cost.map(function(_,i){return '<i class="'+(i<l?'on':'')+'"></i>'}).join('')+'</div></div></div><div class="hint" style="text-align:left">'+u.d+'</div>'+
-   (l>=mx?'<button class="b sec" disabled>✓ Максимум</button>':S.coins>=c?'<button class="b plum" data-u="'+u.id+'">Купити · '+c+' <i class="coin" style="vertical-align:-4px"></i></button>':'<button class="b" disabled>Потрібно '+c+' (є '+S.coins+')</button>')+'</div>'});
+   (l>=mx?'<button class="b sec" disabled>✓ Максимум</button>':buy(c,'data-u',u.id,u.req[l]))+'</div>'});
  SKINS.forEach(function(k){var own=S.sk.own[k.id],on=S.sk.on===k.id;
   h+='<div class="card"><div class="rec"><canvas class="skp" data-s="'+k.id+'" width="116" height="104" style="width:58px;height:52px"></canvas><div><div class="t">'+k.name+'</div><div class="d">Вигляд Крокуся</div></div></div>'+
-   (own?'<button class="b '+(on?'sec':'plum')+'" data-k="'+k.id+'">'+(on?'Зняти':'Вдягнути')+'</button>':k.how?'<div class="hint">🔒 Лише '+k.how+'</div>':S.coins>=k.cost?'<button class="b plum" data-b="'+k.id+'">Купити · '+k.cost+' <i class="coin" style="vertical-align:-4px"></i></button>':'<button class="b" disabled>Потрібно '+k.cost+' (є '+S.coins+')</button>')+'</div>'});
- pgOpen('🛒 Крамниця Капі','Монетки — на покращення й вигляд. Ліки — у Лабораторії: вони потрібні для застав.','doc',h);
- $('pgC').querySelectorAll('canvas.skp').forEach(function(cv){var c2=cv.getContext('2d'),id=cv.getAttribute('data-s'),im=IMG.kro;if(!im)return;var old=ctx,os=S.sk.on;ctx=c2;c2.scale(2,2);S.sk.on=id;try{spr('kro',29,52,50,0,0,1,1);drawSkin(29,52+0,0,0,50/54,50/54)}catch(e){}S.sk.on=os;ctx=old});
- $('pgC').querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){var u=UPS.filter(function(x){return x.id===b.getAttribute('data-u')})[0],l=upL(u.id),c=u.cost[l];if(S.coins<c)return;S.coins-=c;S.up[u.id]=l+1;save();sfx('win');buzz('medium');shop()}});
- $('pgC').querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){var k=SKINS.filter(function(x){return x.id===b.getAttribute('data-b')})[0];if(S.coins<k.cost)return;S.coins-=k.cost;S.sk.own[k.id]=1;S.sk.on=k.id;save();sfx('win');shop()}});
+   (own?'<button class="b '+(on?'sec':'plum')+'" data-k="'+k.id+'">'+(on?'Зняти':'Вдягнути')+'</button>':k.how?'<div class="hint">🔒 Лише '+k.how+'</div>':buy(k.cost,'data-b',k.id,k.req))+'</div>'});
+ pgOpen('🛒 Крамниця Капі','Тут усе дороге — копи монетки на рівнях і у «Виклику дня». Покращення відкриваються з вищим рівнем гравця.','doc',h);
+ $('pgC').querySelectorAll('canvas.skp').forEach(function(cv){var c2=cv.getContext('2d'),id=cv.getAttribute('data-s');c2.scale(2,2);c2.translate(30,50);c2.scale(1.02,1.02);drawKro(c2,{pose:'idle',t:.6,skin:id})});
+ $('pgC').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){if(S.coins<ELX.cost)return;S.coins-=ELX.cost;S.elx=(S.elx||0)+ELX.runs;save();sfx('win');buzz('medium');shop()}});
+ $('pgC').querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){var u=UPS.filter(function(x){return x.id===b.getAttribute('data-u')})[0],l=upL(u.id),c=u.cost[l];if(S.coins<c||plv().l<u.req[l])return;S.coins-=c;S.up[u.id]=l+1;save();sfx('win');buzz('medium');shop()}});
+ $('pgC').querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){var k=SKINS.filter(function(x){return x.id===b.getAttribute('data-b')})[0];if(S.coins<k.cost||plv().l<k.req)return;S.coins-=k.cost;S.sk.own[k.id]=1;S.sk.on=k.id;save();sfx('win');shop()}});
  $('pgC').querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-k');S.sk.on=S.sk.on===id?'':id;save();sfx('box');shop()}})}
 // ---------- завдання дня
 var DQ=[{id:'box',t:'Відкрий 3 скриньки Пані КРОК',n:3},{id:'qok',t:'Дай 4 правильні відповіді в скриньках',n:4},{id:'gate',t:'Відкрий 2 застави ліками',n:2},
  {id:'kill',t:'Збий 20 ворогів',n:20},{id:'combo',t:'Зроби комбо ×5 (5 ворогів поспіль)',n:1},{id:'coin',t:'Збери 60 монеток на рівнях',n:60},{id:'rec',t:'Знайди 3 рецепти Капі',n:3},
  {id:'nohit',t:'Пройди рівень без жодного ушкодження',n:1},{id:'dly',t:'Зіграй «Виклик дня»',n:1},{id:'lab',t:'Дай 3 правильні відповіді в Лабораторії',n:3},{id:'mb',t:'Переможи міні-боса з короною',n:1}];
-var DQR=15,DQB=30;
+var DQR=25,DQB=60;
 function dqDay(){var d=today();if(S.dq&&S.dq.day===d)return S.dq;var seed=0;for(var i=0;i<d.length;i++)seed=(seed*31+d.charCodeAt(i))>>>0;
  var pool=DQ.filter(function(q){return (q.id!=='lab'||Object.keys(S.w||{}).length<3)&&(q.id!=='mb'||Object.keys(S.w||{}).length)}),pick=[];while(pick.length<3&&pool.length){seed=(seed*1103515245+12345)>>>0;pick.push(pool.splice(seed%pool.length,1)[0].id)}
  S.dq={day:d,t:pick.map(function(id){return {id:id,v:0,got:0}}),bonus:0};return S.dq}
@@ -1278,8 +1399,8 @@ function tasks(){var Q=dqDay(),h='',all=Q.t.every(function(t){return t.got});S.d
  h+='<div class="card"><div class="t" style="font-size:17px;font-weight:900">🔥 Серія: '+st+' '+(st===1?'день':st>=2&&st<=4?'дні':'днів')+'</div><div class="hint" style="text-align:left">Виконай усі 3 завдання — бонус <b>+'+DQB+'</b>, і серія росте. Пропустиш день — серія почнеться заново.</div>'+
   (Q.bonus?'<button class="b sec" disabled>✓ Бонус дня отримано</button>':all?'<button class="b gold" id="dqB">Забрати бонус +'+DQB+'</button>':'<button class="b sec" disabled>'+Q.t.filter(function(t){return t.got}).length+' / 3 виконано</button>')+'</div>';
  pgOpen('📋 Завдання дня','Нові завдання щодня. Виконуй у будь-яких рівнях — і забирай монетки тут.','doc',h);
- $('pgC').querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var t=Q.t.filter(function(x){return x.id===b.getAttribute('data-q')})[0];if(t.got)return;t.got=1;S.coins+=DQR;save();sfx('coin');buzz('light');tasks()}});
- if($('dqB'))$('dqB').onclick=function(){if(Q.bonus)return;Q.bonus=1;S.coins+=DQB;S.ds.n=(S.ds.last===yday()?S.ds.n:0)+1;S.ds.last=today();save();sfx('win');buzz('medium');tasks()}}
+ $('pgC').querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var t=Q.t.filter(function(x){return x.id===b.getAttribute('data-q')})[0];if(t.got)return;t.got=1;S.coins+=DQR;gainXp(20);save();sfx('coin');buzz('light');tasks()}});
+ if($('dqB'))$('dqB').onclick=function(){if(Q.bonus)return;Q.bonus=1;S.coins+=DQB;gainXp(40);S.ds.n=(S.ds.last===yday()?S.ds.n:0)+1;S.ds.last=today();save();sfx('win');buzz('medium');tasks()}}
 // ---------- Атлас ліків: картки за фрагментами (3 правильні відповіді — картка)
 var NAME2ID={'Атропін':'atr','Прозерин':'proz','Адреналін':'epi','Пілокарпін':'pilo','Дипіроксим':'dipi','Тубокурарин':'tubo','Дитилін':'dity','Гігроній':'hygr','Сальбутамол':'salb','Мезатон':'meza','Анаприлін':'anap','Добутамін':'dobu','Празозин':'praz'};
 var CARDS=[
@@ -1322,13 +1443,13 @@ function mbStep(dt){var b=mb;if(!b)return;if(b.dead){b.dt+=dt;return}var d=Math.
    else ens.push({t:'his',x:sx-14,y:gy-30,w:28,h:26,vx:0,vy:-330,dir:P.x<sx?-1:1,sp:52,hop:1,ttl:9});burst(sx,gy-b.h/2,10,b.c.col,120,40);sfx('pop')}}}
  if(star(b.k)&&dose[b.k]<=0&&b.spare<=0&&d<T*9){b.spare=10;dose[b.k]=1;updBtn();toast('Дози скінчились — Капі кинув запасну. Стріляй — і бий!','doc')}
  if(b.inv<=0&&hit(P,b)){var stomp=P.vy>50&&P.pb<=b.y+12;if(stomp&&b.v>0){mbHit('s');return}
-  if(stomp){P.vy=-480;}var can=P.inv<=0&&!P.sh;hurt(b.x+b.w/2);if(can&&P.hp>0){if(b.c.fx==='deb')P.deb=4.5;else if(b.c.fx==='par')paralyse(2.5);else anaph('his')}}}
+  if(stomp){P.vy=-480;}var can=P.inv<=0&&!P.sh;hurt(b.x+b.w/2);if(can&&P.hp>0){if(b.c.fx==='deb')P.deb=4.5*imF();else if(b.c.fx==='par')paralyse(2.5);else anaph('his')}}}
 function mbShot(k){var b=mb;if(k!==b.k){pop(b.x+b.w/2,b.y-14,'не та мішень','#d7263d');sfx('nope');toast('На '+b.c.name+' діють лише '+WEAP[b.k].lbl.toLowerCase()+'. Перемкни ліки (⇄)!','owl',1);return}
  b.v=3.2;b.sp=Math.max(b.sp,2);burst(b.x+b.w/2,b.y+b.h/2,16,'#7cc8f0',150,30);sfx('melt');pop(b.x+b.w/2,b.y-18,'вразливий!','#2a7fb8',1);if(!b.vt){b.vt=1;toast(b.c.vul,'doc')}}
 function mbHit(how){var b=mb;if(b.inv>0)return;if(b.v<=0){if(how==='k'){pop(b.x+b.w/2,b.y-14,'не бере!','#d7263d');sfx('nope');if(!b.kt){b.kt=1;toast(b.c.kn,'owl',1)}}return}
  b.hp--;b.v=0;b.inv=.7;b.sp=1.6;shake=Math.max(shake,12);hstop=.09;sfx('stomp');buzz('medium');burst(b.x+b.w/2,b.y+b.h/2,22,b.c.col,190,60);pop(b.x+b.w/2,b.y-24,b.hp>0?'−1 ❤ · ще '+b.hp:'ПЕРЕМОГА!','#e5484d',1);
  if(how==='s'){P.vy=-(K.j?660:480);P.sx=1.2;P.sy=.8}else{P.vx=-P.face*180}
- if(b.hp<=0){b.dead=1;b.dt=0;kills++;ens.forEach(function(e){if(e.ttl!=null&&!e.dead){e.dead=1;e.dt=0}});addCoins(20,b.x+b.w/2,b.y-40);cfx={t:'ПЕРЕМОГА!',l:1.4};sfx('win');dq('mb');
+ if(b.hp<=0){b.dead=1;b.dt=0;kills++;ens.forEach(function(e){if(e.ttl!=null&&!e.dead){e.dead=1;e.dt=0}});addCoins(20,b.x+b.w/2,b.y-40);gainXp(40,b.x+b.w/2,b.y-70);cfx={t:'ПЕРЕМОГА!',l:1.4};sfx('win');dq('mb');
   var fn=frag(b.k);toast(b.c.name+' переможений! +20 монеток'+(fn?' · 📗 фрагмент картки «'+cardName(b.k)+'» ('+fn+'/3)':'')+'. Лабораторія відкрита!','doc')}}
 function drawMb(){var b=mb;if(!b||(b.dead&&b.dt>1.2))return;if(b.x<cam.x-120||b.x>cam.x+VW+120)return;var cx=b.x+b.w/2,by=b.y+b.h,a=b.dead?Math.max(0,1-b.dt):1,pl=1+Math.sin(time*4)*.04;
  if(CUR===2&&!b.dead){ctx.strokeStyle='rgba(138,91,184,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cam.y-10);ctx.lineTo(cx,b.y+6);ctx.stroke()}
@@ -1338,13 +1459,13 @@ function drawMb(){var b=mb;if(!b||(b.dead&&b.dt>1.2))return;if(b.x<cam.x-120||b.
  if(!b.dead){var ky=b.y-6;ctx.fillStyle='#f6c343';ctx.strokeStyle='#c98a0e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-15,ky);ctx.lineTo(cx-17,ky-14);ctx.lineTo(cx-8,ky-7);ctx.lineTo(cx,ky-18);ctx.lineTo(cx+8,ky-7);ctx.lineTo(cx+17,ky-14);ctx.lineTo(cx+15,ky);ctx.closePath();ctx.fill();ctx.stroke()}}
 function win(){if(state!=='play')return;if(LD.daily){dailyWin();return}state='win';clearKeys();$('intro').classList.remove('show');var nr=nrec(runRec);if(nr===3)runCoins+=15;
  var got=LD.boss?1|(!bossWrong?2:0)|(!hurtN?4:0):1|(nr===3?2:0)|(coinPct()>=.8?4:0);
- if(!hurtN)dq('nohit');if(LD.boss)skinGive('crown');var L=S.lv[CUR]=S.lv[CUR]||{},first=!L.done,old=L.st||0;L.done=1;L.rec=(L.rec||0)|runRec;L.st=old|got;if(!L.best||tRun<L.best)L.best=Math.round(tRun);S.coins+=runCoins;save();
+ if(!hurtN)dq('nohit');if(LD.boss)skinGive('crown');var L=S.lv[CUR]=S.lv[CUR]||{},first=!L.done,old=L.st||0;L.done=1;L.rec=(L.rec||0)|runRec;L.st=old|got;if(!L.best||tRun<L.best)L.best=Math.round(tRun);S.coins+=runCoins;var nst=nrec(got&~old);gainXp((LD.boss?150:40)+(first?60:0)+25*nst);save();
  sfx('win');buzz('medium');hideToast();
  var lbl=LD.boss?['перемога','без помилок','без ушкоджень']:['фініш','3 рецепти','монетки'];
  $('wStars').innerHTML=[0,1,2].map(function(i){return '<div class="ws'+(i===1?' mid':'')+((got>>i&1)?' on':'')+'" style="animation-delay:'+(i*.25)+'s"><b style="animation-delay:'+(.2+i*.3)+'s">★</b>'+lbl[i]+(i===2&&!LD.boss?' · '+Math.round(coinPct()*100)+'%':'')+'</div>'}).join('');
  setTimeout(function(){[0,1,2].forEach(function(i){if(got>>i&1)setTimeout(function(){sfx('coin')},(200+i*300))})},10);
  $('wH').textContent=LD.boss?'Пані КРОК переможена! 🏆':nr===3&&coinPct()>=.8?'Ідеально! 🎉':'Рівень '+CUR+' пройдено!';
- $('wC').textContent=runCoins+banked;$('wT').textContent=fmt(tRun);$('wK').textContent=kills;$('wX').textContent=comboMax;$('wR').textContent=LD.boss?bossWrong:nr+'/3';$('wR').nextSibling.nodeValue=LD.boss?'помилки':'рецепти';$('wAll').textContent=S.coins;
+ $('wC').textContent=runCoins+banked;$('wT').textContent=fmt(tRun);$('wK').textContent=kills;$('wX').textContent=comboMax;$('wR').textContent=LD.boss?bossWrong:nr+'/3';$('wR').nextSibling.nodeValue=LD.boss?'помилки':'рецепти';$('wAll').textContent=S.coins;$('wXp').innerHTML='<div class="xpg">+'+runXp+' XP'+(elxOn?' <small>⚗️ ×1,5</small>':'')+'</div>'+xpBarHtml();
  var nx=MAP[CUR],nb=$('wNext');if(nx&&!nx.soon){nb.style.display='';nb.textContent='▶ Рівень '+nx.n+': '+nx.name;nb.onclick=function(){play(nx.n)}}else{nb.style.display='';nb.textContent='🗺 До карти світу';nb.onclick=function(){map()}}
  var tip;
  if(CUR===1)tip=!star('atr')?(S.coins>=20?'Монеток досить! У Лабораторії Капі синтезуй атропін — і розчиняй ФОС-краплі.':'На атропін потрібно 20 монеток. Пройди рівень ще раз — і повертайся.'):(first?'Відкрито рівень 2 — Нервово-м\'язовий міст. А в Лабораторії з\'явився прозерин!':'Атропін у тебе є. Зазирни в Лабораторію: чи не час прокачати його?');
@@ -1371,7 +1492,8 @@ function storyImg(){var c=document.createElement('canvas');c.width=1080;c.height
   else{var a=document.createElement('a');a.href=url;a.download='pani-krok.png';document.body.appendChild(a);a.click();a.remove();$('shHint').textContent='Картинку збережено. Якщо ні — утримуй її пальцем.'}})}}
 function rr2(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 $('shX').onclick=function(){$('shm').classList.add('hidden')};
-function menu(){state='menu';clearKeys();setPad(false);$('mCoins').textContent=S.coins;var dr=dqReady(),dQ=dqDay(),dn=dQ.t.filter(function(t){return t.got}).length;$('mTaskN').textContent=dn+'/3';$('mTask').classList.toggle('hot',!!dr);$('mStars').textContent=totStars()+'/'+LEVELS.length*3;sndLbl();show('menu')}
+function menu(){state='menu';clearKeys();setPad(false);$('mCoins').textContent=S.coins;var dr=dqReady(),dQ=dqDay(),dn=dQ.t.filter(function(t){return t.got}).length;$('mTaskN').textContent=dn+'/3';$('mTask').classList.toggle('hot',!!dr);$('mStars').textContent=totStars()+'/'+LEVELS.length*3;var pl=plv(),fr=spFree();$('mLvN').textContent=pl.l;$('mLvR').textContent=rankOf(pl.l);$('mXp').style.width=(pl.need?Math.round(pl.cur/pl.need*100):100)+'%';$('mSklN').textContent=fr;$('mSklN').style.display=fr>0?'':'none';$('mSkl').classList.toggle('hot',fr>0);sndLbl();show('menu')}
+$('mLv').onclick=function(){skills()};$('mSkl').onclick=function(){skills()};
 function sndLbl(){$('mSnd').innerHTML=S.snd?'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';$('pSnd').textContent=S.snd?'🔊 Звук':'🔇 Звук'}
 function toggleSnd(){S.snd=S.snd?0:1;save();sndLbl()}
 // логотип: кожна літера — своїм кольором і підстрибує по черзі
@@ -1479,7 +1601,7 @@ function next(crack){var y=S.syn,r=rcp(y.id),Q=QS[y.id];$('sTitle').textContent=
 function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function answer(i){var y=S.syn,q=cur.q,ok=cur.ord[i]===q.k,bs=$('sCard').querySelectorAll('.opt');
  bs.forEach(function(b,j){b.onclick=null;if(cur.ord[j]===q.k)b.classList.add('ok');else if(j===i)b.classList.add('bad');else b.classList.add('dim')});
- if(ok){y.fill++;sfx('ok');buzz('light');dq('lab');frag(y.id)}else{y.fill=Math.max(0,y.fill-1);sfx('bad');buzz('err')}save();
+ if(ok){y.fill++;sfx('ok');buzz('light');dq('lab');frag(y.id);gainXp(Math.round(8*(1+.25*sk('nerd'))))}else{gainXp(1);y.fill=Math.max(0,y.fill-1);sfx('bad');buzz('err')}save();
  var f=document.createElement('div');f.className='who';
  f.innerHTML='<img src="'+SPR[ok?'owl_h':'owl_a'].src+'" class="pop"><div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?'Так! Колба наповнюється.':'Пастка спрацювала — колба тріснула (−1).')+'</b>'+(ok?'':'<br>Правильно: <b>'+esc(q.o[q.k])+'</b>')+'<br>'+esc(q.x)+'</div>';
  $('sCard').appendChild(f);var b=document.createElement('button');b.className='b';b.textContent=y.fill>=y.need?'Завершити синтез ✨':'Далі →';b.onclick=function(){next(!ok)};$('sCard').appendChild(b);
@@ -1501,7 +1623,7 @@ resize();resetLevel();cityBg();menu();requestAnimationFrame(frame);
 if(TG||/easyfarmmed\.github\.io$/.test(location.hostname)){$('mTr').style.display='';$('mTr').onclick=function(){location.href='/?src=game'}}
 syncInit();
 try{if(/[?&]d=1/.test(location.search)||(TG&&TG.initDataUnsafe&&/^daily/.test(TG.initDataUnsafe.start_param||'')))dly()}catch(e){}
-window.__G={dly:function(){dly()},LD:function(){return LD},W:function(){return W},boss:function(){return boss},hitBoss:function(d){return hitBoss(d)},S:S,P:function(){return P},st:function(){return state},ens:function(){return ens},coins:function(){return runCoins},play:play,lab:lab,K:K,
+window.__G={gainXp:function(n){gainXp(n)},plv:function(){return plv()},skills:function(){skills()},win:function(){win()},sk:function(i){return sk(i)},dly:function(){dly()},LD:function(){return LD},W:function(){return W},boss:function(){return boss},hitBoss:function(d){return hitBoss(d)},S:S,P:function(){return P},st:function(){return state},ens:function(){return ens},coins:function(){return runCoins},play:play,lab:lab,K:K,
  tp:function(tx,ty){P.x=tx*T+5;P.y=ty*T-8;P.vx=P.vy=0;cam.x=Math.max(0,Math.min(W*T-VW,P.x-VW*.4))},snap:function(){cam.x=Math.max(0,Math.min(W*T-VW,P.x-VW*.4))},press:function(k){if(k==='a')ap=true;else if(k==='s')sp=true;else if(k==='w')wp_=true;else if(k==='j'){jp=true;K.j=1}},
  grid:function(){return grid},items:function(){return items},plats:function(){return plats},give:function(t){take({t:t,x:P.x,y:P.y,n:0})},setRec:function(m){runRec=m},
  answerRight:function(){var i=cur.ord.indexOf(cur.q.k);answer(i)},answerWrong:function(){var i=cur.ord.findIndex(function(o){return o!==cur.q.k});answer(i)},cur:function(){return cur},gates:function(){return gates},quiz:function(n){openQuiz(n)},dose:function(){return dose},banked:function(){return banked},menuR:function(){menu()},saveS:function(){save()},mb:function(){return mb},dq:function(e,n){dq(e,n)}};
