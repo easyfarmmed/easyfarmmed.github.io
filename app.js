@@ -14,7 +14,7 @@ var CFG=window.EFM_CFG||{},ON=!!(CFG.url&&CFG.key),B32='ABCDEFGHJKLMNPQRSTUVWXYZ
 var TGW=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData)?Telegram.WebApp:null;
 function rnd(n,abc){var a=new Uint8Array(n),s='';crypto.getRandomValues(a);for(var i=0;i<n;i++)s+=abc[a[i]%abc.length];return s}
 function fmt(c){return c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8)}
-if(!S.uid){S.uid=rnd(16,'0123456789abcdef');save()}
+if(!S.uid){var gu=null;try{gu=localStorage.getItem('efm-uid')}catch(e){}S.uid=/^g[0-9a-f]{15}$/.test(gu||'')?gu:rnd(16,'0123456789abcdef');save()}   // 14.12: спершу грав(ла) у гру — той самий код людини
 if(TGW){var sp=(TGW.initDataUnsafe||{}).start_param;S.lastSrc=sp&&/^duel/.test(sp)?'duel':sp&&/^[\w-]{1,30}$/.test(sp)?sp:(m&&m[1])||'tgapp';S.src=S.src||S.lastSrc}  // t.me/EasyFarmMedBot?startapp=channel → src=channel
 function hdr(){var h={'apikey':CFG.key,'Content-Type':'application/json'};if(/^eyJ/.test(CFG.key))h.Authorization='Bearer '+CFG.key;return h}
 function api(path,body,keep){return fetch(CFG.url.replace(/\/$/,'')+path,{method:'POST',headers:hdr(),body:JSON.stringify(body),keepalive:!!keep})}
@@ -637,6 +637,8 @@ function near(id,pool,n){var a=wset(BY[id]);return shuffle(pool).map(function(x)
   var D=duelParse(sp);if(D){logEv('deep',{duel:D.t.slug});duelIntro(D);return}   // 29.11: виклик одногрупника
   var mt=sp.match(/^t-([\w-]{3,40})$/);   // 03.12: startapp=t-<slug теми> → одразу сторінка теми (напр. t-kb-kholino — тести КРОК: холінергічні)
   if(mt){var tt=TOPICS.filter(function(t){return t.slug==mt[1]})[0];if(tt){logEv('deep',{t:tt.slug});location.hash='#/t/'+tt.slug;return}}
+  var ms=sp.match(/^s-([a-z]{2,4})$/);   // 14.12: startapp=s-<предмет> → сторінка предмета бази КРОК (напр. s-mb — мікробіологія)
+  if(ms&&TOPICS.some(function(t){return t.krok&&(t.subj||'farm')==ms[1]})){logEv('deep',{s:ms[1]});location.hash='#/krok/'+ms[1];return}
   var m=sp.match(/^q-([\w-]{3,60})$/);
   if(m&&BY[m[1]]){var id=m[1],tp=TOPICS.filter(function(t){return t.slug==BY[id].slug})[0],rest=near(id,ids(tp).filter(function(x){return x!=id}),5);
     logEv('deep',{q:id});start.opt={fixed:1,subj:tp.krok?(tp.subj||'farm'):null};start(rest.concat([id]),(tp.krok?'Схожі тести КРОК':'Схожі тести')+' · '+tp.title,tp.krok?'krokmix':tp.slug,!!tp.krok,false);return}   // 06.12: тест дня вже розв'язали в каналі — спершу схожі, він — останнім
