@@ -130,7 +130,7 @@ function chGo(n){var I=dIds(n),r=dRes(n),Q=I.filter(function(id){return !(id in 
   logEv('ch_start',{n:n,k:n-CH.n0+1,today:n==dN()?1:0});start.opt={daily:n,fixed:1};start(Q,'❄️ Челендж · день '+(n-CH.n0+1)+' з '+CH.d,'daily',true,false)}
 function chCard(){if(!chOn())return '';var k=chK(),c=chDone(),M=chMiss(),h='<div class="chcard"><div class="dc-h"><span class="dc-i">❄️</span><span class="tm"><b>Зимовий челендж</b><i>';
   if(k<1)return h+'Старт '+CH.m+' · '+CH.d+' днів по 5 тестів КРОК 1 · 2 хвилини на день</i></span></div><p class="chtx">Пройди п\'ятірку дня '+CH.d+' днів поспіль — отримаєш звання і картинку для сторіс. Пропустив день — надолужиш до кінця челенджу.</p></div>';
-  if(k>CH.d)return h+'Завершено · '+c+' з '+CH.d+' днів</i></span></div><div class="dc-g">'+chGrid()+'</div><p class="chtx"><b>'+chBadge(c)+'</b></p><button class="btn alt" id="bchi">🖼 Картинка для сторіс</button></div>';
+  if(k>CH.d)return !c?'':h+'Завершено · '+c+' з '+CH.d+' днів</i></span></div><div class="dc-g">'+chGrid()+'</div><p class="chtx"><b>'+chBadge(c)+'</b></p><button class="btn alt" id="bchi">🖼 Картинка для сторіс</button></div>';
   var tn=dN(),td=dDone(tn);
   return h+'День '+k+' з '+CH.d+' · пройдено '+c+'</i></span>'+(dStreak()?'<span class="chip">🔥 '+dStreak()+'</span>':'')+'</div><div class="dc-g">'+chGrid()+'</div>'+
    (!td?'<button class="btn" id="bch" data-ch="'+tn+'">'+(dCnt(tn)?'▶ Продовжити день '+k:'❄️ Пройти день '+k)+'</button>':M.length?'<button class="btn" id="bch" data-ch="'+M[0]+'">↩ Надолужити день '+(M[0]-CH.n0+1)+'</button>':'<p class="chtx">✅ Сьогодні зроблено. Наступний день — через '+dLeft()+'.</p>')+
