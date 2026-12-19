@@ -135,7 +135,7 @@ function chCard(){if(!chOn())return '';var k=chK(),c=chDone(),M=chMiss(),h='<div
   return h+'День '+k+' з '+CH.d+' · пройдено '+c+'</i></span>'+(dStreak()?'<span class="chip">🔥 '+dStreak()+'</span>':'')+'</div><div class="dc-g">'+chGrid()+'</div>'+
    (!td?'<button class="btn" id="bch" data-ch="'+tn+'">'+(dCnt(tn)?'▶ Продовжити день '+k:'❄️ Пройти день '+k)+'</button>':M.length?'<button class="btn" id="bch" data-ch="'+M[0]+'">↩ Надолужити день '+(M[0]-CH.n0+1)+'</button>':'<p class="chtx">✅ Сьогодні зроблено. Наступний день — через '+dLeft()+'.</p>')+
    (td?'<button class="btn alt" id="bdl">Результат і розбір дня '+k+'</button>':'')+'</div>'}
-function bindCh(){var b=$('bch');if(b)b.onclick=function(){chGo(+b.dataset.ch)};var i=$('bchi');if(i)i.onclick=function(){var c=chDone();shareImg({pct:Math.round(100*c/CH.d),ok:c,a:CH.d,title:'Зимовий челендж ❄️',text:chText(c)})}}
+function bindCh(){var b=$('bch');if(b)b.onclick=function(){chGo(+b.dataset.ch)};var i=$('bchi');if(i)i.onclick=function(){var c=chDone();shareImg({pct:Math.round(100*c/CH.d),ok:c,a:CH.d,title:'Зимовий челендж ❄️',big:c+'/'+CH.d,sub:'днів челенджу пройдено',duel:chBadge(c).replace(/ [^ ]+$/,''),text:chText(c)})}}
 function bindDaily(){var b=$('bdl');if(b)b.onclick=function(){var n=dN();if(dDone(n))dailyRes(n);else startDaily()}}
 function dailyRes(n){var I=dIds(n),r=dRes(n),ok=dOk(n),c=dCnt(n),full=c==I.length,ds=dStreak(),pct=I.length?Math.round(100*ok/I.length):0;
   R=null;DSHOW=1;document.onkeydown=null;window.scrollTo(0,0);   // DSHOW — щоб завантаження прогресу з сервера не перекинуло на головну
@@ -251,8 +251,8 @@ function storyImg(o,cb){var W=1080,H=1920,c=document.createElement('canvas');c.w
     var cy=yb+380,R=230,col=o.pct>=80?'#1f8a70':o.pct>=50?'#f2a33a':'#e5484d';x.lineWidth=54;x.lineCap='round';
     x.strokeStyle='#d9e6e1';x.beginPath();x.arc(W/2,cy,R,0,Math.PI*2);x.stroke();
     if(o.pct>0){x.strokeStyle=col;x.beginPath();x.arc(W/2,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*o.pct/100);x.stroke()}
-    x.fillStyle='#1e2a3a';x.font='800 '+(o.pct>=100?112:140)+'px Unbounded, sans-serif';x.fillText(o.pct+'%',W/2,cy+(o.pct>=100?40:50));
-    x.fillStyle='#5b6b7a';x.font='800 44px Nunito, sans-serif';x.fillText(o.ok+' з '+o.a+' правильно з першої спроби',W/2,cy+R+105);
+    x.fillStyle='#1e2a3a';x.font='800 '+(o.pct>=100?112:140)+'px Unbounded, sans-serif';x.fillText(o.big||o.pct+'%',W/2,cy+(o.pct>=100?40:50));
+    x.fillStyle='#5b6b7a';x.font='800 44px Nunito, sans-serif';x.fillText(o.sub||(o.ok+' з '+o.a+' правильно з першої спроби'),W/2,cy+R+105);
     if(img.width)x.drawImage(img,W/2-200,cy+R+150,400,470);
     x.fillStyle='#6d4c7d';x.font='800 54px Unbounded, sans-serif';x.fillText(o.duel||('Пані КРОК '+(o.a-o.ok)+' : '+o.ok+' Я'),W/2,cy+R+700);
     x.fillStyle='#1f8a70';x.font='800 42px Nunito, sans-serif';x.fillText('Тренажер КРОК 1 з фармакології',W/2,H-150);
