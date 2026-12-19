@@ -117,6 +117,25 @@ function dailyCard(){var n=dN(),I=dIds(n);if(!I.length)return '';var c=dCnt(n),d
   return '<div class="dcard'+(done?' done':'')+'"><div class="dc-h"><span class="dc-i">🧩</span><span class="tm"><b>Щоденна п\'ятірка №'+n+'</b><i>'+(done?dOk(n)+' з '+I.length+' правильно · нова через '+dLeft():'5 тестів КРОК 1 · ті самі для всіх · 2 хвилини')+'</i></span>'+(ds?'<span class="chip">🔥 '+ds+'</span>':'')+'</div>'+
    '<div class="dc-g">'+dGrid(n)+'</div>'+
    (done?'<button class="btn alt" id="bdl">Мій результат і розбір</button>':'<button class="btn" id="bdl">'+(c?'▶ Продовжити ('+c+' з '+I.length+')':'🧩 Почати п\'ятірку')+'</button>')+'</div>'}
+// 18.12: «Зимовий челендж» — CH.d днів п'ятірки дня підряд; window.CH={n0: № п'ятірки 1-го дня, d, m: дата старту}. Пропущений день можна надолужити до кінця челенджу.
+function chK(){return window.CH?dN()-CH.n0+1:-99}
+function chOn(){var k=chK();return !!window.CH&&k>=-4&&k<=CH.d+7}
+function chNs(){var a=[];for(var i=0;i<CH.d;i++)a.push(CH.n0+i);return a}
+function chDone(){return chNs().filter(function(n){return dDone(n)}).length}
+function chGrid(){var k=chK();return chNs().map(function(n,i){return dDone(n)?'❄️':i+1<k?'❌':i+1==k?'🔹':'⬜'}).join('')}
+function chMiss(){var k=chK();return chNs().filter(function(n,i){return i+1<k&&!dDone(n)})}
+function chBadge(c){return c>=CH.d?'Сніжний професор КРОКу 🏆':c>=7?'Морозостійкий 💪':c>=4?'Сніжинка в дорозі ❄️':'Розминка зроблена 🙂'}
+function chText(c){return '❄️ Зимовий челендж EasyFarmMed: '+c+' з '+CH.d+' днів\n'+chGrid()+'\n'+chBadge(c)+'\nЩодня 5 тестів КРОК 1 з фармакології — приєднуйся 👇'}
+function chGo(n){var I=dIds(n),r=dRes(n),Q=I.filter(function(id){return !(id in r)});if(!I.length)return go('#/');if(!Q.length)return dailyRes(n);
+  logEv('ch_start',{n:n,k:n-CH.n0+1,today:n==dN()?1:0});start.opt={daily:n,fixed:1};start(Q,'❄️ Челендж · день '+(n-CH.n0+1)+' з '+CH.d,'daily',true,false)}
+function chCard(){if(!chOn())return '';var k=chK(),c=chDone(),M=chMiss(),h='<div class="chcard"><div class="dc-h"><span class="dc-i">❄️</span><span class="tm"><b>Зимовий челендж</b><i>';
+  if(k<1)return h+'Старт '+CH.m+' · '+CH.d+' днів по 5 тестів КРОК 1 · 2 хвилини на день</i></span></div><p class="chtx">Пройди п\'ятірку дня '+CH.d+' днів поспіль — отримаєш звання і картинку для сторіс. Пропустив день — надолужиш до кінця челенджу.</p></div>';
+  if(k>CH.d)return h+'Завершено · '+c+' з '+CH.d+' днів</i></span></div><div class="dc-g">'+chGrid()+'</div><p class="chtx"><b>'+chBadge(c)+'</b></p><button class="btn alt" id="bchi">🖼 Картинка для сторіс</button></div>';
+  var tn=dN(),td=dDone(tn);
+  return h+'День '+k+' з '+CH.d+' · пройдено '+c+'</i></span>'+(dStreak()?'<span class="chip">🔥 '+dStreak()+'</span>':'')+'</div><div class="dc-g">'+chGrid()+'</div>'+
+   (!td?'<button class="btn" id="bch" data-ch="'+tn+'">'+(dCnt(tn)?'▶ Продовжити день '+k:'❄️ Пройти день '+k)+'</button>':M.length?'<button class="btn" id="bch" data-ch="'+M[0]+'">↩ Надолужити день '+(M[0]-CH.n0+1)+'</button>':'<p class="chtx">✅ Сьогодні зроблено. Наступний день — через '+dLeft()+'.</p>')+
+   (td?'<button class="btn alt" id="bdl">Результат і розбір дня '+k+'</button>':'')+'</div>'}
+function bindCh(){var b=$('bch');if(b)b.onclick=function(){chGo(+b.dataset.ch)};var i=$('bchi');if(i)i.onclick=function(){var c=chDone();shareImg({pct:Math.round(100*c/CH.d),ok:c,a:CH.d,title:'Зимовий челендж ❄️',text:chText(c)})}}
 function bindDaily(){var b=$('bdl');if(b)b.onclick=function(){var n=dN();if(dDone(n))dailyRes(n);else startDaily()}}
 function dailyRes(n){var I=dIds(n),r=dRes(n),ok=dOk(n),c=dCnt(n),full=c==I.length,ds=dStreak(),pct=I.length?Math.round(100*ok/I.length):0;
   R=null;DSHOW=1;document.onkeydown=null;window.scrollTo(0,0);   // DSHOW — щоб завантаження прогресу з сервера не перекинуло на головну
@@ -125,7 +144,7 @@ function dailyRes(n){var I=dIds(n),r=dRes(n),ok=dOk(n),c=dCnt(n),full=c==I.lengt
   var remc=TGW&&ON&&S.code&&!S.rem?'<div class="remc" id="remc"><b>🔔 Нагадувати про п\'ятірку?</b><span class="tm">Бот напише о 19:00, якщо п\'ятірка дня ще не пройдена або є що повторити. Вимкнути — /stop.</span><button class="btn" id="brem2">Так, нагадуй</button></div>':'';
   var A=I.filter(function(id){return id in r});
   app.innerHTML=bar()+'<h1>'+head+'</h1><p class="lead">Щоденна п\'ятірка №'+n+' · справжні тести КРОК 1 з фармакології</p>'+
-   '<div class="dres"><div class="dc-g big">'+dGrid(n)+'</div><div class="dst">'+(ds?'🔥 '+plural(ds,'день','дні','днів')+' поспіль':'Повертайся завтра — почнеш серію 🔥')+' · нова п\'ятірка через '+dLeft()+'</div></div>'+
+   '<div class="dres"><div class="dc-g big">'+dGrid(n)+'</div>'+(window.CH&&n>=CH.n0&&n<CH.n0+CH.d&&chK()>=1?'<div class="dst">❄️ Зимовий челендж: день '+(n-CH.n0+1)+' · пройдено '+chDone()+' з '+CH.d+'<br>'+chGrid()+'</div>':'')+'<div class="dst">'+(ds?'🔥 '+plural(ds,'день','дні','днів')+' поспіль':'Повертайся завтра — почнеш серію 🔥')+' · нова п\'ятірка через '+dLeft()+'</div></div>'+
    (full?'<button class="btn share" id="bdsh">📤 Надіслати результат одногрупникам</button>':'<button class="btn" id="bdc">▶ Продовжити п\'ятірку ('+c+' з '+I.length+')</button>')+remc+
    (A.length?'<h2>Розбір</h2><ul class="list dlist">'+A.map(function(id){var t=BY[id];return '<li class="'+(r[id]?'ok':'no')+'"><small>'+(r[id]?'✓ правильно':'✗ помилка')+' · '+esc(t.topic)+(t.y?' · КРОК '+t.y.join(', '):'')+'</small>'+esc(t.q)+'<br><b>✓ '+esc(t.o[t.k])+'</b>'+(t.x?'<p>'+esc(t.x)+'</p>':'')+'</li>'}).join('')+'</ul>':'')+
    '<button class="btn'+(full?'':' alt')+'" id="bdm">🎲 Ще '+SER+' тестів КРОК з фармакології</button>'+
@@ -309,7 +328,7 @@ function home(){
     '<div class="kst">'+(kx?'🎓 Пробний КРОК триває · '+Object.keys(kx.a).length+' з '+kx.n:pa?'Прогноз КРОКу: <b>'+pa.p+' %</b>'+(pa.p>=PASS?' ✅':' · поріг '+PASS+' %'):kk?'<b>'+kk+'</b> правильних відповідей':'Справжні тести з іспитів минулих років')+'</div>'+
     '<div class="kbt"><button class="kb1" id="kbex">'+(kx?'▶ Продовжити КРОК':'🎓 Пробний КРОК')+'</button><button class="kb2" id="kbgo">Усі предмети ›</button></div></div>':'';
   app.innerHTML=bar()+'<h1>Тренажер <em>КРОК 1</em></h1><p class="lead">'+(other?'Тести КРОК 1 з фармакології і теми робочого зошита: помилки повертаються, доки не запам\'ятаєш.':'Фармакологія за робочим зошитом: помилки повертаються, доки не запам\'ятаєш.')+'</p>'+
-   dailyCard()+(other?kbig:'')+todayCard()+(GATE&&SUB!==true?'<div class="note">🎁 Перші '+FREE+' тестів — безкоштовно ('+Math.min(used(),FREE)+' з '+FREE+'). Далі — для підписників '+HANDLE+'.</div>':'')+
+   (chOn()&&chK()>=1&&chK()<=CH.d?chCard():chCard()+dailyCard())+(other?kbig:'')+todayCard()+(GATE&&SUB!==true?'<div class="note">🎁 Перші '+FREE+' тестів — безкоштовно ('+Math.min(used(),FREE)+' з '+FREE+'). Далі — для підписників '+HANDLE+'.</div>':'')+
    (other?'':kbig)+
    '<div class="sec">Теми зошита</div>'+WB().reverse().map(function(t){return trow(t,plural(ids(t).length,'тест','тести','тестів')+(t.cards&&t.cards.length?' · '+plural(t.cards.length,'картка','картки','карток'):''))}).join('')+
    '<div class="sec">Тренування</div><div class="tiles">'+
@@ -323,7 +342,7 @@ function home(){
    '</div>'+syncCard()+
    '<div class="foot">Навчальний матеріал, не клінічна рекомендація · '+(ON?'анонімна статистика відповідей (без імен) допомагає нам робити кращі ролики':'прогрес зберігається лише в цьому браузері')+'</div>';
   if($('kbex')){$('kbex').onclick=function(){if(exRun())examQ();else go('#/krok')};$('kbgo').onclick=function(){go('#/krok')}}
-  bindSync();bindRep();bindRem();bindDaily();$('bme').onclick=function(){go('#/me')};
+  bindSync();bindRep();bindRem();bindDaily();bindCh();$('bme').onclick=function(){go('#/me')};
   app.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){start(shuffle(A).slice(0,+b.dataset.n),'Мікс усіх тем','mix',true,false)}});
   $('bw').onclick=function(){start(W,'Помилки з усіх тем','mix',true,false)};if($('bfvh'))$('bfvh').onclick=function(){start(FV,'Обране','mix',true,false)};
   $('bgame').onclick=function(){logEv('game',{from:'home'});location.href='/gra/?src=trainer'};
@@ -550,7 +569,7 @@ function krokM(ok,t,miss,extra){var m=(ok?PRAISE:SCOLD)[Math.floor(Math.random()
     (t.x?'<p>'+esc(t.x)+'</p>':'')+'</div></div>'}
 function finish(early){
   var r=R;R=null;delete S.run;S.rt=Date.now();document.onkeydown=null;
-  if(r.daily){save();logEv('daily_done',{n:r.daily,ok:dOk(r.daily),a:dCnt(r.daily),early:!!early});if(!dCnt(r.daily))return go('#/');return dailyRes(r.daily)}
+  if(r.daily){save();logEv('daily_done',{n:r.daily,ok:dOk(r.daily),a:dCnt(r.daily),early:!!early});if(window.CH&&chK()>=1&&chK()<=CH.d+7&&r.daily>=CH.n0&&r.daily<CH.n0+CH.d&&chDone()==CH.d&&!S.chd){S.chd=1;save();logEv('ch_done',{k:chK()})}if(!dCnt(r.daily))return go('#/');return dailyRes(r.daily)}
   var k=Object.keys(r.first),a=k.length,ok=k.filter(function(i){return r.first[i]}).length,done=!r.q.length,perfect=done&&ok==r.n;
   logEv('finish',{key:r.key,a:Object.keys(r.first).length,ok:Object.keys(r.first).filter(function(i){return r.first[i]}).length,n:r.n,done:!r.q.length,early:!!early});
   var back=(r.key=='mix'||r.key=='rep')?'#/':r.key=='krokmix'?'#/krok'+(r.subj?'/'+r.subj:''):'#/t/'+r.key;
@@ -642,6 +661,7 @@ function near(id,pool,n){var a=wset(BY[id]);return shuffle(pool).map(function(x)
   var m=sp.match(/^q-([\w-]{3,60})$/);
   if(m&&BY[m[1]]){var id=m[1],tp=TOPICS.filter(function(t){return t.slug==BY[id].slug})[0],rest=near(id,ids(tp).filter(function(x){return x!=id}),5);
     logEv('deep',{q:id});start.opt={fixed:1,subj:tp.krok?(tp.subj||'farm'):null};start(rest.concat([id]),(tp.krok?'Схожі тести КРОК':'Схожі тести')+' · '+tp.title,tp.krok?'krokmix':tp.slug,!!tp.krok,false);return}   // 06.12: тест дня вже розв'язали в каналі — спершу схожі, він — останнім
+  if(/^(winter|ch)/.test(sp)&&window.CH){logEv('deep',{ch:chK()});OBN=0;var kk=chK();if(kk>=1&&kk<=CH.d&&!dDone(dN()))chGo(dN());else location.hash='#/';return}
   if(/^daily/.test(sp)&&dIds(dN()).length){logEv('deep',{daily:dN()});OBN=0;startDaily();return}
   if(/^kartky/.test(sp)){var T=WB().filter(function(t){return t.cards&&t.cards.length}),tc=T[T.length-1];
     if(tc){logEv('deep',{cards:tc.slug});startCards(tc)}}})();
