@@ -332,6 +332,7 @@ function home(){
    (other?'':kbig)+
    '<div class="sec">Теми зошита</div>'+WB().reverse().map(function(t){return trow(t,plural(ids(t).length,'тест','тести','тестів')+(t.cards&&t.cards.length?' · '+plural(t.cards.length,'картка','картки','карток'):''))}).join('')+
    '<div class="sec">Тренування</div><div class="tiles">'+
+    '<button class="tile night wide" id="bnight">'+ic('🌙')+'<span><b>Нічне чергування</b><i>Врятуй трьох пацієнтів: 1–2 хвилини</i></span></button>'+
     '<button class="tile game wide" id="bgame">'+ic('🎮')+'<span><b>Гра «Місто Організм»</b><i>платформер з тестами КРОК: ліки — це зброя</i></span></button>'+
     '<button class="tile" data-n="'+nmix+'">'+ic('🎲')+'<b>Мікс тем</b><i>'+nmix+' тестів упереміш, як на іспиті</i></button>'+
     '<button class="tile" id="bw"'+(W.length?'':' disabled')+'>'+ic('🎯')+'<b>Мої помилки</b><i>'+(W.length?plural(W.length,'питання','питання','питань')+' з усіх тем':'поки немає')+'</i></button>'+
@@ -345,6 +346,7 @@ function home(){
   bindSync();bindRep();bindRem();bindDaily();bindCh();$('bme').onclick=function(){go('#/me')};
   app.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){start(shuffle(A).slice(0,+b.dataset.n),'Мікс усіх тем','mix',true,false)}});
   $('bw').onclick=function(){start(W,'Помилки з усіх тем','mix',true,false)};if($('bfvh'))$('bfvh').onclick=function(){start(FV,'Обране','mix',true,false)};
+  $('bnight').onclick=function(){logEv('game',{from:'home',g:'shift'});location.href='/shift/?src=trainer'};
   $('bgame').onclick=function(){logEv('game',{from:'home'});location.href='/gra/?src=trainer'};
   $('bexc').onclick=function(){logEv('shop',{from:'home'});openTg('https://t.me/EasyFarmMedBot?start=shop')};
   $('bsh').onclick=function(){share('Тренажер тестів КРОК 1 з фармакології до робочого зошита: помилки повертаються, доки не запам\'ятаєш. Безкоштовно:','home')};
@@ -652,6 +654,7 @@ function near(id,pool,n){var a=wset(BY[id]);return shuffle(pool).map(function(x)
 // 22.11: глибокі посилання з Telegram/браузера: startapp=q-<id питання> → це питання + ще 5 з теми; startapp=kartky → картки найновішої теми
 (function(){var sp='';try{sp=(TGW&&(TGW.initDataUnsafe||{}).start_param)||((location.search.match(/[?&]src=([\w-]{1,64})/)||[])[1]||'')}catch(e){}   // 06.12: кнопка web_app (нагадування) не має start_param — беремо ?src=
   if(/[?&]from=game/.test(location.search))sp='';   // 12.12: прийшли з гри кнопкою «Тренажер» — не перекидати назад у гру
+  if(/^shift/.test(sp)){logEv('deep',{game:sp});location.replace('/shift/?src='+sp);return}   // 22.12: startapp=shift → «Нічне чергування»
   if(/^game/.test(sp)){logEv('deep',{game:sp});location.replace('/gra/'+(sp==='game-daily'?'?d=1':'?src='+sp));return}   // 10.12: startapp=game → гра «Місто Організм»
   var D=duelParse(sp);if(D){logEv('deep',{duel:D.t.slug});duelIntro(D);return}   // 29.11: виклик одногрупника
   var mt=sp.match(/^t-([\w-]{3,40})$/);   // 03.12: startapp=t-<slug теми> → одразу сторінка теми (напр. t-kb-kholino — тести КРОК: холінергічні)
