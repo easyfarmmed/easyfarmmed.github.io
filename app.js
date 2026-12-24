@@ -156,16 +156,8 @@ function dailyRes(n){var I=dIds(n),r=dRes(n),ok=dOk(n),c=dCnt(n),full=c==I.lengt
   $('bdm').onclick=function(){start.opt={subj:'farm'};start(series(allIds(KBs('farm'))),'Мікс бази · Фармакологія','krokmix',true,false)};
   $('bdimg').onclick=function(){shareImg({pct:pct,ok:ok,a:I.length,title:'Щоденна п\'ятірка №'+n,text:txt})};
   app.querySelectorAll('[data-go]').forEach(function(x){x.onclick=function(){go(x.dataset.go)}});bindRem()}
-// 06.12: новачок (ще жодної відповіді) — одна головна дія: п'ятірка; онбординг — після неї (дані 06.12: 10 з 32 людей відкривали тренажер і не відповіли жодного разу)
+// 24.12: екран вітання й опитування (де вчишся, спеціальність, курс) прибрано на прохання користувача — за посиланням одразу головна
 function anyAns(){return Object.keys(S.st).some(function(k){var x=S.st[k];return x&&(x.c+x.w)>0})}
-function welcome(){OBN=1;var n=dN(),I=dIds(n);if(!welcome.l){welcome.l=1;logEv('welcome',{n:n})}
-  app.innerHTML=bar()+panel('Привіт! Я — <em>Пані КРОК</em>','П\'ять питань. Подивимось, чи складеш.','owl','s','n')+
-   '<p class="lead">Перевіримо, як ти знаєш фармакологію для КРОК 1? '+(I.length?'5 справжніх тестів з буклетів минулих років — 2 хвилини. Після кожної відповіді — пояснення.':'')+'</p>'+
-   '<button class="btn" id="wgo">'+(I.length?'🧩 Почати п\'ятірку №'+n:'▶ Почати')+'</button>'+
-   '<button class="lnk mut" id="wsk" style="display:block;margin:4px auto 0">Спершу подивитись тренажер</button>'+
-   '<div class="wfx"><span>📚 '+plural(allIds(KB()).length,'тест','тести','тестів')+' КРОК 1 · '+plural(SUBJ.length,'предмет','предмети','предметів')+'</span><span>📝 розв\'язані робочі зошити з фармакології</span><span>🔁 помилки повертаються, доки не запам\'ятаєш</span><span>🆓 безкоштовно, без реєстрації</span></div>';
-  $('wgo').onclick=function(){OBN=0;if(I.length)startDaily();else{S.wel=1;save();onboard()}};
-  $('wsk').onclick=function(){S.wel=1;save();logEv('welcome_skip');onboard()}}
 // 06.12: картки препаратів — серіями по 10 (раніше 34–53 одразу: людей це зупиняло, 0 відповідей)
 function startCards(t){start.opt={ser:t.slug};start(series(cardIds(t)),'Картки препаратів · '+t.title,t.slug,false,false,false,true)}
 // ---- 06.12: «Мій прогрес» (#/me) — точність, серії, активність, предмети, найслабші теми з кнопкою «Тренувати», пробні КРОКи, профіль ----
@@ -183,8 +175,6 @@ function me(){logEv('me');var all=Object.keys(S.st).filter(answered),c=0,w=0;all
   var act='<div class="act">'+bars.map(function(v,i){return '<i class="'+(i==13?'td':'')+'" style="height:'+(v?Math.max(10,Math.round(100*v/mx)):4)+'%" title="'+v+'"></i>'}).join('')+'</div><div class="actl"><span>2 тижні тому</span><span>'+(Dd[t0]||0)+' сьогодні</span></div>';
   var WK=weakTopics(4),SB=SUBJ.map(function(z){var A=allIds(KBs(z.k)),a=A.filter(answered);return {z:z,n:A.length,a:a.length,k:a.filter(known).length}}).filter(function(x){return x.a}),
     WA=allIds().filter(answered),E=(S.exams||[]).slice(-5).reverse();
-  function lab(L,v){return (L.filter(function(x){return x[0]==v})[0]||[])[1]}
-  var P=S.prof&&!S.prof.skip?[lab(UNI,S.prof.u),lab(SPC,S.prof.sp),lab(KRS,S.prof.c)].filter(Boolean).join(' · '):'';
   function pr(k,a){var q=a?Math.round(100*k/a):0;return '<span class="pb"><i style="width:'+q+'%;background:'+(q>=PASS?'var(--teal)':q>=50?'#f59a23':'var(--red)')+'"></i></span>'}
   app.innerHTML=bar()+'<a class="back" href="#/">← На головну</a><h1>Мій <em>прогрес</em></h1>'+
    (all.length?'':'<p class="lead">Тут з\'явиться твоя статистика після перших відповідей. Почни з п\'ятірки дня — 2 хвилини.</p>')+
@@ -196,11 +186,10 @@ function me(){logEv('me');var all=Object.keys(S.st).filter(answered),c=0,w=0;all
    (SB.length||WA.length?'<div class="sec">За розділами</div><div class="mlist">'+(WA.length?'<a class="mrow" href="#/">'+ic('📝')+'<span class="tm">Робочі зошити<small>'+WA.length+' з '+allIds().length+' питань · '+WA.filter(known).length+' правильно</small>'+pr(WA.filter(known).length,WA.length)+'</span><span class="chev">›</span></a>':'')+
      SB.map(function(x){var pp=kbPred(x.z.k);return '<a class="mrow" href="#/krok/'+x.z.k+'">'+ic(({farm:'💊',pf:'🫀',pm:'🔬',bh:'🧬',fz:'⚡',an:'🦴',hs:'🧫',mb:'🦠',bl:'🧪',en:'🇬🇧'})[x.z.k]||'📚')+'<span class="tm">'+esc(x.z.t)+'<small>'+x.a+' з '+x.n+' тестів · '+x.k+' правильно'+(pp?' · прогноз '+pp.p+' %':'')+'</small>'+pr(x.k,x.a)+'</span><span class="chev">›</span></a>'}).join('')+'</div>':'')+
    (E.length?'<div class="sec">Пробні КРОКи</div><div class="mlist">'+E.map(function(e){return '<div class="mrow">'+ic(e.p>=PASS?'✅':'📉')+'<span class="tm">'+esc(sTitle(e.s||'farm'))+' · '+e.p+' %<small>'+e.ok+' з '+e.n+' · '+(t0-e.d==0?'сьогодні':t0-e.d==1?'вчора':plural(t0-e.d,'день','дні','днів')+' тому')+'</small></span></div>'}).join('')+'</div>':'')+
-   '<div class="sec">Профіль</div><div class="mlist"><button class="mrow" id="bprof">'+ic('🎓')+'<span class="tm">'+(P?esc(P):'Не вказано')+'<small>де вчишся, спеціальність, курс</small></span><span class="chev t">Змінити ›</span></button></div>'+
    syncCard()+'<div class="foot">Статистика рахується з відповідей у цьому тренажері · навчальний матеріал, не клінічна рекомендація</div>';
   if($('bsm'))$('bsm').onclick=smartGo;if($('bme0'))$('bme0').onclick=startDaily;
   app.querySelectorAll('[data-wk]').forEach(function(b){b.onclick=function(){var z=WK[+b.dataset.wk];logEv('weak',{key:z.t.slug});if(z.t.krok)start.opt={ser:z.t.slug,subj:z.t.subj||'farm'};else start.opt={ser:z.t.slug};start(series(ids(z.t)),'Серія · '+z.t.title,z.t.slug,false,false)}});
-  $('bprof').onclick=function(){delete S.prof;save();onboard()};bindSync()}
+  bindSync()}
 // ---- 06.12: «⚠ Помилка в питанні?» — подія report (бот пересилає власнику, tg_report.py). У буклетах 2021–2026 ключ визначили ми — так ловимо помилки ----
 var RQ=['Неправильна відповідь у ключі','Помилка в тексті питання','Немає правильного варіанта','Інше'];
 function report(t,mine){var d=document.createElement('div');d.className='ovl';
@@ -322,21 +311,8 @@ function remindOn(cb){logEv('remind_on');
 function remDone(ok){return '<span class="tm'+(ok?'':' mut')+'">'+(ok?'🔔 Готово! Бот напише о 19:00, коли буде що повторити':'Нагадування не увімкнено — можна пізніше')+'</span>'}
 function bindRem(){var b=$('brem');if(b)b.onclick=function(){b.disabled=true;remindOn(function(ok){var row=$('remrow');if(row)row.innerHTML=em(remDone(ok))})};
   var b2=$('brem2');if(b2)b2.onclick=function(){b2.disabled=true;remindOn(function(ok){var c=$('remc');if(c)c.innerHTML=em(remDone(ok))})}}
-// 29.11: онбординг — один екран (де вчишся, спеціальність, курс): знаємо, хто аудиторія; «Пропустити» — завжди
-var UNI=[['nmu','НМУ ім. Богомольця'],['other','Інший медуніверситет']],SPC=[['med','Медицина'],['stom','Стоматологія'],['ped','Педіатрія'],['pharm','Фармація'],['psy','Мед. психологія'],['other','Інша']],
-    KRS=[['2','2 курс'],['3','3 курс'],['4','4 курс'],['5','5–6 курс']],OBN=0;
-function onboard(){var P={};OBN=1;
-  function chips(g,L){return '<div class="chips" data-g="'+g+'">'+L.map(function(x){return '<button class="chp" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
-  app.innerHTML=bar()+panel('Привіт! <em>Знайомимось</em>','Я Капі. Покажу лише те, що треба саме тобі.','capy','h')+'<p class="lead">Три дотики — і тренажер покаже потрібне саме тобі. Без реєстрації.</p>'+
-   '<div class="sec">Де ти вчишся?</div>'+chips('u',UNI)+'<div class="sec">Спеціальність</div>'+chips('sp',SPC)+'<div class="sec">Курс</div>'+chips('c',KRS)+
-   '<button class="btn" id="obok" disabled style="margin-top:20px">Готово →</button><button class="lnk mut" id="obsk" style="display:block;margin:0 auto">Пропустити</button>';
-  app.querySelectorAll('.chips').forEach(function(g){g.querySelectorAll('.chp').forEach(function(b){b.onclick=function(){
-    g.querySelectorAll('.chp').forEach(function(x){x.classList.remove('on')});b.classList.add('on');P[g.dataset.g]=b.dataset.v;$('obok').disabled=!(P.u&&P.sp)}})});
-  $('obok').onclick=function(){OBN=0;S.prof={u:P.u,sp:P.sp,c:P.c||null,t:today()};save();logEv('profile',{u:P.u,sp:P.sp,c:P.c||null});window.scrollTo(0,0);home()};
-  $('obsk').onclick=function(){OBN=0;S.prof={skip:1,t:today()};save();logEv('profile',{skip:1});window.scrollTo(0,0);home()}}
 function home(){
-  if(!S.prof)return (!anyAns()&&!S.wel)?welcome():onboard();OBN=0;
-  var A=allIds(),W=A.filter(wrong),KA=allIds(KB()),nmix=Math.min(SER,A.length),other=S.prof.u=='other';
+  var A=allIds(),W=A.filter(wrong),KA=allIds(KB()),nmix=Math.min(SER,A.length),other=!!S.prof&&S.prof.u=='other';
   var pr=kbPred(),FV=favIds();
   var kx=exRun(),pa=kbPred('all'),kk=KA.filter(known).length;
   var kbig=KB().length?'<div class="kbig"><div class="kh"><span class="kt"><b>База КРОК 1</b><i>'+plural(KA.length,'тест','тести','тестів')+' з буклетів 2007–2026, '+plural(SUBJ.length,'предмет','предмети','предметів')+'</i></span><span class="kow">'+hero('owl','s')+'</span></div>'+
@@ -345,7 +321,7 @@ function home(){
     '<div class="kbt"><button class="kb1" id="kbex">'+(kx?'▶ Продовжити КРОК':'🎓 Пробний КРОК')+'</button><button class="kb2" id="kbgo">Усі предмети</button></div></div>':'';
   // репліка Капі — за тим, що зараз важливо людині
   var due=dueIds().length,sk0=Math.max(streak(),dStreak()),td0=(S.days||{})[today()]||0,
-    say=!anyAns()?'Почни з п\'ятірки дня: це 2 хвилини.':td0>=GOAL?'Мету дня виконано. Можна й мандаринку!':due>=5?'На повторення чекають '+plural(due,'питання','питання','питань')+'. Почнемо з них?':sk0>1?plural(sk0,'день','дні','днів')+' поспіль! Не зупиняйся.':'Помилки повертаються, доки не запам\'ятаєш.';
+    say=!anyAns()?(chOn()&&chK()>=1&&chK()<=CH.d?'Тисни «Пройти день '+chK()+'»: 5 тестів, 2 хвилини.':'Почни з п\'ятірки дня: це 2 хвилини.'):td0>=GOAL?'Мету дня виконано. Можна й мандаринку!':due>=5?'На повторення чекають '+plural(due,'питання','питання','питань')+'. Почнемо з них?':sk0>1?plural(sk0,'день','дні','днів')+' поспіль! Не зупиняйся.':'Помилки повертаються, доки не запам\'ятаєш.';
   app.innerHTML=bar()+panel('Тренажер <em>КРОК 1</em>',say,'capy','h')+
    (chOn()&&chK()>=1&&chK()<=CH.d?chCard():chCard()+dailyCard())+(other?kbig:'')+todayCard()+(GATE&&SUB!==true?'<div class="note">🎁 Перші '+FREE+' тестів — безкоштовно ('+Math.min(used(),FREE)+' з '+FREE+'). Далі — для підписників '+HANDLE+'.</div>':'')+
    (other?'':kbig)+
@@ -663,7 +639,7 @@ function gate(){if(!GSHOW)logEv('gate',{used:used()});GSHOW=1;window.scrollTo(0,
   if($('g1'))$('g1').onclick=function(){logEv('gate_tg');openTg(BOTAPP+(S.lastSrc||'web'))};
   $('g2').onclick=function(){logEv('gate_sub');openTg('https://t.me/easyfarmmed')};
   if($('g3'))$('g3').onclick=function(){logEv('gate_check');S.subOk=0;subCheck(after)}}
-function route(){document.onkeydown=null;R=null;OBN=0;DSHOW=0;clearInterval(XT);window.scrollTo(0,0);GSHOW=0;var km=location.hash.match(/^#\/krok(?:\/(\w+))?(?:\/(\w+))?/);if(km){var k1=km[1],k2=km[2];if(k1=='top'||k2=='top')krokTop();else if(k1=='years')krokYears('farm');else if(k1&&sOk(k1))(k2=='years'?krokYears(k1):krokHome(k1));else if(SUBJ.length>1)krokChooser();else krokHome('farm')}else if(/^#\/me\b/.test(location.hash))me();else{var m=location.hash.match(/^#\/t\/([\w-]+)/);if(m)topic(m[1]);else home()}bindResume()}
+function route(){document.onkeydown=null;R=null;DSHOW=0;clearInterval(XT);window.scrollTo(0,0);GSHOW=0;var km=location.hash.match(/^#\/krok(?:\/(\w+))?(?:\/(\w+))?/);if(km){var k1=km[1],k2=km[2];if(k1=='top'||k2=='top')krokTop();else if(k1=='years')krokYears('farm');else if(k1&&sOk(k1))(k2=='years'?krokYears(k1):krokHome(k1));else if(SUBJ.length>1)krokChooser();else krokHome('farm')}else if(/^#\/me\b/.test(location.hash))me();else{var m=location.hash.match(/^#\/t\/([\w-]+)/);if(m)topic(m[1]);else home()}bindResume()}
 window.addEventListener('hashchange',route);if(!S.d0){S.d0=today();save()}route();subCheck(after);
 // схожі питання: за спільними словами (≥5 літер) у питанні й варіантах
 function wset(t){var o={};(t.q+' '+t.o.join(' ')).toLowerCase().split(/[^a-zа-яіїєґ0-9-]+/).forEach(function(w){if(w.length>=5)o[w.slice(0,7)]=1});return o}
@@ -681,18 +657,18 @@ function near(id,pool,n){var a=wset(BY[id]);return shuffle(pool).map(function(x)
   var m=sp.match(/^q-([\w-]{3,60})$/);
   if(m&&BY[m[1]]){var id=m[1],tp=TOPICS.filter(function(t){return t.slug==BY[id].slug})[0],rest=near(id,ids(tp).filter(function(x){return x!=id}),5);
     logEv('deep',{q:id});start.opt={fixed:1,subj:tp.krok?(tp.subj||'farm'):null};start(rest.concat([id]),(tp.krok?'Схожі тести КРОК':'Схожі тести')+' · '+tp.title,tp.krok?'krokmix':tp.slug,!!tp.krok,false);return}   // 06.12: тест дня вже розв'язали в каналі — спершу схожі, він — останнім
-  if(/^(winter|ch)/.test(sp)&&window.CH){logEv('deep',{ch:chK()});OBN=0;var kk=chK();if(kk>=1&&kk<=CH.d&&!dDone(dN()))chGo(dN());else location.hash='#/';return}
-  if(/^daily/.test(sp)&&dIds(dN()).length){logEv('deep',{daily:dN()});OBN=0;startDaily();return}
+  if(/^(winter|ch)/.test(sp)&&window.CH){logEv('deep',{ch:chK()});var kk=chK();if(kk>=1&&kk<=CH.d&&!dDone(dN()))chGo(dN());else location.hash='#/';return}
+  if(/^daily/.test(sp)&&dIds(dN()).length){logEv('deep',{daily:dN()});startDaily();return}
   if(/^kartky/.test(sp)){var T=WB().filter(function(t){return t.cards&&t.cards.length}),tc=T[T.length-1];
     if(tc){logEv('deep',{cards:tc.slug});startCards(tc)}}})();
 logEv('open',{h:(/^#\/[\w\/-]*$/.test(location.hash)?location.hash:'#/').slice(0,40),day:today()-S.d0,due:dueIds().length,streak:streak()});
 if(TGW){try{TGW.ready();TGW.expand();var dk=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches,hc=dk?'#0c1d24':'#e6f4f2';if(TGW.isVersionAtLeast&&TGW.isVersionAtLeast('6.9'))TGW.setHeaderColor(hc);if(TGW.isVersionAtLeast&&TGW.isVersionAtLeast('6.1'))TGW.setBackgroundColor(hc)}catch(e){}
   var cdone=0;function useCode(v){if(cdone)return;cdone=1;if(v&&/^[A-Z2-9]{12}$/.test(v))S.code=v;else if(!S.code)S.code=rnd(12,B32);save();
-    try{TGW.CloudStorage.setItem('efm_code',S.code,function(){})}catch(e){}pull(function(){if(!R&&!GSHOW&&!DSHOW&&!(OBN&&!S.prof))route()})}
+    try{TGW.CloudStorage.setItem('efm_code',S.code,function(){})}catch(e){}pull(function(){if(!R&&!GSHOW&&!DSHOW)route()})}
   var cs=TGW.CloudStorage&&(!TGW.isVersionAtLeast||TGW.isVersionAtLeast('6.9'));
   if(cs){try{TGW.CloudStorage.getItem('efm_code',function(err,v){useCode(err?null:v)})}catch(e){useCode(null)}setTimeout(function(){useCode(null)},4000)}
   else useCode(null)}
-else if(S.code)pull(function(){if(!R&&!DSHOW&&!(OBN&&!S.prof))route()});
+else if(S.code)pull(function(){if(!R&&!DSHOW)route()});
 flush();document.addEventListener('visibilitychange',function(){if(document.visibilityState=='hidden'){flush();flushEv();pushNow(true)}});
 window.addEventListener('pagehide',function(){flush();pushNow(true)});
 if(TGW&&TGW.onEvent)try{TGW.onEvent('viewportChanged',function(){pushNow(true)})}catch(e){}
